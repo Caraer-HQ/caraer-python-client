@@ -74,6 +74,7 @@ class TestRecordWriteRequest(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -146,6 +147,7 @@ class TestRecordWriteRequest(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -218,6 +220,7 @@ class TestRecordWriteRequest(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -256,6 +259,9 @@ class TestRecordWriteRequest(unittest.TestCase):
                                 }, ), ), ),
                 index = 56,
                 properties = {resume_file={fileName=notes.txt, contentBase64=SGVsbG8gQ2FyYWVyIQ==, contentType=text/plain}},
+                expected_properties = {
+                    'key' : null
+                    },
                 user = caraer_client.models.public_user_dto.PublicUserDTO(
                     uuid = '', 
                     email = '', 
@@ -267,6 +273,7 @@ class TestRecordWriteRequest(unittest.TestCase):
                         ], 
                     filters = {
                         'key' : caraer_client.models.filter.Filter(
+                            strict = True, 
                             groups = [
                                 caraer_client.models.filter_group.FilterGroup(
                                     items = null, )
@@ -314,6 +321,7 @@ class TestRecordWriteRequest(unittest.TestCase):
                                 ], 
                             filters = {
                                 'key' : caraer_client.models.filter.Filter(
+                                    strict = True, 
                                     groups = [
                                         caraer_client.models.filter_group.FilterGroup(
                                             items = null, )
@@ -353,6 +361,9 @@ class TestRecordWriteRequest(unittest.TestCase):
                     deleted_by = null, 
                     index = 56, 
                     properties = {resume_file={fileName=notes.txt, contentBase64=SGVsbG8gQ2FyYWVyIQ==, contentType=text/plain}}, 
+                    expected_properties = {
+                        'key' : null
+                        }, 
                     user = null, 
                     relations = [
                         caraer_client.models.record_relation_request_dto.RecordRelationRequestDTO(
@@ -385,6 +396,9 @@ class TestRecordWriteRequest(unittest.TestCase):
                     deleted_by = null, 
                     index = 56, 
                     properties = {resume_file={fileName=notes.txt, contentBase64=SGVsbG8gQ2FyYWVyIQ==, contentType=text/plain}}, 
+                    expected_properties = {
+                        'key' : null
+                        }, 
                     user = null, 
                     relations = [
                         caraer_client.models.record_relation_request_dto.RecordRelationRequestDTO(

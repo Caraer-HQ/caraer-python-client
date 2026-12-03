@@ -35,6 +35,7 @@ class TestFilter(unittest.TestCase):
         model = Filter()
         if include_optional:
             return Filter(
+                strict = True,
                 groups = [
                     caraer_client.models.filter_group.FilterGroup(
                         items = null, )

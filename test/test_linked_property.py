@@ -36,6 +36,7 @@ class TestLinkedProperty(unittest.TestCase):
         if include_optional:
             return LinkedProperty(
                 linked_property = caraer_client.models.property_dto.PropertyDTO(
+                    property_history_available = True, 
                     uuid = '0', 
                     name = '', 
                     label = '', 

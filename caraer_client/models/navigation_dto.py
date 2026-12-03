@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from caraer_client.models.navigation_object_dto import NavigationObjectDTO
 from caraer_client.models.web_menu_dto import WebMenuDTO
@@ -33,7 +33,8 @@ class NavigationDTO(BaseModel):
     suites: Optional[List[StrictStr]] = None
     tools: Optional[WebMenuDTO] = None
     settings: Optional[WebMenuDTO] = None
-    __properties: ClassVar[List[str]] = ["objects", "suites", "tools", "settings"]
+    assistant: Optional[Dict[str, StrictBool]] = None
+    __properties: ClassVar[List[str]] = ["objects", "suites", "tools", "settings", "assistant"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,7 +102,8 @@ class NavigationDTO(BaseModel):
             "objects": [NavigationObjectDTO.from_dict(_item) for _item in obj["objects"]] if obj.get("objects") is not None else None,
             "suites": obj.get("suites"),
             "tools": WebMenuDTO.from_dict(obj["tools"]) if obj.get("tools") is not None else None,
-            "settings": WebMenuDTO.from_dict(obj["settings"]) if obj.get("settings") is not None else None
+            "settings": WebMenuDTO.from_dict(obj["settings"]) if obj.get("settings") is not None else None,
+            "assistant": obj.get("assistant")
         })
         return _obj
 

@@ -49,8 +49,10 @@ class AppSettingFieldSchema(BaseModel):
     hidden: Optional[StrictBool] = None
     advanced: Optional[StrictBool] = None
     group: Optional[StrictStr] = None
+    tab: Optional[StrictStr] = None
     fields: Optional[List[AppSettingFieldSchema]] = None
     filter_traits: Optional[List[StrictStr]] = Field(default=None, alias="filterTraits")
+    filter_object: Optional[StrictStr] = Field(default=None, alias="filterObject")
     visible_when: Optional[List[AppSettingCondition]] = Field(default=None, alias="visibleWhen")
     item_fields: Optional[List[AppSettingFieldSchema]] = Field(default=None, alias="itemFields")
     min: Optional[StrictInt] = None
@@ -61,11 +63,11 @@ class AppSettingFieldSchema(BaseModel):
     clear_value: Optional[StrictBool] = Field(default=None, alias="clearValue")
     mapping_value: Optional[AppSettingFieldMappingStructure] = Field(default=None, alias="mappingValue")
     value_scope: Optional[StrictStr] = Field(default=None, alias="valueScope")
-    settings_group: Optional[StrictBool] = Field(default=None, alias="settingsGroup")
     action: Optional[StrictBool] = None
+    settings_group: Optional[StrictBool] = Field(default=None, alias="settingsGroup")
     filter_property_types: Optional[List[StrictStr]] = Field(default=None, alias="filterPropertyTypes")
     filter_property_formats: Optional[List[StrictStr]] = Field(default=None, alias="filterPropertyFormats")
-    __properties: ClassVar[List[str]] = ["name", "label", "type", "required", "helpText", "text", "paragraph", "options", "optionsSource", "actionSource", "contentSource", "refreshIntervalSeconds", "defaultValue", "hidden", "advanced", "group", "fields", "filterTraits", "visibleWhen", "itemFields", "min", "max", "itemLabel", "value", "hasValue", "clearValue", "mappingValue", "valueScope", "settingsGroup", "action", "filterPropertyTypes", "filterPropertyFormats"]
+    __properties: ClassVar[List[str]] = ["name", "label", "type", "required", "helpText", "text", "paragraph", "options", "optionsSource", "actionSource", "contentSource", "refreshIntervalSeconds", "defaultValue", "hidden", "advanced", "group", "tab", "fields", "filterTraits", "filterObject", "visibleWhen", "itemFields", "min", "max", "itemLabel", "value", "hasValue", "clearValue", "mappingValue", "valueScope", "action", "settingsGroup", "filterPropertyTypes", "filterPropertyFormats"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -180,8 +182,10 @@ class AppSettingFieldSchema(BaseModel):
             "hidden": obj.get("hidden"),
             "advanced": obj.get("advanced"),
             "group": obj.get("group"),
+            "tab": obj.get("tab"),
             "fields": [AppSettingFieldSchema.from_dict(_item) for _item in obj["fields"]] if obj.get("fields") is not None else None,
             "filterTraits": obj.get("filterTraits"),
+            "filterObject": obj.get("filterObject"),
             "visibleWhen": [AppSettingCondition.from_dict(_item) for _item in obj["visibleWhen"]] if obj.get("visibleWhen") is not None else None,
             "itemFields": [AppSettingFieldSchema.from_dict(_item) for _item in obj["itemFields"]] if obj.get("itemFields") is not None else None,
             "min": obj.get("min"),
@@ -192,8 +196,8 @@ class AppSettingFieldSchema(BaseModel):
             "clearValue": obj.get("clearValue"),
             "mappingValue": AppSettingFieldMappingStructure.from_dict(obj["mappingValue"]) if obj.get("mappingValue") is not None else None,
             "valueScope": obj.get("valueScope"),
-            "settingsGroup": obj.get("settingsGroup"),
             "action": obj.get("action"),
+            "settingsGroup": obj.get("settingsGroup"),
             "filterPropertyTypes": obj.get("filterPropertyTypes"),
             "filterPropertyFormats": obj.get("filterPropertyFormats")
         })

@@ -4,9 +4,181 @@ All URIs are relative to *https://v2.api.caraer.com*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**capabilities1**](AppBarsApi.md#capabilities1) | **POST** /api/v2/app-bars/{appBarUuid}/capabilities | Discover an installed app action capability
+[**invoke**](AppBarsApi.md#invoke) | **POST** /api/v2/app-bars/{appBarUuid}/invoke | Invoke a supported installed app action
 [**list_app_bars**](AppBarsApi.md#list_app_bars) | **GET** /api/v2/app-bars | List installed app bars for a location
 [**trigger_app_bar**](AppBarsApi.md#trigger_app_bar) | **POST** /api/v2/app-bars/{appBarUuid}/trigger | Trigger an action-based app bar
 
+
+# **capabilities1**
+> SuccessResponseObject capabilities1(app_bar_uuid, app_action_request)
+
+Discover an installed app action capability
+
+Checks current installation, visibility, caller scopes and record access before invoking the app-owned capability function.
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.app_action_request import AppActionRequest
+from caraer_client.models.success_response_object import SuccessResponseObject
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.AppBarsApi(api_client)
+    app_bar_uuid = 'app_bar_uuid_example' # str | 
+    app_action_request = caraer_client.AppActionRequest() # AppActionRequest | 
+
+    try:
+        # Discover an installed app action capability
+        api_response = api_instance.capabilities1(app_bar_uuid, app_action_request)
+        print("The response of AppBarsApi->capabilities1:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AppBarsApi->capabilities1: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_bar_uuid** | **str**|  | 
+ **app_action_request** | [**AppActionRequest**](AppActionRequest.md)|  | 
+
+### Return type
+
+[**SuccessResponseObject**](SuccessResponseObject.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **invoke**
+> SuccessResponseObject invoke(app_bar_uuid, app_action_request)
+
+Invoke a supported installed app action
+
+Rechecks capabilities and caller permissions. requestId must be a stable UUID retained across retries; the app deduplicates external effects.
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.app_action_request import AppActionRequest
+from caraer_client.models.success_response_object import SuccessResponseObject
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.AppBarsApi(api_client)
+    app_bar_uuid = 'app_bar_uuid_example' # str | 
+    app_action_request = caraer_client.AppActionRequest() # AppActionRequest | 
+
+    try:
+        # Invoke a supported installed app action
+        api_response = api_instance.invoke(app_bar_uuid, app_action_request)
+        print("The response of AppBarsApi->invoke:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AppBarsApi->invoke: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **app_bar_uuid** | **str**|  | 
+ **app_action_request** | [**AppActionRequest**](AppActionRequest.md)|  | 
+
+### Return type
+
+[**SuccessResponseObject**](SuccessResponseObject.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_app_bars**
 > ShowResponseListInstalledAppBarDTO list_app_bars(location, object=object, record_uuid=record_uuid, view_id=view_id, trait=trait, suite=suite, navigation_placement=navigation_placement)

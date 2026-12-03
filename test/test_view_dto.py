@@ -35,6 +35,7 @@ class TestViewDTO(unittest.TestCase):
         model = ViewDTO()
         if include_optional:
             return ViewDTO(
+                creation_request_id = '',
                 uuid = '0',
                 name = '',
                 label = '',
@@ -74,6 +75,7 @@ class TestViewDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -146,6 +148,7 @@ class TestViewDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -218,6 +221,7 @@ class TestViewDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -261,6 +265,7 @@ class TestViewDTO(unittest.TestCase):
                 personal = True,
                 trait = '',
                 filters = caraer_client.models.filter.Filter(
+                    strict = True, 
                     groups = [
                         caraer_client.models.filter_group.FilterGroup(
                             items = null, )
@@ -317,6 +322,10 @@ class TestViewDTO(unittest.TestCase):
                 calendar_color_by = '',
                 default_view = True,
                 is_internally_public = True,
+                smart_content_context = caraer_client.models.smart_content_context.SmartContentContext(
+                    object = '', 
+                    record_uuid = '', 
+                    timezone = '', ),
                 analytics = caraer_client.models.analytics_dashboard_config.AnalyticsDashboardConfig(
                     version = 56, 
                     columns = 56, 
@@ -331,6 +340,7 @@ class TestViewDTO(unittest.TestCase):
                             w = 56, 
                             h = 56, 
                             filter = caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -371,6 +381,7 @@ class TestViewDTO(unittest.TestCase):
                                     label = '', 
                                     main_object = '', 
                                     filter = caraer_client.models.filter.Filter(
+                                        strict = True, 
                                         groups = [
                                             caraer_client.models.filter_group.FilterGroup(
                                                 items = null, )

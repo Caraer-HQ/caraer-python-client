@@ -47,6 +47,13 @@ class TestCMSV2PublicApi(unittest.TestCase):
         """
         pass
 
+    def test_history_preview(self) -> None:
+        """Test case for history_preview
+
+        Render a draft snapshot using its signed preview grant
+        """
+        pass
+
     def test_menus(self) -> None:
         """Test case for menus
 
@@ -86,6 +93,13 @@ class TestCMSV2PublicApi(unittest.TestCase):
         """Test case for records
 
         Public records visible in an environment
+        """
+        pass
+
+    def test_redeem_app_bar_sign_in(self) -> None:
+        """Test case for redeem_app_bar_sign_in
+
+        Redeem a same-workspace CMS app bar sign-in code
         """
         pass
 

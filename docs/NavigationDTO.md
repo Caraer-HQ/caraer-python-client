@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **suites** | **List[str]** |  | [optional] 
 **tools** | [**WebMenuDTO**](WebMenuDTO.md) |  | [optional] 
 **settings** | [**WebMenuDTO**](WebMenuDTO.md) |  | [optional] 
+**assistant** | **Dict[str, bool]** |  | [optional] 
 
 ## Example
 

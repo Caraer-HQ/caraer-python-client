@@ -62,6 +62,7 @@ class TestShowResponseWebpageMapLocationsDTO(unittest.TestCase):
                             href = '', 
                             filter_properties = [
                                 caraer_client.models.property_dto.PropertyDTO(
+                                    property_history_available = True, 
                                     uuid = '0', 
                                     name = '', 
                                     label = '', 

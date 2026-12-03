@@ -26,10 +26,24 @@ class TestBillingApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_download_invoice(self) -> None:
+        """Test case for download_invoice
+
+        Get a short-lived PDF link for a selected-workspace invoice
+        """
+        pass
+
     def test_get_status(self) -> None:
         """Test case for get_status
 
         Get billing enforcement status
+        """
+        pass
+
+    def test_list_invoices(self) -> None:
+        """Test case for list_invoices
+
+        List invoices for the selected workspace
         """
         pass
 

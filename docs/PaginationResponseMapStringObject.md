@@ -12,6 +12,8 @@ Name | Type | Description | Notes
 **page** | **int** | The current page number (starts from 1). | [optional] 
 **per_page** | **int** | The number of items displayed per page. | [optional] 
 **last_page** | **int** | The last page number available for the pagination. | [optional] 
+**strict_filter_applied** | **bool** | True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement. | [optional] 
+**selection_restricted** | **bool** | Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules. | [optional] 
 
 ## Example
 

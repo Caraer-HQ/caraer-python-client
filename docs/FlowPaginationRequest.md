@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **show_items** | [**List[ShowItem]**](ShowItem.md) |  | [optional] 
 **page** | **int** | The page index (one-based) to request. | [optional] 
 **limit** | **int** | The number of records to retrieve per page. | [optional] 
+**smart_content_context** | [**SmartContentContext**](SmartContentContext.md) |  | [optional] 
 **filter** | [**Filter**](Filter.md) | Filters applied to the query. | [optional] 
 **sort** | [**List[SortItem]**](SortItem.md) | Sorting options for the query. | [optional] 
 **show** | [**List[ShowItem]**](ShowItem.md) | Specifies what data to show in the response. | [optional] 

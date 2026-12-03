@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
+from caraer_client.models.conflicting_record import ConflictingRecord
 from caraer_client.models.not_found_error_cause import NotFoundErrorCause
 from caraer_client.models.not_found_error_cause_stack_trace_inner import NotFoundErrorCauseStackTraceInner
 from typing import Optional, Set
@@ -38,7 +39,8 @@ class ValidationError(BaseModel):
     message: StrictStr = Field(description="The error message providing details about the failure.", json_schema_extra={"examples": ["Invalid file type."]})
     correction_suggestion: StrictStr = Field(description="A suggestion on how to correct the error.", alias="correctionSuggestion", json_schema_extra={"examples": ["Try uploading a different file type."]})
     var_class: Optional[StrictStr] = Field(default=None, alias="class")
-    __properties: ClassVar[List[str]] = ["cause", "stackTrace", "suppressed", "localizedMessage", "type", "field", "message", "correctionSuggestion", "class"]
+    conflicting_record: Optional[ConflictingRecord] = Field(default=None, alias="conflictingRecord")
+    __properties: ClassVar[List[str]] = ["cause", "stackTrace", "suppressed", "localizedMessage", "type", "field", "message", "correctionSuggestion", "class", "conflictingRecord"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
@@ -101,6 +103,9 @@ class ValidationError(BaseModel):
             for _item_suppressed in self.suppressed:
                 _items.append(_item_suppressed.to_dict() if _item_suppressed is not None else None)
             _dict['suppressed'] = _items
+        # override the default output from pydantic by calling `to_dict()` of conflicting_record
+        if self.conflicting_record:
+            _dict['conflictingRecord'] = self.conflicting_record.to_dict()
         return _dict
 
     @classmethod
@@ -121,7 +126,8 @@ class ValidationError(BaseModel):
             "field": obj.get("field"),
             "message": obj.get("message"),
             "correctionSuggestion": obj.get("correctionSuggestion"),
-            "class": obj.get("class")
+            "class": obj.get("class"),
+            "conflictingRecord": ConflictingRecord.from_dict(obj["conflictingRecord"]) if obj.get("conflictingRecord") is not None else None
         })
         return _obj
 

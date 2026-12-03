@@ -26,6 +26,20 @@ class TestAppBarsApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
+    def test_capabilities1(self) -> None:
+        """Test case for capabilities1
+
+        Discover an installed app action capability
+        """
+        pass
+
+    def test_invoke(self) -> None:
+        """Test case for invoke
+
+        Invoke a supported installed app action
+        """
+        pass
+
     def test_list_app_bars(self) -> None:
         """Test case for list_app_bars
 

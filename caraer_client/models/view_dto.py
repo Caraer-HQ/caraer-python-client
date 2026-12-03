@@ -24,6 +24,7 @@ from caraer_client.models.analytics_dashboard_config import AnalyticsDashboardCo
 from caraer_client.models.filter import Filter
 from caraer_client.models.record import Record
 from caraer_client.models.show_item import ShowItem
+from caraer_client.models.smart_content_context import SmartContentContext
 from caraer_client.models.sort_item import SortItem
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,6 +34,7 @@ class ViewDTO(BaseModel):
     """
     ViewDTO
     """ # noqa: E501
+    creation_request_id: Optional[StrictStr] = Field(default=None, alias="creationRequestId")
     uuid: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Unique identifier for the entity")
     name: Optional[StrictStr] = None
     label: Optional[StrictStr] = Field(default=None, description="Display label for the entity, can be different from name")
@@ -71,8 +73,9 @@ class ViewDTO(BaseModel):
     calendar_color_by: Optional[StrictStr] = Field(default=None, alias="calendarColorBy")
     default_view: Optional[StrictBool] = Field(default=None, alias="defaultView")
     is_internally_public: Optional[StrictBool] = Field(default=None, alias="isInternallyPublic")
+    smart_content_context: Optional[SmartContentContext] = Field(default=None, alias="smartContentContext")
     analytics: Optional[AnalyticsDashboardConfig] = None
-    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "favorite", "team", "shared", "personal", "trait", "filters", "shows", "sorts", "limit", "showIcons", "rowHeight", "query", "icon", "flowProperty", "flowPreview", "flowShowUnassigned", "taskProgressProperty", "taskGroupProperty", "taskExpandSubtasks", "taskCollapsedGroupKeys", "taskExpandedTaskUuids", "calendarOverlay", "eventUserUuids", "visibleCalendarUuids", "selectedCalendarUuid", "calendarColorBy", "defaultView", "isInternallyPublic", "analytics"]
+    __properties: ClassVar[List[str]] = ["creationRequestId", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "favorite", "team", "shared", "personal", "trait", "filters", "shows", "sorts", "limit", "showIcons", "rowHeight", "query", "icon", "flowProperty", "flowPreview", "flowShowUnassigned", "taskProgressProperty", "taskGroupProperty", "taskExpandSubtasks", "taskCollapsedGroupKeys", "taskExpandedTaskUuids", "calendarOverlay", "eventUserUuids", "visibleCalendarUuids", "selectedCalendarUuid", "calendarColorBy", "defaultView", "isInternallyPublic", "smartContentContext", "analytics"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -137,6 +140,9 @@ class ViewDTO(BaseModel):
             for _item_sorts in self.sorts:
                 _items.append(_item_sorts.to_dict() if _item_sorts is not None else None)
             _dict['sorts'] = _items
+        # override the default output from pydantic by calling `to_dict()` of smart_content_context
+        if self.smart_content_context:
+            _dict['smartContentContext'] = self.smart_content_context.to_dict()
         # override the default output from pydantic by calling `to_dict()` of analytics
         if self.analytics:
             _dict['analytics'] = self.analytics.to_dict()
@@ -152,6 +158,7 @@ class ViewDTO(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "creationRequestId": obj.get("creationRequestId"),
             "uuid": obj.get("uuid"),
             "name": obj.get("name"),
             "label": obj.get("label"),
@@ -190,6 +197,7 @@ class ViewDTO(BaseModel):
             "calendarColorBy": obj.get("calendarColorBy"),
             "defaultView": obj.get("defaultView"),
             "isInternallyPublic": obj.get("isInternallyPublic"),
+            "smartContentContext": SmartContentContext.from_dict(obj["smartContentContext"]) if obj.get("smartContentContext") is not None else None,
             "analytics": AnalyticsDashboardConfig.from_dict(obj["analytics"]) if obj.get("analytics") is not None else None
         })
         return _obj

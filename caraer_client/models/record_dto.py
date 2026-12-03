@@ -41,9 +41,10 @@ class RecordDTO(BaseModel):
     deleted_by: Optional[Record] = Field(default=None, description="Identifier of the user who deleted the entity", alias="deletedBy")
     index: Optional[StrictInt] = Field(default=None, description="Index number for ordering entities")
     properties: Optional[Dict[str, Any]] = Field(default=None, description="Property values as a name→value map, or a LEGACY array of {name,type,value} objects (same shape as LEGACY GET responses). File properties accept existing company file keys/URLs, an inline upload object {fileName,contentBase64,contentType?}, or a base64 data URL. Bare base64 bytes require the object form with fileName. Multi-file properties also accept an ordered array mixing existing keys/URLs and inline uploads; semicolon-separated keys and null remain supported. Uploads are stored as ordinary file keys after authorization and property validation. File type and configured upload size limits apply; base64 text counts toward the request limit.", json_schema_extra={"examples": [{"resume_file": {"fileName": "notes.txt", "contentBase64": "SGVsbG8gQ2FyYWVyIQ==", "contentType": "text/plain"}}]})
+    expected_properties: Optional[Dict[str, Any]] = Field(default=None, description="Optional exact stored property values required for a conditional update. Every condition requires read permission. A changed value returns HTTP 409 without saving. Use the conditional endpoint so older servers fail safely.", alias="expectedProperties")
     user: Optional[PublicUserDTO] = Field(default=None, description="The user of the record if the user trait is enabled.")
     relations: Optional[List[RecordRelationRequestDTO]] = Field(default=None, description="Relations to create or merge after the record is saved. Each item links to an existing record (uuid) or creates a nested record first.")
-    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "properties", "user", "relations"]
+    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "properties", "expectedProperties", "user", "relations"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -125,6 +126,7 @@ class RecordDTO(BaseModel):
             "deletedBy": Record.from_dict(obj["deletedBy"]) if obj.get("deletedBy") is not None else None,
             "index": obj.get("index"),
             "properties": obj.get("properties"),
+            "expectedProperties": obj.get("expectedProperties"),
             "user": PublicUserDTO.from_dict(obj["user"]) if obj.get("user") is not None else None,
             "relations": [RecordRelationRequestDTO.from_dict(_item) for _item in obj["relations"]] if obj.get("relations") is not None else None
         })

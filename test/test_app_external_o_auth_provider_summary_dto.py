@@ -38,7 +38,8 @@ class TestAppExternalOAuthProviderSummaryDTO(unittest.TestCase):
                 name = '',
                 label = '',
                 logo = '',
-                connection_owner = ''
+                connection_owner = '',
+                allow_multiple_connections = True
             )
         else:
             return AppExternalOAuthProviderSummaryDTO(

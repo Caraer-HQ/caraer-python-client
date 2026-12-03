@@ -14,6 +14,7 @@ Name | Type | Description | Notes
 **message** | **str** | The error message providing details about the failure. | 
 **correction_suggestion** | **str** | A suggestion on how to correct the error. | 
 **var_class** | **str** |  | [optional] 
+**conflicting_record** | [**ConflictingRecord**](ConflictingRecord.md) |  | [optional] 
 
 ## Example
 

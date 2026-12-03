@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **protection** | **Dict[str, Optional[object]]** |  | [optional] 
 **locales** | **List[str]** |  | [optional] 
 **publish_at** | **int** |  | [optional] 
+**published_at** | **int** |  | [optional] 
 **unpublish_at** | **int** |  | [optional] 
 
 ## Example

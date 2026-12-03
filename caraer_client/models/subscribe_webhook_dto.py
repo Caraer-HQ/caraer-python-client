@@ -46,7 +46,7 @@ class SubscribeWebhookDTO(BaseModel):
     relation_filters: Optional[Dict[str, Filter]] = Field(default=None, description="Filter criteria for relations", alias="relationFilters")
     relation_limit: Optional[StrictInt] = Field(default=None, description="Maximum number of relations to include", alias="relationLimit", json_schema_extra={"examples": [10]})
     retry_enabled: Optional[StrictBool] = Field(default=None, description="Whether retry is enabled for failed deliveries (defaults to true if omitted)", alias="retryEnabled", json_schema_extra={"examples": [True]})
-    max_retries: Optional[StrictInt] = Field(default=None, description="Maximum number of retries", alias="maxRetries", json_schema_extra={"examples": [3]})
+    max_retries: Optional[StrictInt] = Field(default=None, description="Maximum retries for direct and legacy delivery. Postgres-backed queued delivery uses the platform retry schedule.", alias="maxRetries", json_schema_extra={"examples": [3]})
     retry_backoff_ms: Optional[StrictInt] = Field(default=None, description="Retry backoff in milliseconds", alias="retryBackoffMs", json_schema_extra={"examples": [1000]})
     trigger_offset_seconds: Optional[StrictInt] = Field(default=None, description="Offset from the target date in seconds (required for date_due webhooks)", alias="triggerOffsetSeconds", json_schema_extra={"examples": [604800]})
     schedule_direction: Optional[StrictStr] = Field(default=None, description="Whether the webhook fires BEFORE or AFTER the target date", alias="scheduleDirection", json_schema_extra={"examples": ["BEFORE"]})

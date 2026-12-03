@@ -29,6 +29,8 @@ class RelationDTO(BaseModel):
     """
     Data transfer object representing a relation between Caraer objects
     """ # noqa: E501
+    record_link_directions: Optional[Dict[str, StrictStr]] = Field(default=None, description="Filter direction by related object name, relative to the related object", alias="recordLinkDirections")
+    show_in_record_relations: Optional[StrictBool] = Field(default=None, description="Explicitly show this system relation in record details for its connected objects", alias="showInRecordRelations")
     uuid: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Unique identifier for the entity")
     name: Optional[StrictStr] = Field(default=None, description="Unique identifier name for the relation")
     label: Optional[StrictStr] = Field(default=None, description="Display label for the relation")
@@ -43,7 +45,7 @@ class RelationDTO(BaseModel):
     objects: Optional[List[CaraerObjectDTO]] = Field(default=None, description="Set of Caraer objects that are part of this relation")
     immutable: Optional[StrictBool] = Field(default=None, description="Whether the relation is immutable")
     editable: Optional[StrictBool] = Field(default=None, description="Whether the relation is editable")
-    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "description", "objects", "immutable", "editable"]
+    __properties: ClassVar[List[str]] = ["recordLinkDirections", "showInRecordRelations", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "description", "objects", "immutable", "editable"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -111,6 +113,8 @@ class RelationDTO(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "recordLinkDirections": obj.get("recordLinkDirections"),
+            "showInRecordRelations": obj.get("showInRecordRelations"),
             "uuid": obj.get("uuid"),
             "name": obj.get("name"),
             "label": obj.get("label"),

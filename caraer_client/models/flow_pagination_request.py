@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from caraer_client.models.crud import CRUD
 from caraer_client.models.filter import Filter
 from caraer_client.models.show_item import ShowItem
+from caraer_client.models.smart_content_context import SmartContentContext
 from caraer_client.models.sort_item import SortItem
 from typing import Optional, Set
 from typing_extensions import Self
@@ -35,6 +36,7 @@ class FlowPaginationRequest(BaseModel):
     show_items: Optional[List[ShowItem]] = Field(default=None, alias="showItems")
     page: Optional[StrictInt] = Field(default=None, description="The page index (one-based) to request.", json_schema_extra={"examples": [1]})
     limit: Optional[StrictInt] = Field(default=None, description="The number of records to retrieve per page.", json_schema_extra={"examples": [10]})
+    smart_content_context: Optional[SmartContentContext] = Field(default=None, alias="smartContentContext")
     filter: Optional[Filter] = Field(default=None, description="Filters applied to the query.")
     sort: Optional[List[SortItem]] = Field(default=None, description="Sorting options for the query.")
     show: Optional[List[ShowItem]] = Field(default=None, description="Specifies what data to show in the response.")
@@ -43,7 +45,7 @@ class FlowPaginationRequest(BaseModel):
     main_object: StrictStr = Field(description="Required concrete object name or pipe-separated object names. Smart-content placeholders are not supported.", alias="mainObject", json_schema_extra={"examples": ["user"]})
     column: Optional[StrictStr] = Field(default=None, description="Column name for sorting or filtering data", json_schema_extra={"examples": ["status"]})
     var_property: Optional[StrictStr] = Field(default=None, description="UUID of the property used in the request", alias="property", json_schema_extra={"examples": ["123e4567-e89b-12d3-a456-426614174000"]})
-    __properties: ClassVar[List[str]] = ["crud", "showItems", "page", "limit", "filter", "sort", "show", "query", "preview", "mainObject", "column", "property"]
+    __properties: ClassVar[List[str]] = ["crud", "showItems", "page", "limit", "smartContentContext", "filter", "sort", "show", "query", "preview", "mainObject", "column", "property"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -93,6 +95,9 @@ class FlowPaginationRequest(BaseModel):
             for _item_show_items in self.show_items:
                 _items.append(_item_show_items.to_dict() if _item_show_items is not None else None)
             _dict['showItems'] = _items
+        # override the default output from pydantic by calling `to_dict()` of smart_content_context
+        if self.smart_content_context:
+            _dict['smartContentContext'] = self.smart_content_context.to_dict()
         # override the default output from pydantic by calling `to_dict()` of filter
         if self.filter:
             _dict['filter'] = self.filter.to_dict()
@@ -124,6 +129,7 @@ class FlowPaginationRequest(BaseModel):
             "showItems": [ShowItem.from_dict(_item) for _item in obj["showItems"]] if obj.get("showItems") is not None else None,
             "page": obj.get("page"),
             "limit": obj.get("limit"),
+            "smartContentContext": SmartContentContext.from_dict(obj["smartContentContext"]) if obj.get("smartContentContext") is not None else None,
             "filter": Filter.from_dict(obj["filter"]) if obj.get("filter") is not None else None,
             "sort": [SortItem.from_dict(_item) for _item in obj["sort"]] if obj.get("sort") is not None else None,
             "show": [ShowItem.from_dict(_item) for _item in obj["show"]] if obj.get("show") is not None else None,

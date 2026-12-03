@@ -72,6 +72,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                 hidden = True,
                 advanced = True,
                 group = '',
+                tab = '',
                 fields = [
                     caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
                         name = '', 
@@ -111,6 +112,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                         hidden = True, 
                         advanced = True, 
                         group = '', 
+                        tab = '', 
                         fields = [
                             caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
                                 name = '', 
@@ -150,9 +152,11 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                 hidden = True, 
                                 advanced = True, 
                                 group = '', 
+                                tab = '', 
                                 filter_traits = [
                                     ''
                                     ], 
+                                filter_object = '', 
                                 visible_when = [
                                     caraer_client.models.app_setting_condition.AppSettingCondition(
                                         field = '', 
@@ -193,8 +197,8 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                settings_group = True, 
                                 action = True, 
+                                settings_group = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -205,6 +209,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                         filter_traits = [
                             ''
                             ], 
+                        filter_object = '', 
                         visible_when = [
                             caraer_client.models.app_setting_condition.AppSettingCondition(
                                 field = '', 
@@ -250,12 +255,14 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                 hidden = True, 
                                 advanced = True, 
                                 group = '', 
+                                tab = '', 
                                 fields = [
                                     
                                     ], 
                                 filter_traits = [
                                     ''
                                     ], 
+                                filter_object = '', 
                                 visible_when = [
                                     caraer_client.models.app_setting_condition.AppSettingCondition(
                                         field = '', 
@@ -293,8 +300,8 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                settings_group = True, 
                                 action = True, 
+                                settings_group = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -333,8 +340,8 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                 ], 
                             record_target = True, ), 
                         value_scope = '', 
-                        settings_group = True, 
                         action = True, 
+                        settings_group = True, 
                         filter_property_types = [
                             ''
                             ], 
@@ -345,6 +352,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                 filter_traits = [
                     ''
                     ],
+                filter_object = '',
                 visible_when = [
                     caraer_client.models.app_setting_condition.AppSettingCondition(
                         field = '', 
@@ -390,6 +398,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                         hidden = True, 
                         advanced = True, 
                         group = '', 
+                        tab = '', 
                         fields = [
                             caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
                                 name = '', 
@@ -429,9 +438,11 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                 hidden = True, 
                                 advanced = True, 
                                 group = '', 
+                                tab = '', 
                                 filter_traits = [
                                     ''
                                     ], 
+                                filter_object = '', 
                                 visible_when = [
                                     caraer_client.models.app_setting_condition.AppSettingCondition(
                                         field = '', 
@@ -469,8 +480,8 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                settings_group = True, 
                                 action = True, 
+                                settings_group = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -481,6 +492,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                         filter_traits = [
                             ''
                             ], 
+                        filter_object = '', 
                         visible_when = [
                             caraer_client.models.app_setting_condition.AppSettingCondition(
                                 field = '', 
@@ -518,8 +530,8 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                 ], 
                             record_target = True, ), 
                         value_scope = '', 
-                        settings_group = True, 
                         action = True, 
+                        settings_group = True, 
                         filter_property_types = [
                             ''
                             ], 
@@ -558,8 +570,8 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                         ], 
                     record_target = True, ),
                 value_scope = '',
-                settings_group = True,
                 action = True,
+                settings_group = True,
                 filter_property_types = [
                     ''
                     ],

@@ -49,7 +49,8 @@ class AppExternalOAuthProviderDTO(BaseModel):
     scopes: Optional[List[StrictStr]] = None
     pkce: Optional[StrictBool] = None
     connection_owner: Optional[StrictStr] = Field(default=None, alias="connectionOwner")
-    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "preset", "logo", "authorizeUrl", "tokenUrl", "clientId", "clientSecret", "hasClientSecret", "scopes", "pkce", "connectionOwner"]
+    allow_multiple_connections: Optional[StrictBool] = Field(default=None, description="Whether a user can create more than one connection for this provider in an installation", alias="allowMultipleConnections")
+    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "preset", "logo", "authorizeUrl", "tokenUrl", "clientId", "clientSecret", "hasClientSecret", "scopes", "pkce", "connectionOwner", "allowMultipleConnections"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -130,7 +131,8 @@ class AppExternalOAuthProviderDTO(BaseModel):
             "hasClientSecret": obj.get("hasClientSecret"),
             "scopes": obj.get("scopes"),
             "pkce": obj.get("pkce"),
-            "connectionOwner": obj.get("connectionOwner")
+            "connectionOwner": obj.get("connectionOwner"),
+            "allowMultipleConnections": obj.get("allowMultipleConnections")
         })
         return _obj
 

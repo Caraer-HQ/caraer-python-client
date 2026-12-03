@@ -74,6 +74,7 @@ class TestPageContentDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -146,6 +147,7 @@ class TestPageContentDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -218,6 +220,7 @@ class TestPageContentDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -367,6 +370,7 @@ class TestPageContentDTO(unittest.TestCase):
                     filter_subtitle = '', 
                     filter_properties = [
                         caraer_client.models.property_dto.PropertyDTO(
+                            property_history_available = True, 
                             uuid = '0', 
                             name = '', 
                             label = '', 
@@ -457,6 +461,7 @@ class TestPageContentDTO(unittest.TestCase):
                             href = '', 
                             filter_properties = [
                                 caraer_client.models.property_dto.PropertyDTO(
+                                    property_history_available = True, 
                                     uuid = '0', 
                                     name = '', 
                                     label = '', 

@@ -59,7 +59,8 @@ class TestSuccessResponseListAppExternalOAuthProviderDTO(unittest.TestCase):
                             ''
                             ], 
                         pkce = True, 
-                        connection_owner = '', )
+                        connection_owner = '', 
+                        allow_multiple_connections = True, )
                     ]
             )
         else:

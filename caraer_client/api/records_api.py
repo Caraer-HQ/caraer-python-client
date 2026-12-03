@@ -15,7 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictBool, StrictStr, field_validator
+from pydantic import Field, StrictBool, StrictInt, StrictStr, field_validator
 from typing import Any, Dict, Optional
 from typing_extensions import Annotated
 from caraer_client.models.advanced_record_query_request import AdvancedRecordQueryRequest
@@ -34,10 +34,12 @@ from caraer_client.models.pagination_response_object import PaginationResponseOb
 from caraer_client.models.pagination_response_preview_dto import PaginationResponsePreviewDTO
 from caraer_client.models.record_dto import RecordDTO
 from caraer_client.models.record_pagination_request import RecordPaginationRequest
+from caraer_client.models.record_write_request import RecordWriteRequest
 from caraer_client.models.relation_capability_request import RelationCapabilityRequest
 from caraer_client.models.relation_edge_request_dto import RelationEdgeRequestDTO
 from caraer_client.models.search_request import SearchRequest
 from caraer_client.models.show_response_object import ShowResponseObject
+from caraer_client.models.show_response_page import ShowResponsePage
 from caraer_client.models.show_response_preview_dto import ShowResponsePreviewDTO
 from caraer_client.models.show_response_relation_capabilities import ShowResponseRelationCapabilities
 from caraer_client.models.success_response_aggregate_response import SuccessResponseAggregateResponse
@@ -51,6 +53,7 @@ from caraer_client.models.success_response_suggest_analytics_widgets_response im
 from caraer_client.models.success_response_table import SuccessResponseTable
 from caraer_client.models.suggest_analytics_widgets_request import SuggestAnalyticsWidgetsRequest
 from caraer_client.models.update_response import UpdateResponse
+from caraer_client.models.update_response_object import UpdateResponseObject
 
 from caraer_client.api_client import ApiClient, RequestSerialized
 from caraer_client.api_response import ApiResponse
@@ -1231,7 +1234,7 @@ class RecordsApi:
     ) -> BulkEditRecordsResponse:
         """Bulk create or update records
 
-        Creates or updates multiple records in one request. Returns HTTP 201 when every item succeeds (no per-record errors). Returns HTTP 200 when one or more items fail validation; successful items are still persisted and listed in data.records, with failures in errors.
+        Synchronous by default. Opt in with execution=async, the exact Accept media type application/vnd.caraer.bulk-task+json, and an Idempotency-Key. The task Location can be polled independently.
 
         :param object_name: (required)
         :type object_name: str
@@ -1275,6 +1278,12 @@ class RecordsApi:
             '201': "BulkEditRecordsResponse",
             '200': "BulkEditRecordsResponse",
             '400': "ErrorResponse",
+            '406': "BulkEditRecordsResponse",
+            '409': "BulkEditRecordsResponse",
+            '410': "BulkEditRecordsResponse",
+            '413': "BulkEditRecordsResponse",
+            '429': "BulkEditRecordsResponse",
+            '503': "BulkEditRecordsResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -1312,7 +1321,7 @@ class RecordsApi:
     ) -> ApiResponse[BulkEditRecordsResponse]:
         """Bulk create or update records
 
-        Creates or updates multiple records in one request. Returns HTTP 201 when every item succeeds (no per-record errors). Returns HTTP 200 when one or more items fail validation; successful items are still persisted and listed in data.records, with failures in errors.
+        Synchronous by default. Opt in with execution=async, the exact Accept media type application/vnd.caraer.bulk-task+json, and an Idempotency-Key. The task Location can be polled independently.
 
         :param object_name: (required)
         :type object_name: str
@@ -1356,6 +1365,12 @@ class RecordsApi:
             '201': "BulkEditRecordsResponse",
             '200': "BulkEditRecordsResponse",
             '400': "ErrorResponse",
+            '406': "BulkEditRecordsResponse",
+            '409': "BulkEditRecordsResponse",
+            '410': "BulkEditRecordsResponse",
+            '413': "BulkEditRecordsResponse",
+            '429': "BulkEditRecordsResponse",
+            '503': "BulkEditRecordsResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -1393,7 +1408,7 @@ class RecordsApi:
     ) -> RESTResponseType:
         """Bulk create or update records
 
-        Creates or updates multiple records in one request. Returns HTTP 201 when every item succeeds (no per-record errors). Returns HTTP 200 when one or more items fail validation; successful items are still persisted and listed in data.records, with failures in errors.
+        Synchronous by default. Opt in with execution=async, the exact Accept media type application/vnd.caraer.bulk-task+json, and an Idempotency-Key. The task Location can be polled independently.
 
         :param object_name: (required)
         :type object_name: str
@@ -1437,6 +1452,12 @@ class RecordsApi:
             '201': "BulkEditRecordsResponse",
             '200': "BulkEditRecordsResponse",
             '400': "ErrorResponse",
+            '406': "BulkEditRecordsResponse",
+            '409': "BulkEditRecordsResponse",
+            '410': "BulkEditRecordsResponse",
+            '413': "BulkEditRecordsResponse",
+            '429': "BulkEditRecordsResponse",
+            '503': "BulkEditRecordsResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -1805,6 +1826,322 @@ class RecordsApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/api/v2/records/relations/capabilities',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def conditional_update(
+        self,
+        object_name: StrictStr,
+        uuid: StrictStr,
+        record_write_request: RecordWriteRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> UpdateResponseObject:
+        """Conditionally update a record
+
+        Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
+
+        :param object_name: (required)
+        :type object_name: str
+        :param uuid: (required)
+        :type uuid: str
+        :param record_write_request: (required)
+        :type record_write_request: RecordWriteRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._conditional_update_serialize(
+            object_name=object_name,
+            uuid=uuid,
+            record_write_request=record_write_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UpdateResponseObject",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def conditional_update_with_http_info(
+        self,
+        object_name: StrictStr,
+        uuid: StrictStr,
+        record_write_request: RecordWriteRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[UpdateResponseObject]:
+        """Conditionally update a record
+
+        Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
+
+        :param object_name: (required)
+        :type object_name: str
+        :param uuid: (required)
+        :type uuid: str
+        :param record_write_request: (required)
+        :type record_write_request: RecordWriteRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._conditional_update_serialize(
+            object_name=object_name,
+            uuid=uuid,
+            record_write_request=record_write_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UpdateResponseObject",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def conditional_update_without_preload_content(
+        self,
+        object_name: StrictStr,
+        uuid: StrictStr,
+        record_write_request: RecordWriteRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Conditionally update a record
+
+        Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
+
+        :param object_name: (required)
+        :type object_name: str
+        :param uuid: (required)
+        :type uuid: str
+        :param record_write_request: (required)
+        :type record_write_request: RecordWriteRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._conditional_update_serialize(
+            object_name=object_name,
+            uuid=uuid,
+            record_write_request=record_write_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "UpdateResponseObject",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _conditional_update_serialize(
+        self,
+        object_name,
+        uuid,
+        record_write_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if object_name is not None:
+            _path_params['objectName'] = object_name
+        if uuid is not None:
+            _path_params['uuid'] = uuid
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if record_write_request is not None:
+            _body_params = record_write_request
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='PUT',
+            resource_path='/api/v2/records/{objectName}/{uuid}/conditional',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -2605,6 +2942,7 @@ class RecordsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SuccessResponseString",
             '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '500': "ErrorResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
@@ -2692,6 +3030,7 @@ class RecordsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SuccessResponseString",
             '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '500': "ErrorResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
@@ -2779,6 +3118,7 @@ class RecordsApi:
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "SuccessResponseString",
             '404': "ErrorResponse",
+            '409': "ErrorResponse",
             '500': "ErrorResponse",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
@@ -5779,6 +6119,394 @@ class RecordsApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/api/v2/records/{uuid}/previews/{name}',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def property_history(
+        self,
+        object_name: StrictStr,
+        uuid: StrictStr,
+        property_uuid: Optional[StrictStr] = None,
+        source: Optional[StrictStr] = None,
+        var_from: Optional[StrictInt] = None,
+        to: Optional[StrictInt] = None,
+        cursor: Optional[StrictStr] = None,
+        limit: Optional[StrictInt] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ShowResponsePage:
+        """Read committed property changes for a record
+
+
+        :param object_name: (required)
+        :type object_name: str
+        :param uuid: (required)
+        :type uuid: str
+        :param property_uuid:
+        :type property_uuid: str
+        :param source:
+        :type source: str
+        :param var_from:
+        :type var_from: int
+        :param to:
+        :type to: int
+        :param cursor:
+        :type cursor: str
+        :param limit:
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._property_history_serialize(
+            object_name=object_name,
+            uuid=uuid,
+            property_uuid=property_uuid,
+            source=source,
+            var_from=var_from,
+            to=to,
+            cursor=cursor,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponsePage",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def property_history_with_http_info(
+        self,
+        object_name: StrictStr,
+        uuid: StrictStr,
+        property_uuid: Optional[StrictStr] = None,
+        source: Optional[StrictStr] = None,
+        var_from: Optional[StrictInt] = None,
+        to: Optional[StrictInt] = None,
+        cursor: Optional[StrictStr] = None,
+        limit: Optional[StrictInt] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ShowResponsePage]:
+        """Read committed property changes for a record
+
+
+        :param object_name: (required)
+        :type object_name: str
+        :param uuid: (required)
+        :type uuid: str
+        :param property_uuid:
+        :type property_uuid: str
+        :param source:
+        :type source: str
+        :param var_from:
+        :type var_from: int
+        :param to:
+        :type to: int
+        :param cursor:
+        :type cursor: str
+        :param limit:
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._property_history_serialize(
+            object_name=object_name,
+            uuid=uuid,
+            property_uuid=property_uuid,
+            source=source,
+            var_from=var_from,
+            to=to,
+            cursor=cursor,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponsePage",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def property_history_without_preload_content(
+        self,
+        object_name: StrictStr,
+        uuid: StrictStr,
+        property_uuid: Optional[StrictStr] = None,
+        source: Optional[StrictStr] = None,
+        var_from: Optional[StrictInt] = None,
+        to: Optional[StrictInt] = None,
+        cursor: Optional[StrictStr] = None,
+        limit: Optional[StrictInt] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Read committed property changes for a record
+
+
+        :param object_name: (required)
+        :type object_name: str
+        :param uuid: (required)
+        :type uuid: str
+        :param property_uuid:
+        :type property_uuid: str
+        :param source:
+        :type source: str
+        :param var_from:
+        :type var_from: int
+        :param to:
+        :type to: int
+        :param cursor:
+        :type cursor: str
+        :param limit:
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._property_history_serialize(
+            object_name=object_name,
+            uuid=uuid,
+            property_uuid=property_uuid,
+            source=source,
+            var_from=var_from,
+            to=to,
+            cursor=cursor,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponsePage",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _property_history_serialize(
+        self,
+        object_name,
+        uuid,
+        property_uuid,
+        source,
+        var_from,
+        to,
+        cursor,
+        limit,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if object_name is not None:
+            _path_params['objectName'] = object_name
+        if uuid is not None:
+            _path_params['uuid'] = uuid
+        # process the query parameters
+        if property_uuid is not None:
+            
+            _query_params.append(('propertyUuid', property_uuid))
+            
+        if source is not None:
+            
+            _query_params.append(('source', source))
+            
+        if var_from is not None:
+            
+            _query_params.append(('from', var_from))
+            
+        if to is not None:
+            
+            _query_params.append(('to', to))
+            
+        if cursor is not None:
+            
+            _query_params.append(('cursor', cursor))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    '*/*', 
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/v2/records/{objectName}/{uuid}/property-history',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

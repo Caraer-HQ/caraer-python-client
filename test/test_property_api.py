@@ -82,6 +82,13 @@ class TestPropertyApi(unittest.TestCase):
         """
         pass
 
+    def test_patch_tag_option(self) -> None:
+        """Test case for patch_tag_option
+
+        Update a single tag option’s icon or colour
+        """
+        pass
+
     def test_permanently_delete_archived_property(self) -> None:
         """Test case for permanently_delete_archived_property
 

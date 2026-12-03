@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,23 +27,17 @@ class Item(BaseModel):
     """
     Item
     """ # noqa: E501
-    id: Optional[StrictStr] = None
-    title: Optional[StrictStr] = None
-    body: Optional[StrictStr] = None
-    type: Optional[StrictStr] = None
-    icon: Optional[StrictStr] = None
-    action_title: Optional[StrictStr] = Field(default=None, alias="actionTitle")
-    action: Optional[StrictStr] = None
-    data: Optional[Dict[str, Any]] = None
-    sender: Optional[StrictStr] = None
-    company: Optional[StrictStr] = None
-    target_user_uuid: Optional[StrictStr] = Field(default=None, alias="targetUserUuid")
-    created_at: Optional[StrictStr] = Field(default=None, alias="createdAt")
-    updated_at: Optional[StrictStr] = Field(default=None, alias="updatedAt")
-    read_at: Optional[StrictStr] = Field(default=None, alias="readAt")
-    source_app_uuid: Optional[StrictStr] = Field(default=None, alias="sourceAppUuid")
-    app_logo: Optional[StrictStr] = Field(default=None, alias="appLogo")
-    __properties: ClassVar[List[str]] = ["id", "title", "body", "type", "icon", "actionTitle", "action", "data", "sender", "company", "targetUserUuid", "createdAt", "updatedAt", "readAt", "sourceAppUuid", "appLogo"]
+    index: Optional[StrictInt] = None
+    outcome: Optional[StrictStr] = None
+    uuid: Optional[StrictStr] = None
+    client_ref: Optional[StrictStr] = Field(default=None, alias="clientRef")
+    created: Optional[StrictBool] = None
+    code: Optional[StrictStr] = None
+    message: Optional[StrictStr] = None
+    errors: Optional[List[Dict[str, Any]]] = None
+    record_write_outcome: Optional[StrictStr] = Field(default=None, alias="recordWriteOutcome")
+    diagnostic_id: Optional[StrictStr] = Field(default=None, alias="diagnosticId")
+    __properties: ClassVar[List[str]] = ["index", "outcome", "uuid", "clientRef", "created", "code", "message", "errors", "recordWriteOutcome", "diagnosticId"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -96,22 +90,16 @@ class Item(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id"),
-            "title": obj.get("title"),
-            "body": obj.get("body"),
-            "type": obj.get("type"),
-            "icon": obj.get("icon"),
-            "actionTitle": obj.get("actionTitle"),
-            "action": obj.get("action"),
-            "data": obj.get("data"),
-            "sender": obj.get("sender"),
-            "company": obj.get("company"),
-            "targetUserUuid": obj.get("targetUserUuid"),
-            "createdAt": obj.get("createdAt"),
-            "updatedAt": obj.get("updatedAt"),
-            "readAt": obj.get("readAt"),
-            "sourceAppUuid": obj.get("sourceAppUuid"),
-            "appLogo": obj.get("appLogo")
+            "index": obj.get("index"),
+            "outcome": obj.get("outcome"),
+            "uuid": obj.get("uuid"),
+            "clientRef": obj.get("clientRef"),
+            "created": obj.get("created"),
+            "code": obj.get("code"),
+            "message": obj.get("message"),
+            "errors": obj.get("errors"),
+            "recordWriteOutcome": obj.get("recordWriteOutcome"),
+            "diagnosticId": obj.get("diagnosticId")
         })
         return _obj
 

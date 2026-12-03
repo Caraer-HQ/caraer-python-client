@@ -6,6 +6,8 @@ Data transfer object representing a form with its associated properties and stru
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**module** | **str** |  | [optional] 
+**module_fields** | **Dict[str, Optional[object]]** |  | [optional] 
 **uuid** | **str** | Unique identifier for the entity | 
 **name** | **str** | The name of the entity | 
 **label** | **str** | Display label for the entity, can be different from name | [optional] 

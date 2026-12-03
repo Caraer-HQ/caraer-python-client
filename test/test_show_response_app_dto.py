@@ -37,6 +37,7 @@ class TestShowResponseAppDTO(unittest.TestCase):
             return ShowResponseAppDTO(
                 message = 'Success',
                 data = caraer_client.models.app_dto.AppDTO(
+                    installed_version = '', 
                     brandmark_reference = '', 
                     image_reference = '', 
                     uuid = '0', 
@@ -71,6 +72,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                             deleted_at = 56, 
                             deleted_by = null, 
                             index = 56, 
+                            capability = '', 
+                            capability_function = '', 
                             location = 'RECORD_PREVIEW', 
                             iframe_url = '', 
                             icon = '', 
@@ -116,6 +119,7 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                     hidden = True, 
                                     advanced = True, 
                                     group = '', 
+                                    tab = '', 
                                     fields = [
                                         caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
                                             name = '', 
@@ -155,9 +159,11 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                             hidden = True, 
                                             advanced = True, 
                                             group = '', 
+                                            tab = '', 
                                             filter_traits = [
                                                 ''
                                                 ], 
+                                            filter_object = '', 
                                             visible_when = [
                                                 caraer_client.models.app_setting_condition.AppSettingCondition(
                                                     field = '', 
@@ -198,8 +204,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                                     ], 
                                                 record_target = True, ), 
                                             value_scope = '', 
-                                            settings_group = True, 
                                             action = True, 
+                                            settings_group = True, 
                                             filter_property_types = [
                                                 ''
                                                 ], 
@@ -210,6 +216,7 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                     filter_traits = [
                                         ''
                                         ], 
+                                    filter_object = '', 
                                     visible_when = [
                                         caraer_client.models.app_setting_condition.AppSettingCondition(
                                             field = '', 
@@ -255,12 +262,14 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                             hidden = True, 
                                             advanced = True, 
                                             group = '', 
+                                            tab = '', 
                                             fields = [
                                                 
                                                 ], 
                                             filter_traits = [
                                                 ''
                                                 ], 
+                                            filter_object = '', 
                                             visible_when = [
                                                 caraer_client.models.app_setting_condition.AppSettingCondition(
                                                     field = '', 
@@ -298,8 +307,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                                     ], 
                                                 record_target = True, ), 
                                             value_scope = '', 
-                                            settings_group = True, 
                                             action = True, 
+                                            settings_group = True, 
                                             filter_property_types = [
                                                 ''
                                                 ], 
@@ -338,8 +347,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                             ], 
                                         record_target = True, ), 
                                     value_scope = '', 
-                                    settings_group = True, 
                                     action = True, 
+                                    settings_group = True, 
                                     filter_property_types = [
                                         ''
                                         ], 
@@ -411,6 +420,7 @@ class TestShowResponseAppDTO(unittest.TestCase):
                             hidden = True, 
                             advanced = True, 
                             group = '', 
+                            tab = '', 
                             fields = [
                                 caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
                                     name = '', 
@@ -450,9 +460,11 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                     hidden = True, 
                                     advanced = True, 
                                     group = '', 
+                                    tab = '', 
                                     filter_traits = [
                                         ''
                                         ], 
+                                    filter_object = '', 
                                     visible_when = [
                                         caraer_client.models.app_setting_condition.AppSettingCondition(
                                             field = '', 
@@ -493,8 +505,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                             ], 
                                         record_target = True, ), 
                                     value_scope = '', 
-                                    settings_group = True, 
                                     action = True, 
+                                    settings_group = True, 
                                     filter_property_types = [
                                         ''
                                         ], 
@@ -505,6 +517,7 @@ class TestShowResponseAppDTO(unittest.TestCase):
                             filter_traits = [
                                 ''
                                 ], 
+                            filter_object = '', 
                             visible_when = [
                                 caraer_client.models.app_setting_condition.AppSettingCondition(
                                     field = '', 
@@ -550,12 +563,14 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                     hidden = True, 
                                     advanced = True, 
                                     group = '', 
+                                    tab = '', 
                                     fields = [
                                         
                                         ], 
                                     filter_traits = [
                                         ''
                                         ], 
+                                    filter_object = '', 
                                     visible_when = [
                                         caraer_client.models.app_setting_condition.AppSettingCondition(
                                             field = '', 
@@ -593,8 +608,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                             ], 
                                         record_target = True, ), 
                                     value_scope = '', 
-                                    settings_group = True, 
                                     action = True, 
+                                    settings_group = True, 
                                     filter_property_types = [
                                         ''
                                         ], 
@@ -633,8 +648,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                     ], 
                                 record_target = True, ), 
                             value_scope = '', 
-                            settings_group = True, 
                             action = True, 
+                            settings_group = True, 
                             filter_property_types = [
                                 ''
                                 ], 
@@ -655,7 +670,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                             name = '', 
                             label = '', 
                             logo = '', 
-                            connection_owner = '', )
+                            connection_owner = '', 
+                            allow_multiple_connections = True, )
                         ], 
                     webhook_rate_limit_per_minute = 56, 
                     job_rate_limit_per_minute = 56, 

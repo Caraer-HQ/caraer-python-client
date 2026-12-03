@@ -82,6 +82,7 @@ class TestShowResponseCmsPageDTO(unittest.TestCase):
                         ''
                         ], 
                     publish_at = 56, 
+                    published_at = 56, 
                     unpublish_at = 56, )
             )
         else:

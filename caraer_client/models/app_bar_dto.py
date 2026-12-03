@@ -44,6 +44,8 @@ class AppBarDTO(BaseModel):
     deleted_at: Optional[StrictInt] = Field(default=None, description="Unix timestamp when the entity was deleted (null if not deleted)", alias="deletedAt")
     deleted_by: Optional[Record] = Field(default=None, description="Identifier of the user who deleted the entity", alias="deletedBy")
     index: Optional[StrictInt] = Field(default=None, description="Index number for ordering entities")
+    capability: Optional[StrictStr] = None
+    capability_function: Optional[StrictStr] = Field(default=None, alias="capabilityFunction")
     location: Optional[StrictStr] = Field(default=None, description="Bar location: RECORD_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT")
     iframe_url: Optional[StrictStr] = Field(default=None, description="URL for iframe-based locations (supports {recordUuid}, {object}, {viewId}, {trait}, {companyUuid} placeholders)", alias="iframeUrl")
     icon: Optional[StrictStr] = Field(default=None, description="Optional icon name/key for this app bar")
@@ -52,7 +54,7 @@ class AppBarDTO(BaseModel):
     action_label: Optional[StrictStr] = Field(default=None, description="Primary button label in the action dialog", alias="actionLabel")
     settings_schema: Optional[List[AppSettingFieldSchema]] = Field(default=None, description="JSON array of AppSettingFieldSchema (field definitions for action locations)", alias="settingsSchema")
     webhook: Optional[SubscribeWebhookDTO] = Field(default=None, description="Webhook configuration for action-based locations")
-    __properties: ClassVar[List[str]] = ["navigationPlacement", "requiredUserScopes", "routeAliases", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "location", "iframeUrl", "icon", "description", "tooltipLabel", "actionLabel", "settingsSchema", "webhook"]
+    __properties: ClassVar[List[str]] = ["navigationPlacement", "requiredUserScopes", "routeAliases", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "capability", "capabilityFunction", "location", "iframeUrl", "icon", "description", "tooltipLabel", "actionLabel", "settingsSchema", "webhook"]
 
     @field_validator('navigation_placement')
     def navigation_placement_validate_enum(cls, value):
@@ -156,6 +158,8 @@ class AppBarDTO(BaseModel):
             "deletedAt": obj.get("deletedAt"),
             "deletedBy": Record.from_dict(obj["deletedBy"]) if obj.get("deletedBy") is not None else None,
             "index": obj.get("index"),
+            "capability": obj.get("capability"),
+            "capabilityFunction": obj.get("capabilityFunction"),
             "location": obj.get("location"),
             "iframeUrl": obj.get("iframeUrl"),
             "icon": obj.get("icon"),

@@ -30,12 +30,15 @@ class GridItemDTO(BaseModel):
     Represents a single cell within a form grid, which can contain a property, text, nested form, or other form elements
     """ # noqa: E501
     var_property: Optional[PropertyDTO] = Field(default=None, description="The property associated with this grid item, typically representing a form field or input", alias="property")
+    id: Optional[StrictStr] = None
+    input: Optional[StrictStr] = None
+    input_fields: Optional[Dict[str, Any]] = Field(default=None, alias="inputFields")
     text: Optional[StrictStr] = Field(default=None, description="Static text content to be displayed in this grid cell")
     form: Optional[FormDTO] = Field(default=None, description="A nested form that can be embedded within this grid cell")
     submit_button: Optional[StrictStr] = Field(default=None, description="The text of the submit button for this grid item", alias="submitButton")
     settings: Optional[GridItemSettingsDTO] = Field(default=None, description="Configuration settings for this grid item, including display and validation rules")
     value: Optional[StrictStr] = Field(default=None, description="The value of this grid item, used for form submissions")
-    __properties: ClassVar[List[str]] = ["property", "text", "form", "submitButton", "settings", "value"]
+    __properties: ClassVar[List[str]] = ["property", "id", "input", "inputFields", "text", "form", "submitButton", "settings", "value"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,6 +101,9 @@ class GridItemDTO(BaseModel):
 
         _obj = cls.model_validate({
             "property": PropertyDTO.from_dict(obj["property"]) if obj.get("property") is not None else None,
+            "id": obj.get("id"),
+            "input": obj.get("input"),
+            "inputFields": obj.get("inputFields"),
             "text": obj.get("text"),
             "form": FormDTO.from_dict(obj["form"]) if obj.get("form") is not None else None,
             "submitButton": obj.get("submitButton"),

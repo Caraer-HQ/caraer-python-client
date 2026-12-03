@@ -35,6 +35,7 @@ class TestPropertyDTO(unittest.TestCase):
         model = PropertyDTO()
         if include_optional:
             return PropertyDTO(
+                property_history_available = True,
                 uuid = '0',
                 name = '',
                 label = '',
@@ -74,6 +75,7 @@ class TestPropertyDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -146,6 +148,7 @@ class TestPropertyDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -218,6 +221,7 @@ class TestPropertyDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -280,6 +284,7 @@ class TestPropertyDTO(unittest.TestCase):
                 hidden = True,
                 lifecycle_active = True,
                 required_filter = caraer_client.models.filter.Filter(
+                    strict = True, 
                     groups = [
                         caraer_client.models.filter_group.FilterGroup(
                             items = null, )

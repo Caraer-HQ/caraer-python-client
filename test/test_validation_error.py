@@ -81,7 +81,10 @@ class TestValidationError(unittest.TestCase):
                 var_field = '',
                 message = 'Invalid file type.',
                 correction_suggestion = 'Try uploading a different file type.',
-                var_class = ''
+                var_class = '',
+                conflicting_record = caraer_client.models.conflicting_record.ConflictingRecord(
+                    object_name = '', 
+                    uuid = '', )
             )
         else:
             return ValidationError(

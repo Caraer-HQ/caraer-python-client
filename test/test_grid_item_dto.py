@@ -36,6 +36,7 @@ class TestGridItemDTO(unittest.TestCase):
         if include_optional:
             return GridItemDTO(
                 var_property = caraer_client.models.property_dto.PropertyDTO(
+                    property_history_available = True, 
                     uuid = '0', 
                     name = '', 
                     label = '', 
@@ -84,8 +85,17 @@ class TestGridItemDTO(unittest.TestCase):
                     sensitive = True, 
                     min_and_max_value = null, 
                     pinned = True, ),
+                id = '',
+                input = '',
+                input_fields = {
+                    'key' : null
+                    },
                 text = '',
                 form = caraer_client.models.form_dto.FormDTO(
+                    module = '', 
+                    module_fields = {
+                        'key' : null
+                        }, 
                     uuid = '0', 
                     name = '0', 
                     label = '', 
@@ -108,6 +118,11 @@ class TestGridItemDTO(unittest.TestCase):
                                 [
                                     caraer_client.models.grid_item_dto.GridItemDTO(
                                         property = null, 
+                                        id = '', 
+                                        input = '', 
+                                        input_fields = {
+                                            'key' : null
+                                            }, 
                                         text = '', 
                                         form = null, 
                                         submit_button = '', 

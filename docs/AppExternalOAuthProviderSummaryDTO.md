@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **label** | **str** |  | [optional] 
 **logo** | **str** |  | [optional] 
 **connection_owner** | **str** |  | [optional] 
+**allow_multiple_connections** | **bool** | Whether a user can create more than one connection for this provider in an installation | [optional] 
 
 ## Example
 

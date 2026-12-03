@@ -12,8 +12,10 @@ Method | HTTP request | Description
 [**get**](CMSV2PagesApi.md#get) | **GET** /api/v2/webpages/v2/pages/{recordUuid} | Load a page for the builder
 [**get_template**](CMSV2PagesApi.md#get_template) | **GET** /api/v2/webpages/v2/pages/templates/{objectUuid} | CMS v2 object template document
 [**history**](CMSV2PagesApi.md#history) | **GET** /api/v2/webpages/v2/pages/{recordUuid}/history | Draft snapshots for one locale
+[**history_preview_link**](CMSV2PagesApi.md#history_preview_link) | **GET** /api/v2/webpages/v2/pages/{recordUuid}/history/snapshot/{snapshotId}/preview-link | Signed read-only preview URL for one draft snapshot
 [**host_on_environment**](CMSV2PagesApi.md#host_on_environment) | **POST** /api/v2/webpages/v2/pages/{recordUuid}/environments/{key}/host | Host this page on another environment
 [**library**](CMSV2PagesApi.md#library) | **GET** /api/v2/webpages/v2/pages/library/modules | Modules available to this company
+[**live_link**](CMSV2PagesApi.md#live_link) | **GET** /api/v2/webpages/v2/pages/{recordUuid}/live-link | Get the public URL of a published page in the selected environment
 [**module_replacement_action**](CMSV2PagesApi.md#module_replacement_action) | **POST** /api/v2/webpages/v2/pages/{recordUuid}/module-replacements/{replacementId}/{action} | Cancel or retry a module replacement
 [**module_replacements**](CMSV2PagesApi.md#module_replacements) | **GET** /api/v2/webpages/v2/pages/{recordUuid}/module-replacements | Check durable module replacements and apply ready builds to the draft
 [**patch**](CMSV2PagesApi.md#patch) | **POST** /api/v2/webpages/v2/pages/{recordUuid}/patch | Apply patches to a page draft
@@ -22,6 +24,7 @@ Method | HTTP request | Description
 [**publish**](CMSV2PagesApi.md#publish) | **PUT** /api/v2/webpages/v2/pages/{recordUuid}/publish | Publish one locale, or all of them
 [**publish_template**](CMSV2PagesApi.md#publish_template) | **PUT** /api/v2/webpages/v2/pages/templates/{objectUuid}/publish | Publish a template draft and update linked live pages
 [**restore_history**](CMSV2PagesApi.md#restore_history) | **POST** /api/v2/webpages/v2/pages/{recordUuid}/history/{index}/restore | Restore a draft snapshot
+[**restore_history_snapshot**](CMSV2PagesApi.md#restore_history_snapshot) | **POST** /api/v2/webpages/v2/pages/{recordUuid}/history/snapshot/{snapshotId}/restore | Restore the selected draft snapshot if the draft has not changed
 [**save**](CMSV2PagesApi.md#save) | **PUT** /api/v2/webpages/v2/pages/{recordUuid} | Replace a page draft
 [**save_meta**](CMSV2PagesApi.md#save_meta) | **PUT** /api/v2/webpages/v2/pages/{recordUuid}/meta | Update slug, title, excerpt, SEO and page scripts
 [**save_module_fork**](CMSV2PagesApi.md#save_module_fork) | **POST** /api/v2/webpages/v2/pages/{recordUuid}/ai/module-fork/sessions/{sessionId}/save | Publish the forked module into a private app
@@ -687,6 +690,90 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **history_preview_link**
+> ShowResponseMapStringObject history_preview_link(record_uuid, snapshot_id, locale)
+
+Signed read-only preview URL for one draft snapshot
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.show_response_map_string_object import ShowResponseMapStringObject
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.CMSV2PagesApi(api_client)
+    record_uuid = 'record_uuid_example' # str | 
+    snapshot_id = 'snapshot_id_example' # str | 
+    locale = 'locale_example' # str | 
+
+    try:
+        # Signed read-only preview URL for one draft snapshot
+        api_response = api_instance.history_preview_link(record_uuid, snapshot_id, locale)
+        print("The response of CMSV2PagesApi->history_preview_link:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CMSV2PagesApi->history_preview_link: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **record_uuid** | **str**|  | 
+ **snapshot_id** | **str**|  | 
+ **locale** | **str**|  | 
+
+### Return type
+
+[**ShowResponseMapStringObject**](ShowResponseMapStringObject.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **host_on_environment**
 > ShowResponseCmsPageDTO host_on_environment(record_uuid, key)
 
@@ -825,6 +912,88 @@ This endpoint does not need any parameter.
 ### Return type
 
 [**ShowResponseListCmsModuleDTO**](ShowResponseListCmsModuleDTO.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **live_link**
+> ShowResponseMapStringString live_link(record_uuid, locale=locale)
+
+Get the public URL of a published page in the selected environment
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.show_response_map_string_string import ShowResponseMapStringString
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.CMSV2PagesApi(api_client)
+    record_uuid = 'record_uuid_example' # str | 
+    locale = 'locale_example' # str |  (optional)
+
+    try:
+        # Get the public URL of a published page in the selected environment
+        api_response = api_instance.live_link(record_uuid, locale=locale)
+        print("The response of CMSV2PagesApi->live_link:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CMSV2PagesApi->live_link: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **record_uuid** | **str**|  | 
+ **locale** | **str**|  | [optional] 
+
+### Return type
+
+[**ShowResponseMapStringString**](ShowResponseMapStringString.md)
 
 ### Authorization
 
@@ -1496,6 +1665,92 @@ Name | Type | Description  | Notes
  **record_uuid** | **str**|  | 
  **index** | **int**|  | 
  **locale** | **str**|  | [optional] 
+
+### Return type
+
+[**ShowResponseCmsPageDTO**](ShowResponseCmsPageDTO.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **restore_history_snapshot**
+> ShowResponseCmsPageDTO restore_history_snapshot(record_uuid, snapshot_id, locale, expected_revision)
+
+Restore the selected draft snapshot if the draft has not changed
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.show_response_cms_page_dto import ShowResponseCmsPageDTO
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.CMSV2PagesApi(api_client)
+    record_uuid = 'record_uuid_example' # str | 
+    snapshot_id = 'snapshot_id_example' # str | 
+    locale = 'locale_example' # str | 
+    expected_revision = 56 # int | 
+
+    try:
+        # Restore the selected draft snapshot if the draft has not changed
+        api_response = api_instance.restore_history_snapshot(record_uuid, snapshot_id, locale, expected_revision)
+        print("The response of CMSV2PagesApi->restore_history_snapshot:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CMSV2PagesApi->restore_history_snapshot: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **record_uuid** | **str**|  | 
+ **snapshot_id** | **str**|  | 
+ **locale** | **str**|  | 
+ **expected_revision** | **int**|  | 
 
 ### Return type
 

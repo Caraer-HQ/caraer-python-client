@@ -66,6 +66,7 @@ class TestPropertyDTOFormat(unittest.TestCase):
                     ''
                     ],
                 linked_property = caraer_client.models.property_dto.PropertyDTO(
+                    property_history_available = True, 
                     uuid = '0', 
                     name = '', 
                     label = '', 
@@ -115,6 +116,7 @@ class TestPropertyDTOFormat(unittest.TestCase):
                     min_and_max_value = null, 
                     pinned = True, ),
                 checkbox_property = caraer_client.models.property_dto.PropertyDTO(
+                    property_history_available = True, 
                     uuid = '0', 
                     name = '', 
                     label = '', 

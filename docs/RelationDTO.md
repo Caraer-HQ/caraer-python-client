@@ -6,6 +6,8 @@ Data transfer object representing a relation between Caraer objects
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**record_link_directions** | **Dict[str, str]** | Filter direction by related object name, relative to the related object | [optional] 
+**show_in_record_relations** | **bool** | Explicitly show this system relation in record details for its connected objects | [optional] 
 **uuid** | **str** | Unique identifier for the entity | 
 **name** | **str** | Unique identifier name for the relation | [optional] 
 **label** | **str** | Display label for the relation | [optional] 

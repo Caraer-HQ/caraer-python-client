@@ -44,6 +44,11 @@ class TestFormItemDTO(unittest.TestCase):
                     [
                         caraer_client.models.grid_item_dto.GridItemDTO(
                             property = null, 
+                            id = '', 
+                            input = '', 
+                            input_fields = {
+                                'key' : null
+                                }, 
                             text = '', 
                             form = null, 
                             submit_button = '', 

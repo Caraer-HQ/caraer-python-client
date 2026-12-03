@@ -17,7 +17,9 @@ from typing_extensions import Annotated
 
 from pydantic import StrictStr
 from typing import Any, Dict, Optional
+from caraer_client.models.request import Request
 from caraer_client.models.show_response_cms_page_dto import ShowResponseCmsPageDTO
+from caraer_client.models.show_response_exchange import ShowResponseExchange
 from caraer_client.models.show_response_list_cms_public_menu_dto import ShowResponseListCmsPublicMenuDTO
 from caraer_client.models.show_response_list_map_string_object import ShowResponseListMapStringObject
 from caraer_client.models.show_response_map_string_object import ShowResponseMapStringObject
@@ -333,6 +335,7 @@ class CMSV2PublicApi:
         x_caraer_subdomain: StrictStr,
         key: StrictStr,
         page_uuid: Optional[StrictStr] = None,
+        caraer_snapshot: Optional[StrictStr] = None,
         environment: Optional[StrictStr] = None,
         locale: Optional[StrictStr] = None,
         access: Optional[StrictStr] = None,
@@ -363,6 +366,8 @@ class CMSV2PublicApi:
         :type key: str
         :param page_uuid:
         :type page_uuid: str
+        :param caraer_snapshot:
+        :type caraer_snapshot: str
         :param environment:
         :type environment: str
         :param locale:
@@ -405,6 +410,7 @@ class CMSV2PublicApi:
             x_caraer_subdomain=x_caraer_subdomain,
             key=key,
             page_uuid=page_uuid,
+            caraer_snapshot=caraer_snapshot,
             environment=environment,
             locale=locale,
             access=access,
@@ -443,6 +449,7 @@ class CMSV2PublicApi:
         x_caraer_subdomain: StrictStr,
         key: StrictStr,
         page_uuid: Optional[StrictStr] = None,
+        caraer_snapshot: Optional[StrictStr] = None,
         environment: Optional[StrictStr] = None,
         locale: Optional[StrictStr] = None,
         access: Optional[StrictStr] = None,
@@ -473,6 +480,8 @@ class CMSV2PublicApi:
         :type key: str
         :param page_uuid:
         :type page_uuid: str
+        :param caraer_snapshot:
+        :type caraer_snapshot: str
         :param environment:
         :type environment: str
         :param locale:
@@ -515,6 +524,7 @@ class CMSV2PublicApi:
             x_caraer_subdomain=x_caraer_subdomain,
             key=key,
             page_uuid=page_uuid,
+            caraer_snapshot=caraer_snapshot,
             environment=environment,
             locale=locale,
             access=access,
@@ -553,6 +563,7 @@ class CMSV2PublicApi:
         x_caraer_subdomain: StrictStr,
         key: StrictStr,
         page_uuid: Optional[StrictStr] = None,
+        caraer_snapshot: Optional[StrictStr] = None,
         environment: Optional[StrictStr] = None,
         locale: Optional[StrictStr] = None,
         access: Optional[StrictStr] = None,
@@ -583,6 +594,8 @@ class CMSV2PublicApi:
         :type key: str
         :param page_uuid:
         :type page_uuid: str
+        :param caraer_snapshot:
+        :type caraer_snapshot: str
         :param environment:
         :type environment: str
         :param locale:
@@ -625,6 +638,7 @@ class CMSV2PublicApi:
             x_caraer_subdomain=x_caraer_subdomain,
             key=key,
             page_uuid=page_uuid,
+            caraer_snapshot=caraer_snapshot,
             environment=environment,
             locale=locale,
             access=access,
@@ -658,6 +672,7 @@ class CMSV2PublicApi:
         x_caraer_subdomain,
         key,
         page_uuid,
+        caraer_snapshot,
         environment,
         locale,
         access,
@@ -695,6 +710,10 @@ class CMSV2PublicApi:
         if page_uuid is not None:
             
             _query_params.append(('pageUuid', page_uuid))
+            
+        if caraer_snapshot is not None:
+            
+            _query_params.append(('caraer_snapshot', caraer_snapshot))
             
         if environment is not None:
             
@@ -768,6 +787,7 @@ class CMSV2PublicApi:
         self,
         x_caraer_subdomain: StrictStr,
         channel: Optional[StrictStr] = None,
+        x_caraer_vercel_deployment: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -788,6 +808,8 @@ class CMSV2PublicApi:
         :type x_caraer_subdomain: str
         :param channel:
         :type channel: str
+        :param x_caraer_vercel_deployment:
+        :type x_caraer_vercel_deployment: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -813,6 +835,7 @@ class CMSV2PublicApi:
         _param = self._build_manifest_serialize(
             x_caraer_subdomain=x_caraer_subdomain,
             channel=channel,
+            x_caraer_vercel_deployment=x_caraer_vercel_deployment,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -842,6 +865,7 @@ class CMSV2PublicApi:
         self,
         x_caraer_subdomain: StrictStr,
         channel: Optional[StrictStr] = None,
+        x_caraer_vercel_deployment: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -862,6 +886,8 @@ class CMSV2PublicApi:
         :type x_caraer_subdomain: str
         :param channel:
         :type channel: str
+        :param x_caraer_vercel_deployment:
+        :type x_caraer_vercel_deployment: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -887,6 +913,7 @@ class CMSV2PublicApi:
         _param = self._build_manifest_serialize(
             x_caraer_subdomain=x_caraer_subdomain,
             channel=channel,
+            x_caraer_vercel_deployment=x_caraer_vercel_deployment,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -916,6 +943,7 @@ class CMSV2PublicApi:
         self,
         x_caraer_subdomain: StrictStr,
         channel: Optional[StrictStr] = None,
+        x_caraer_vercel_deployment: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -936,6 +964,8 @@ class CMSV2PublicApi:
         :type x_caraer_subdomain: str
         :param channel:
         :type channel: str
+        :param x_caraer_vercel_deployment:
+        :type x_caraer_vercel_deployment: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -961,6 +991,7 @@ class CMSV2PublicApi:
         _param = self._build_manifest_serialize(
             x_caraer_subdomain=x_caraer_subdomain,
             channel=channel,
+            x_caraer_vercel_deployment=x_caraer_vercel_deployment,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -985,6 +1016,7 @@ class CMSV2PublicApi:
         self,
         x_caraer_subdomain,
         channel,
+        x_caraer_vercel_deployment,
         _request_auth,
         _content_type,
         _headers,
@@ -1014,6 +1046,8 @@ class CMSV2PublicApi:
         # process the header parameters
         if x_caraer_subdomain is not None:
             self.api_client._set_header(_header_params, 'X-Caraer-Subdomain', x_caraer_subdomain)
+        if x_caraer_vercel_deployment is not None:
+            self.api_client._set_header(_header_params, 'X-Caraer-Vercel-Deployment', x_caraer_vercel_deployment)
         # process the form parameters
         # process the body parameter
 
@@ -1035,6 +1069,374 @@ class CMSV2PublicApi:
         return self.api_client.param_serialize(
             method='GET',
             resource_path='/api/v2/webpages/v2/build/manifest',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def history_preview(
+        self,
+        x_caraer_subdomain: StrictStr,
+        uuid: StrictStr,
+        snapshot_id: StrictStr,
+        environment: StrictStr,
+        access: Optional[StrictStr] = None,
+        caraer_expires: Optional[StrictStr] = None,
+        caraer_sig: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ShowResponseCmsPageDTO:
+        """Render a draft snapshot using its signed preview grant
+
+
+        :param x_caraer_subdomain: (required)
+        :type x_caraer_subdomain: str
+        :param uuid: (required)
+        :type uuid: str
+        :param snapshot_id: (required)
+        :type snapshot_id: str
+        :param environment: (required)
+        :type environment: str
+        :param access:
+        :type access: str
+        :param caraer_expires:
+        :type caraer_expires: str
+        :param caraer_sig:
+        :type caraer_sig: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._history_preview_serialize(
+            x_caraer_subdomain=x_caraer_subdomain,
+            uuid=uuid,
+            snapshot_id=snapshot_id,
+            environment=environment,
+            access=access,
+            caraer_expires=caraer_expires,
+            caraer_sig=caraer_sig,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponseCmsPageDTO",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def history_preview_with_http_info(
+        self,
+        x_caraer_subdomain: StrictStr,
+        uuid: StrictStr,
+        snapshot_id: StrictStr,
+        environment: StrictStr,
+        access: Optional[StrictStr] = None,
+        caraer_expires: Optional[StrictStr] = None,
+        caraer_sig: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ShowResponseCmsPageDTO]:
+        """Render a draft snapshot using its signed preview grant
+
+
+        :param x_caraer_subdomain: (required)
+        :type x_caraer_subdomain: str
+        :param uuid: (required)
+        :type uuid: str
+        :param snapshot_id: (required)
+        :type snapshot_id: str
+        :param environment: (required)
+        :type environment: str
+        :param access:
+        :type access: str
+        :param caraer_expires:
+        :type caraer_expires: str
+        :param caraer_sig:
+        :type caraer_sig: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._history_preview_serialize(
+            x_caraer_subdomain=x_caraer_subdomain,
+            uuid=uuid,
+            snapshot_id=snapshot_id,
+            environment=environment,
+            access=access,
+            caraer_expires=caraer_expires,
+            caraer_sig=caraer_sig,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponseCmsPageDTO",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def history_preview_without_preload_content(
+        self,
+        x_caraer_subdomain: StrictStr,
+        uuid: StrictStr,
+        snapshot_id: StrictStr,
+        environment: StrictStr,
+        access: Optional[StrictStr] = None,
+        caraer_expires: Optional[StrictStr] = None,
+        caraer_sig: Optional[StrictStr] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Render a draft snapshot using its signed preview grant
+
+
+        :param x_caraer_subdomain: (required)
+        :type x_caraer_subdomain: str
+        :param uuid: (required)
+        :type uuid: str
+        :param snapshot_id: (required)
+        :type snapshot_id: str
+        :param environment: (required)
+        :type environment: str
+        :param access:
+        :type access: str
+        :param caraer_expires:
+        :type caraer_expires: str
+        :param caraer_sig:
+        :type caraer_sig: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._history_preview_serialize(
+            x_caraer_subdomain=x_caraer_subdomain,
+            uuid=uuid,
+            snapshot_id=snapshot_id,
+            environment=environment,
+            access=access,
+            caraer_expires=caraer_expires,
+            caraer_sig=caraer_sig,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponseCmsPageDTO",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _history_preview_serialize(
+        self,
+        x_caraer_subdomain,
+        uuid,
+        snapshot_id,
+        environment,
+        access,
+        caraer_expires,
+        caraer_sig,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if uuid is not None:
+            _path_params['uuid'] = uuid
+        if snapshot_id is not None:
+            _path_params['snapshotId'] = snapshot_id
+        # process the query parameters
+        if environment is not None:
+            
+            _query_params.append(('environment', environment))
+            
+        if access is not None:
+            
+            _query_params.append(('access', access))
+            
+        if caraer_expires is not None:
+            
+            _query_params.append(('caraer_expires', caraer_expires))
+            
+        if caraer_sig is not None:
+            
+            _query_params.append(('caraer_sig', caraer_sig))
+            
+        # process the header parameters
+        if x_caraer_subdomain is not None:
+            self.api_client._set_header(_header_params, 'X-Caraer-Subdomain', x_caraer_subdomain)
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/api/v2/webpages/v2/public/page/{uuid}/history/{snapshotId}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
@@ -3118,6 +3520,304 @@ class CMSV2PublicApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/api/v2/webpages/v2/public/records',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def redeem_app_bar_sign_in(
+        self,
+        x_caraer_subdomain: StrictStr,
+        request: Request,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ShowResponseExchange:
+        """Redeem a same-workspace CMS app bar sign-in code
+
+
+        :param x_caraer_subdomain: (required)
+        :type x_caraer_subdomain: str
+        :param request: (required)
+        :type request: Request
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._redeem_app_bar_sign_in_serialize(
+            x_caraer_subdomain=x_caraer_subdomain,
+            request=request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponseExchange",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def redeem_app_bar_sign_in_with_http_info(
+        self,
+        x_caraer_subdomain: StrictStr,
+        request: Request,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ShowResponseExchange]:
+        """Redeem a same-workspace CMS app bar sign-in code
+
+
+        :param x_caraer_subdomain: (required)
+        :type x_caraer_subdomain: str
+        :param request: (required)
+        :type request: Request
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._redeem_app_bar_sign_in_serialize(
+            x_caraer_subdomain=x_caraer_subdomain,
+            request=request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponseExchange",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def redeem_app_bar_sign_in_without_preload_content(
+        self,
+        x_caraer_subdomain: StrictStr,
+        request: Request,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Redeem a same-workspace CMS app bar sign-in code
+
+
+        :param x_caraer_subdomain: (required)
+        :type x_caraer_subdomain: str
+        :param request: (required)
+        :type request: Request
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._redeem_app_bar_sign_in_serialize(
+            x_caraer_subdomain=x_caraer_subdomain,
+            request=request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponseExchange",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _redeem_app_bar_sign_in_serialize(
+        self,
+        x_caraer_subdomain,
+        request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if x_caraer_subdomain is not None:
+            self.api_client._set_header(_header_params, 'X-Caraer-Subdomain', x_caraer_subdomain)
+        # process the form parameters
+        # process the body parameter
+        if request is not None:
+            _body_params = request
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/v2/webpages/v2/public/app-bar-sign-in',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,

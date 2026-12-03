@@ -41,8 +41,9 @@ class CmsPageDTO(BaseModel):
     protection: Optional[Dict[str, Any]] = None
     locales: Optional[List[StrictStr]] = None
     publish_at: Optional[StrictInt] = Field(default=None, alias="publishAt")
+    published_at: Optional[StrictInt] = Field(default=None, alias="publishedAt")
     unpublish_at: Optional[StrictInt] = Field(default=None, alias="unpublishAt")
-    __properties: ClassVar[List[str]] = ["uuid", "title", "slug", "locale", "environment", "state", "published", "document", "record", "protection", "locales", "publishAt", "unpublishAt"]
+    __properties: ClassVar[List[str]] = ["uuid", "title", "slug", "locale", "environment", "state", "published", "document", "record", "protection", "locales", "publishAt", "publishedAt", "unpublishAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -113,6 +114,7 @@ class CmsPageDTO(BaseModel):
             "protection": obj.get("protection"),
             "locales": obj.get("locales"),
             "publishAt": obj.get("publishAt"),
+            "publishedAt": obj.get("publishedAt"),
             "unpublishAt": obj.get("unpublishAt")
         })
         return _obj

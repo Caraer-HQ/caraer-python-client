@@ -61,7 +61,12 @@ class TestAggregateBatchRequest(unittest.TestCase):
                             label = '', ), 
                         id = '', 
                         main_object = '', 
+                        smart_content_context = caraer_client.models.smart_content_context.SmartContentContext(
+                            object = '', 
+                            record_uuid = '', 
+                            timezone = '', ), 
                         filter = caraer_client.models.filter.Filter(
+                            strict = True, 
                             groups = [
                                 caraer_client.models.filter_group.FilterGroup(
                                     items = null, )

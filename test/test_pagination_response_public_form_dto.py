@@ -38,6 +38,10 @@ class TestPaginationResponsePublicFormDTO(unittest.TestCase):
                 message = 'Success',
                 data = [
                     caraer_client.models.public_form_dto.PublicFormDTO(
+                        module = '', 
+                        module_fields = {
+                            'key' : null
+                            }, 
                         uuid = '0', 
                         name = '0', 
                         label = '', 
@@ -60,6 +64,11 @@ class TestPaginationResponsePublicFormDTO(unittest.TestCase):
                                     [
                                         caraer_client.models.grid_item_dto.GridItemDTO(
                                             property = null, 
+                                            id = '', 
+                                            input = '', 
+                                            input_fields = {
+                                                'key' : null
+                                                }, 
                                             text = '', 
                                             form = null, 
                                             submit_button = '', 
@@ -80,7 +89,9 @@ class TestPaginationResponsePublicFormDTO(unittest.TestCase):
                 total = 100,
                 page = 1,
                 per_page = 10,
-                last_page = 10
+                last_page = 10,
+                strict_filter_applied = True,
+                selection_restricted = True
             )
         else:
             return PaginationResponsePublicFormDTO(

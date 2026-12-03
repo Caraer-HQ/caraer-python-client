@@ -48,6 +48,9 @@ class TestRecordWriteEnvelope(unittest.TestCase):
                     deleted_by = null, 
                     index = 56, 
                     properties = {resume_file={fileName=notes.txt, contentBase64=SGVsbG8gQ2FyYWVyIQ==, contentType=text/plain}}, 
+                    expected_properties = {
+                        'key' : null
+                        }, 
                     user = null, 
                     relations = [
                         caraer_client.models.record_relation_request_dto.RecordRelationRequestDTO(
@@ -78,6 +81,9 @@ class TestRecordWriteEnvelope(unittest.TestCase):
                     deleted_by = null, 
                     index = 56, 
                     properties = {resume_file={fileName=notes.txt, contentBase64=SGVsbG8gQ2FyYWVyIQ==, contentType=text/plain}}, 
+                    expected_properties = {
+                        'key' : null
+                        }, 
                     user = null, 
                     relations = [
                         caraer_client.models.record_relation_request_dto.RecordRelationRequestDTO(

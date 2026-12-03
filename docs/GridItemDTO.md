@@ -7,6 +7,9 @@ Represents a single cell within a form grid, which can contain a property, text,
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **var_property** | [**PropertyDTO**](PropertyDTO.md) | The property associated with this grid item, typically representing a form field or input | [optional] 
+**id** | **str** |  | [optional] 
+**input** | **str** |  | [optional] 
+**input_fields** | **Dict[str, Optional[object]]** |  | [optional] 
 **text** | **str** | Static text content to be displayed in this grid cell | [optional] 
 **form** | [**FormDTO**](FormDTO.md) | A nested form that can be embedded within this grid cell | [optional] 
 **submit_button** | **str** | The text of the submit button for this grid item | [optional] 

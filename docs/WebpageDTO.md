@@ -6,6 +6,8 @@ Data transfer object representing a webpage with its various states, properties,
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**environment_labels** | **List[str]** | Display labels of the CMS v2 environments hosting the page, when available in the page list. | [optional] 
+**editor_environment** | **str** |  | [optional] 
 **canonical_url** | **str** |  | [optional] 
 **last_modified** | **str** |  | [optional] 
 **environment** | **str** | The environment of the webpage. | [optional] 

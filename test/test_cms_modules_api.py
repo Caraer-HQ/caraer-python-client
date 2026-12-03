@@ -40,6 +40,13 @@ class TestCMSModulesApi(unittest.TestCase):
         """
         pass
 
+    def test_publish_package_to_all(self) -> None:
+        """Test case for publish_package_to_all
+
+        Publish a public app's CMS modules for review by all existing installations
+        """
+        pass
+
     def test_upsert(self) -> None:
         """Test case for upsert
 

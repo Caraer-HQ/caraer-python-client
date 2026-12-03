@@ -61,7 +61,9 @@ class TestPaginationResponseCompanyDTO(unittest.TestCase):
                 total = 100,
                 page = 1,
                 per_page = 10,
-                last_page = 10
+                last_page = 10,
+                strict_filter_applied = True,
+                selection_restricted = True
             )
         else:
             return PaginationResponseCompanyDTO(

@@ -10,6 +10,7 @@ Method | HTTP request | Description
 [**bulk_delete**](RecordsApi.md#bulk_delete) | **POST** /api/v2/records/{objectName}/bulk-delete | Bulk delete records
 [**bulk_edit**](RecordsApi.md#bulk_edit) | **PUT** /api/v2/records/{objectName}/bulk | Bulk create or update records
 [**capabilities**](RecordsApi.md#capabilities) | **POST** /api/v2/records/relations/capabilities | Inspect bounded record relation operations
+[**conditional_update**](RecordsApi.md#conditional_update) | **PUT** /api/v2/records/{objectName}/{uuid}/conditional | Conditionally update a record
 [**create**](RecordsApi.md#create) | **POST** /api/v2/records/{objectName} | Create a new record
 [**create_or_update**](RecordsApi.md#create_or_update) | **POST** /api/v2/records/{objectName}/createOrUpdate | Create or update a record
 [**create_relation**](RecordsApi.md#create_relation) | **POST** /api/v2/records/relations/{fromUuid}/{relationName}/{toUuid} | Create a relation between records
@@ -22,6 +23,7 @@ Method | HTTP request | Description
 [**index_page**](RecordsApi.md#index_page) | **POST** /api/v2/records/index/page | Fetch records for page view
 [**index_table**](RecordsApi.md#index_table) | **POST** /api/v2/records/index/table | Fetch records for table view
 [**preview1**](RecordsApi.md#preview1) | **GET** /api/v2/records/{uuid}/previews/{name} | Get record preview
+[**property_history**](RecordsApi.md#property_history) | **GET** /api/v2/records/{objectName}/{uuid}/property-history | Read committed property changes for a record
 [**query**](RecordsApi.md#query) | **POST** /api/v2/records/query | Advanced graph-aware record query
 [**restore**](RecordsApi.md#restore) | **POST** /api/v2/records/{uuid}/restore | Restore a deleted record
 [**search**](RecordsApi.md#search) | **POST** /api/v2/records/search | Search records
@@ -371,7 +373,7 @@ Name | Type | Description  | Notes
 
 Bulk create or update records
 
-Creates or updates multiple records in one request. Returns HTTP 201 when every item succeeds (no per-record errors). Returns HTTP 200 when one or more items fail validation; successful items are still persisted and listed in data.records, with failures in errors.
+Synchronous by default. Opt in with execution=async, the exact Accept media type application/vnd.caraer.bulk-task+json, and an Idempotency-Key. The task Location can be polled independently.
 
 ### Example
 
@@ -445,9 +447,15 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**201** | All records saved successfully |  -  |
-**200** | Partial success with per-record validation errors |  -  |
+**201** | All synchronous items succeeded, or an async task was created |  * Location - Original task location on async replay <br>  |
+**200** | Synchronous per-item errors, or an idempotent async replay |  * Location - Original task location on async replay <br>  |
 **400** | Invalid request |  -  |
+**406** | Async media type was not explicitly negotiated |  -  |
+**409** | Idempotency key already used for a different command |  -  |
+**410** | Original task expired |  -  |
+**413** | Async request exceeds the item or byte limit |  -  |
+**429** | Company async queue is full |  -  |
+**503** | Async admission is unavailable |  -  |
 **401** | Authentication is required or the token is invalid. |  -  |
 **403** | The caller is missing a required role or scope. |  -  |
 **404** | The requested resource was not found. |  -  |
@@ -516,6 +524,93 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ShowResponseRelationCapabilities**](ShowResponseRelationCapabilities.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **conditional_update**
+> UpdateResponseObject conditional_update(object_name, uuid, record_write_request)
+
+Conditionally update a record
+
+Checks expectedProperties under the record write lock and returns 409 without saving if any value changed. Existing record, row and property permissions remain mandatory.
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.record_write_request import RecordWriteRequest
+from caraer_client.models.update_response_object import UpdateResponseObject
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.RecordsApi(api_client)
+    object_name = 'object_name_example' # str | 
+    uuid = 'uuid_example' # str | 
+    record_write_request = caraer_client.RecordWriteRequest() # RecordWriteRequest | 
+
+    try:
+        # Conditionally update a record
+        api_response = api_instance.conditional_update(object_name, uuid, record_write_request)
+        print("The response of RecordsApi->conditional_update:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling RecordsApi->conditional_update: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **object_name** | **str**|  | 
+ **uuid** | **str**|  | 
+ **record_write_request** | [**RecordWriteRequest**](RecordWriteRequest.md)|  | 
+
+### Return type
+
+[**UpdateResponseObject**](UpdateResponseObject.md)
 
 ### Authorization
 
@@ -808,6 +903,7 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Relation created successfully |  -  |
 **404** | One or more entities not found |  -  |
+**409** | Incoming relations changed while preparing a primary write |  -  |
 **500** | Internal server error |  -  |
 **401** | Authentication is required or the token is invalid. |  -  |
 **403** | The caller is missing a required role or scope. |  -  |
@@ -1603,6 +1699,100 @@ Name | Type | Description  | Notes
 **404** | Record or preview not found |  -  |
 **401** | Authentication is required or the token is invalid. |  -  |
 **403** | The caller is missing a required role or scope. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **property_history**
+> ShowResponsePage property_history(object_name, uuid, property_uuid=property_uuid, source=source, var_from=var_from, to=to, cursor=cursor, limit=limit)
+
+Read committed property changes for a record
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.show_response_page import ShowResponsePage
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.RecordsApi(api_client)
+    object_name = 'object_name_example' # str | 
+    uuid = 'uuid_example' # str | 
+    property_uuid = 'property_uuid_example' # str |  (optional)
+    source = 'source_example' # str |  (optional)
+    var_from = 56 # int |  (optional)
+    to = 56 # int |  (optional)
+    cursor = 'cursor_example' # str |  (optional)
+    limit = 50 # int |  (optional) (default to 50)
+
+    try:
+        # Read committed property changes for a record
+        api_response = api_instance.property_history(object_name, uuid, property_uuid=property_uuid, source=source, var_from=var_from, to=to, cursor=cursor, limit=limit)
+        print("The response of RecordsApi->property_history:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling RecordsApi->property_history: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **object_name** | **str**|  | 
+ **uuid** | **str**|  | 
+ **property_uuid** | **str**|  | [optional] 
+ **source** | **str**|  | [optional] 
+ **var_from** | **int**|  | [optional] 
+ **to** | **int**|  | [optional] 
+ **cursor** | **str**|  | [optional] 
+ **limit** | **int**|  | [optional] [default to 50]
+
+### Return type
+
+[**ShowResponsePage**](ShowResponsePage.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*, application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
 **500** | An internal server error occurred. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

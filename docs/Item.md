@@ -5,22 +5,16 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
-**title** | **str** |  | [optional] 
-**body** | **str** |  | [optional] 
-**type** | **str** |  | [optional] 
-**icon** | **str** |  | [optional] 
-**action_title** | **str** |  | [optional] 
-**action** | **str** |  | [optional] 
-**data** | **Dict[str, Optional[object]]** |  | [optional] 
-**sender** | **str** |  | [optional] 
-**company** | **str** |  | [optional] 
-**target_user_uuid** | **str** |  | [optional] 
-**created_at** | **str** |  | [optional] 
-**updated_at** | **str** |  | [optional] 
-**read_at** | **str** |  | [optional] 
-**source_app_uuid** | **str** |  | [optional] 
-**app_logo** | **str** |  | [optional] 
+**index** | **int** |  | [optional] 
+**outcome** | **str** |  | [optional] 
+**uuid** | **str** |  | [optional] 
+**client_ref** | **str** |  | [optional] 
+**created** | **bool** |  | [optional] 
+**code** | **str** |  | [optional] 
+**message** | **str** |  | [optional] 
+**errors** | **List[Dict[str, Optional[object]]]** |  | [optional] 
+**record_write_outcome** | **str** |  | [optional] 
+**diagnostic_id** | **str** |  | [optional] 
 
 ## Example
 

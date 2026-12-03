@@ -68,6 +68,13 @@ class TestRecordsApi(unittest.TestCase):
         """
         pass
 
+    def test_conditional_update(self) -> None:
+        """Test case for conditional_update
+
+        Conditionally update a record
+        """
+        pass
+
     def test_create(self) -> None:
         """Test case for create
 
@@ -149,6 +156,13 @@ class TestRecordsApi(unittest.TestCase):
         """Test case for preview1
 
         Get record preview
+        """
+        pass
+
+    def test_property_history(self) -> None:
+        """Test case for property_history
+
+        Read committed property changes for a record
         """
         pass
 

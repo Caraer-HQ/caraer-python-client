@@ -81,6 +81,7 @@ class TestAppBarDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -153,6 +154,7 @@ class TestAppBarDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -225,6 +227,7 @@ class TestAppBarDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -262,6 +265,8 @@ class TestAppBarDTO(unittest.TestCase):
                                 'key' : null
                                 }, ), ), ),
                 index = 56,
+                capability = '',
+                capability_function = '',
                 location = 'RECORD_PREVIEW',
                 iframe_url = '',
                 icon = '',
@@ -307,6 +312,7 @@ class TestAppBarDTO(unittest.TestCase):
                         hidden = True, 
                         advanced = True, 
                         group = '', 
+                        tab = '', 
                         fields = [
                             caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
                                 name = '', 
@@ -346,9 +352,11 @@ class TestAppBarDTO(unittest.TestCase):
                                 hidden = True, 
                                 advanced = True, 
                                 group = '', 
+                                tab = '', 
                                 filter_traits = [
                                     ''
                                     ], 
+                                filter_object = '', 
                                 visible_when = [
                                     caraer_client.models.app_setting_condition.AppSettingCondition(
                                         field = '', 
@@ -389,8 +397,8 @@ class TestAppBarDTO(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                settings_group = True, 
                                 action = True, 
+                                settings_group = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -401,6 +409,7 @@ class TestAppBarDTO(unittest.TestCase):
                         filter_traits = [
                             ''
                             ], 
+                        filter_object = '', 
                         visible_when = [
                             caraer_client.models.app_setting_condition.AppSettingCondition(
                                 field = '', 
@@ -446,12 +455,14 @@ class TestAppBarDTO(unittest.TestCase):
                                 hidden = True, 
                                 advanced = True, 
                                 group = '', 
+                                tab = '', 
                                 fields = [
                                     
                                     ], 
                                 filter_traits = [
                                     ''
                                     ], 
+                                filter_object = '', 
                                 visible_when = [
                                     caraer_client.models.app_setting_condition.AppSettingCondition(
                                         field = '', 
@@ -489,8 +500,8 @@ class TestAppBarDTO(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                settings_group = True, 
                                 action = True, 
+                                settings_group = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -529,8 +540,8 @@ class TestAppBarDTO(unittest.TestCase):
                                 ], 
                             record_target = True, ), 
                         value_scope = '', 
-                        settings_group = True, 
                         action = True, 
+                        settings_group = True, 
                         filter_property_types = [
                             ''
                             ], 
@@ -553,6 +564,7 @@ class TestAppBarDTO(unittest.TestCase):
                     include_relations = [candidate, vacancy], 
                     relation_filters = {
                         'key' : caraer_client.models.filter.Filter(
+                            strict = True, 
                             groups = [
                                 caraer_client.models.filter_group.FilterGroup(
                                     items = null, )

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,7 +31,8 @@ class AppExternalOAuthProviderSummaryDTO(BaseModel):
     label: Optional[StrictStr] = None
     logo: Optional[StrictStr] = None
     connection_owner: Optional[StrictStr] = Field(default=None, alias="connectionOwner")
-    __properties: ClassVar[List[str]] = ["name", "label", "logo", "connectionOwner"]
+    allow_multiple_connections: Optional[StrictBool] = Field(default=None, description="Whether a user can create more than one connection for this provider in an installation", alias="allowMultipleConnections")
+    __properties: ClassVar[List[str]] = ["name", "label", "logo", "connectionOwner", "allowMultipleConnections"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,7 +88,8 @@ class AppExternalOAuthProviderSummaryDTO(BaseModel):
             "name": obj.get("name"),
             "label": obj.get("label"),
             "logo": obj.get("logo"),
-            "connectionOwner": obj.get("connectionOwner")
+            "connectionOwner": obj.get("connectionOwner"),
+            "allowMultipleConnections": obj.get("allowMultipleConnections")
         })
         return _obj
 

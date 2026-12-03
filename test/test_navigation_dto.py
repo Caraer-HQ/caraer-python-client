@@ -125,7 +125,10 @@ class TestNavigationDTO(unittest.TestCase):
                             icon = '', 
                             image = '', )
                         ], 
-                    text = 'Welcome to our website', )
+                    text = 'Welcome to our website', ),
+                assistant = {
+                    'key' : True
+                    }
             )
         else:
             return NavigationDTO(

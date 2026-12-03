@@ -5,6 +5,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**creation_request_id** | **str** |  | [optional] 
 **uuid** | **str** | Unique identifier for the entity | 
 **name** | **str** |  | [optional] 
 **label** | **str** | Display label for the entity, can be different from name | [optional] 
@@ -43,6 +44,7 @@ Name | Type | Description | Notes
 **calendar_color_by** | **str** |  | [optional] 
 **default_view** | **bool** |  | [optional] 
 **is_internally_public** | **bool** |  | [optional] 
+**smart_content_context** | [**SmartContentContext**](SmartContentContext.md) |  | [optional] 
 **analytics** | [**AnalyticsDashboardConfig**](AnalyticsDashboardConfig.md) |  | [optional] 
 
 ## Example

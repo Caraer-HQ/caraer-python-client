@@ -54,7 +54,12 @@ class TestFlowPaginationRequest(unittest.TestCase):
                     ],
                 page = 1,
                 limit = 10,
+                smart_content_context = caraer_client.models.smart_content_context.SmartContentContext(
+                    object = '', 
+                    record_uuid = '', 
+                    timezone = '', ),
                 filter = caraer_client.models.filter.Filter(
+                    strict = True, 
                     groups = [
                         caraer_client.models.filter_group.FilterGroup(
                             items = null, )

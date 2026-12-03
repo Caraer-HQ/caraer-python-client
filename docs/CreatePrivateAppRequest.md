@@ -6,6 +6,7 @@ Private app creator manifest; label is required and internal name is optional
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**installed_version** | **str** | Installed CMS package version for the selected company, or the tool&#39;s last successfully activated app build version when available | [optional] [readonly] 
 **brandmark_reference** | **str** | Stable creator input for brandmark; display uses brandmark URL | [optional] [readonly] 
 **image_reference** | **str** | Stable creator input for details.image; display uses image URL | [optional] [readonly] 
 **uuid** | **str** | Unique identifier for the entity | 

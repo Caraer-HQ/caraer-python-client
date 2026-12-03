@@ -37,24 +37,20 @@ class TestShowResponseItem(unittest.TestCase):
             return ShowResponseItem(
                 message = 'Success',
                 data = caraer_client.models.item.Item(
-                    id = '', 
-                    title = '', 
-                    body = '', 
-                    type = '', 
-                    icon = '', 
-                    action_title = '', 
-                    action = '', 
-                    data = {
-                        'key' : null
-                        }, 
-                    sender = '', 
-                    company = '', 
-                    target_user_uuid = '', 
-                    created_at = '', 
-                    updated_at = '', 
-                    read_at = '', 
-                    source_app_uuid = '', 
-                    app_logo = '', )
+                    index = 56, 
+                    outcome = '', 
+                    uuid = '', 
+                    client_ref = '', 
+                    created = True, 
+                    code = '', 
+                    message = '', 
+                    errors = [
+                        {
+                            'key' : null
+                            }
+                        ], 
+                    record_write_outcome = '', 
+                    diagnostic_id = '', )
             )
         else:
             return ShowResponseItem(

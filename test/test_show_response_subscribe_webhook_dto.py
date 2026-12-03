@@ -51,6 +51,7 @@ class TestShowResponseSubscribeWebhookDTO(unittest.TestCase):
                     include_relations = [candidate, vacancy], 
                     relation_filters = {
                         'key' : caraer_client.models.filter.Filter(
+                            strict = True, 
                             groups = [
                                 caraer_client.models.filter_group.FilterGroup(
                                     items = null, )

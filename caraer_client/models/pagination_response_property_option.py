@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from caraer_client.models.property_option import PropertyOption
 from typing import Optional, Set
@@ -34,7 +34,9 @@ class PaginationResponsePropertyOption(BaseModel):
     page: Optional[StrictInt] = Field(default=None, description="The current page number (starts from 1).", json_schema_extra={"examples": [1]})
     per_page: Optional[StrictInt] = Field(default=None, description="The number of items displayed per page.", alias="perPage", json_schema_extra={"examples": [10]})
     last_page: Optional[StrictInt] = Field(default=None, description="The last page number available for the pagination.", alias="lastPage", json_schema_extra={"examples": [10]})
-    __properties: ClassVar[List[str]] = ["message", "data", "total", "page", "perPage", "lastPage"]
+    strict_filter_applied: Optional[StrictBool] = Field(default=None, description="True only when the record index validated every supplied filter predicate. Clients requiring strict selection must check this acknowledgement.", alias="strictFilterApplied")
+    selection_restricted: Optional[StrictBool] = Field(default=None, description="Whether caller record-access filters may exclude otherwise matching records; present on strict record-index queries. It never includes the filter rules.", alias="selectionRestricted")
+    __properties: ClassVar[List[str]] = ["message", "data", "total", "page", "perPage", "lastPage", "strictFilterApplied", "selectionRestricted"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -98,7 +100,9 @@ class PaginationResponsePropertyOption(BaseModel):
             "total": obj.get("total"),
             "page": obj.get("page"),
             "perPage": obj.get("perPage"),
-            "lastPage": obj.get("lastPage")
+            "lastPage": obj.get("lastPage"),
+            "strictFilterApplied": obj.get("strictFilterApplied"),
+            "selectionRestricted": obj.get("selectionRestricted")
         })
         return _obj
 

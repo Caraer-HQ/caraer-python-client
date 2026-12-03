@@ -74,6 +74,7 @@ class TestInstallAppRequest(unittest.TestCase):
                         hidden = True, 
                         advanced = True, 
                         group = '', 
+                        tab = '', 
                         fields = [
                             caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
                                 name = '', 
@@ -113,9 +114,11 @@ class TestInstallAppRequest(unittest.TestCase):
                                 hidden = True, 
                                 advanced = True, 
                                 group = '', 
+                                tab = '', 
                                 filter_traits = [
                                     ''
                                     ], 
+                                filter_object = '', 
                                 visible_when = [
                                     caraer_client.models.app_setting_condition.AppSettingCondition(
                                         field = '', 
@@ -156,8 +159,8 @@ class TestInstallAppRequest(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                settings_group = True, 
                                 action = True, 
+                                settings_group = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -168,6 +171,7 @@ class TestInstallAppRequest(unittest.TestCase):
                         filter_traits = [
                             ''
                             ], 
+                        filter_object = '', 
                         visible_when = [
                             caraer_client.models.app_setting_condition.AppSettingCondition(
                                 field = '', 
@@ -213,12 +217,14 @@ class TestInstallAppRequest(unittest.TestCase):
                                 hidden = True, 
                                 advanced = True, 
                                 group = '', 
+                                tab = '', 
                                 fields = [
                                     
                                     ], 
                                 filter_traits = [
                                     ''
                                     ], 
+                                filter_object = '', 
                                 visible_when = [
                                     caraer_client.models.app_setting_condition.AppSettingCondition(
                                         field = '', 
@@ -256,8 +262,8 @@ class TestInstallAppRequest(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                settings_group = True, 
                                 action = True, 
+                                settings_group = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -296,8 +302,8 @@ class TestInstallAppRequest(unittest.TestCase):
                                 ], 
                             record_target = True, ), 
                         value_scope = '', 
-                        settings_group = True, 
                         action = True, 
+                        settings_group = True, 
                         filter_property_types = [
                             ''
                             ], 
@@ -310,6 +316,7 @@ class TestInstallAppRequest(unittest.TestCase):
                     ],
                 filters = {
                     'key' : caraer_client.models.filter.Filter(
+                        strict = True, 
                         groups = [
                             caraer_client.models.filter_group.FilterGroup(
                                 items = null, )

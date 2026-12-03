@@ -33,6 +33,7 @@ class PropertyDTO(BaseModel):
     """
     Data transfer object representing a property with its configuration and metadata
     """ # noqa: E501
+    property_history_available: Optional[StrictBool] = Field(default=None, description="The viewer can open committed property history from the record", alias="propertyHistoryAvailable")
     uuid: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Unique identifier for the entity")
     name: Optional[StrictStr] = Field(default=None, description="The name identifier of the property")
     label: Optional[StrictStr] = Field(default=None, description="Display label for the property")
@@ -64,7 +65,7 @@ class PropertyDTO(BaseModel):
     sensitive: Optional[StrictBool] = Field(default=None, description="When true, exclude from advanced query evidence")
     min_and_max_value: Optional[Tuple2LongLong] = Field(default=None, description="The minimum and maximum value of the property", alias="minAndMaxValue")
     pinned: Optional[StrictBool] = Field(default=None, description="Indicates if the property is pinned by the logged-in user")
-    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "description", "type", "options", "group", "format", "rules", "immutable", "hidden", "lifecycleActive", "requiredFilter", "nonPublic", "indexed", "editable", "formatSettings", "usedIn", "icon", "webpagePublic", "embeddable", "sensitive", "minAndMaxValue", "pinned"]
+    __properties: ClassVar[List[str]] = ["propertyHistoryAvailable", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "description", "type", "options", "group", "format", "rules", "immutable", "hidden", "lifecycleActive", "requiredFilter", "nonPublic", "indexed", "editable", "formatSettings", "usedIn", "icon", "webpagePublic", "embeddable", "sensitive", "minAndMaxValue", "pinned"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -144,6 +145,7 @@ class PropertyDTO(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "propertyHistoryAvailable": obj.get("propertyHistoryAvailable"),
             "uuid": obj.get("uuid"),
             "name": obj.get("name"),
             "label": obj.get("label"),

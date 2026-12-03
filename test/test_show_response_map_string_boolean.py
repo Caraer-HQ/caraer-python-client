@@ -36,7 +36,9 @@ class TestShowResponseMapStringBoolean(unittest.TestCase):
         if include_optional:
             return ShowResponseMapStringBoolean(
                 message = 'Success',
-                data = { }
+                data = {
+                    'key' : True
+                    }
             )
         else:
             return ShowResponseMapStringBoolean(

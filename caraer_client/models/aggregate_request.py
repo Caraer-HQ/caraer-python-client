@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional
 from caraer_client.models.analytics_axis_config import AnalyticsAxisConfig
 from caraer_client.models.analytics_series_config import AnalyticsSeriesConfig
 from caraer_client.models.filter import Filter
+from caraer_client.models.smart_content_context import SmartContentContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,6 +35,7 @@ class AggregateRequest(BaseModel):
     yaxis: Optional[AnalyticsAxisConfig] = None
     id: Optional[StrictStr] = Field(default=None, description="Optional client widget id, echoed in batch responses.")
     main_object: Optional[StrictStr] = Field(default=None, alias="mainObject")
+    smart_content_context: Optional[SmartContentContext] = Field(default=None, alias="smartContentContext")
     filter: Optional[Filter] = None
     query: Optional[StrictStr] = None
     x_axis: Optional[AnalyticsAxisConfig] = Field(default=None, alias="xAxis")
@@ -42,7 +44,7 @@ class AggregateRequest(BaseModel):
     limit: Optional[StrictInt] = Field(default=None, description="Optional top-N series limit. For additive metrics (count, countDistinct, sum), keeps the N series with the highest total Y. Null or <= 0 means no truncation.")
     sort: Optional[StrictStr] = None
     exclude_empty_values: Optional[StrictBool] = Field(default=None, description="When true, omit null/blank/(empty) category buckets from the response. Useful for bar and pie charts grouped by optional properties.", alias="excludeEmptyValues")
-    __properties: ClassVar[List[str]] = ["xaxis", "yaxis", "id", "mainObject", "filter", "query", "xAxis", "yAxis", "series", "limit", "sort", "excludeEmptyValues"]
+    __properties: ClassVar[List[str]] = ["xaxis", "yaxis", "id", "mainObject", "smartContentContext", "filter", "query", "xAxis", "yAxis", "series", "limit", "sort", "excludeEmptyValues"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,6 +91,9 @@ class AggregateRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of yaxis
         if self.yaxis:
             _dict['yaxis'] = self.yaxis.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of smart_content_context
+        if self.smart_content_context:
+            _dict['smartContentContext'] = self.smart_content_context.to_dict()
         # override the default output from pydantic by calling `to_dict()` of filter
         if self.filter:
             _dict['filter'] = self.filter.to_dict()
@@ -117,6 +122,7 @@ class AggregateRequest(BaseModel):
             "yaxis": AnalyticsAxisConfig.from_dict(obj["yaxis"]) if obj.get("yaxis") is not None else None,
             "id": obj.get("id"),
             "mainObject": obj.get("mainObject"),
+            "smartContentContext": SmartContentContext.from_dict(obj["smartContentContext"]) if obj.get("smartContentContext") is not None else None,
             "filter": Filter.from_dict(obj["filter"]) if obj.get("filter") is not None else None,
             "query": obj.get("query"),
             "xAxis": AnalyticsAxisConfig.from_dict(obj["xAxis"]) if obj.get("xAxis") is not None else None,

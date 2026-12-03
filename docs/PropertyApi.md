@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**get_properties**](PropertyApi.md#get_properties) | **POST** /api/v2/objects/{objectUuid}/properties/index | Fetch paginated properties
 [**get_property**](PropertyApi.md#get_property) | **GET** /api/v2/objects/{objectUuid}/properties/{propertyUuid} | Fetch a specific property
 [**get_property_calculation_types**](PropertyApi.md#get_property_calculation_types) | **GET** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/calculation-types | Retrieve allowed calculation types for a property
+[**patch_tag_option**](PropertyApi.md#patch_tag_option) | **PATCH** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/options/{optionName} | Update a single tag option’s icon or colour
 [**permanently_delete_archived_property**](PropertyApi.md#permanently_delete_archived_property) | **DELETE** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/permanent | Permanently remove archived property
 [**pin_property**](PropertyApi.md#pin_property) | **PUT** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/pin | Pin a property
 [**restore_property**](PropertyApi.md#restore_property) | **POST** /api/v2/objects/{objectUuid}/properties/{propertyUuid}/restore | Restore a soft-deleted property
@@ -690,6 +691,92 @@ Name | Type | Description  | Notes
 **404** | The requested resource was not found. |  -  |
 **401** | Authentication is required or the token is invalid. |  -  |
 **403** | The caller is missing a required role or scope. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **patch_tag_option**
+> UpdateResponsePropertyOption patch_tag_option(object_uuid, property_uuid, option_name, request_body)
+
+Update a single tag option’s icon or colour
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.update_response_property_option import UpdateResponsePropertyOption
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.PropertyApi(api_client)
+    object_uuid = 'object_uuid_example' # str | 
+    property_uuid = 'property_uuid_example' # str | 
+    option_name = 'option_name_example' # str | 
+    request_body = None # Dict[str, Optional[object]] | 
+
+    try:
+        # Update a single tag option’s icon or colour
+        api_response = api_instance.patch_tag_option(object_uuid, property_uuid, option_name, request_body)
+        print("The response of PropertyApi->patch_tag_option:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling PropertyApi->patch_tag_option: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **object_uuid** | **str**|  | 
+ **property_uuid** | **str**|  | 
+ **option_name** | **str**|  | 
+ **request_body** | [**Dict[str, Optional[object]]**](object.md)|  | 
+
+### Return type
+
+[**UpdateResponsePropertyOption**](UpdateResponsePropertyOption.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
 **500** | An internal server error occurred. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

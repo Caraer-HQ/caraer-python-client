@@ -39,10 +39,204 @@ class TestCmsModuleDTO(unittest.TestCase):
                 name = '',
                 label = '',
                 ref = '',
+                inputs = [
+                    caraer_client.models.cms_form_input.CmsFormInput(
+                        name = '', 
+                        label = '', 
+                        allowed_property_types = [
+                            ''
+                            ], 
+                        allowed_property_formats = [
+                            ''
+                            ], 
+                        fields = [
+                            caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
+                                name = '', 
+                                label = '', 
+                                type = '', 
+                                required = True, 
+                                help_text = '', 
+                                text = '', 
+                                paragraph = '', 
+                                options = [
+                                    caraer_client.models.setting_option.SettingOption(
+                                        name = '', 
+                                        label = '', 
+                                        help_text = '', 
+                                        preview = '', )
+                                    ], 
+                                options_source = caraer_client.models.app_setting_options_source.AppSettingOptionsSource(
+                                    type = '', 
+                                    serverless_function_uuid = '', 
+                                    serverless_function_name = '', 
+                                    depends_on = [
+                                        ''
+                                        ], 
+                                    searchable = True, 
+                                    min_query_length = 56, ), 
+                                action_source = caraer_client.models.app_setting_action_source.AppSettingActionSource(
+                                    type = '', 
+                                    serverless_function_uuid = '', 
+                                    serverless_function_name = '', 
+                                    enqueue = True, ), 
+                                content_source = caraer_client.models.app_setting_content_source.AppSettingContentSource(
+                                    type = '', 
+                                    serverless_function_uuid = '', 
+                                    serverless_function_name = '', ), 
+                                refresh_interval_seconds = 56, 
+                                default_value = null, 
+                                hidden = True, 
+                                advanced = True, 
+                                group = '', 
+                                tab = '', 
+                                filter_traits = [
+                                    ''
+                                    ], 
+                                filter_object = '', 
+                                visible_when = [
+                                    caraer_client.models.app_setting_condition.AppSettingCondition(
+                                        field = '', 
+                                        operator = '', 
+                                        value = null, )
+                                    ], 
+                                item_fields = [
+                                    caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
+                                        name = '', 
+                                        label = '', 
+                                        type = '', 
+                                        required = True, 
+                                        help_text = '', 
+                                        text = '', 
+                                        paragraph = '', 
+                                        options = [
+                                            caraer_client.models.setting_option.SettingOption(
+                                                name = '', 
+                                                label = '', 
+                                                help_text = '', 
+                                                preview = '', )
+                                            ], 
+                                        options_source = caraer_client.models.app_setting_options_source.AppSettingOptionsSource(
+                                            type = '', 
+                                            serverless_function_uuid = '', 
+                                            serverless_function_name = '', 
+                                            depends_on = [
+                                                ''
+                                                ], 
+                                            searchable = True, 
+                                            min_query_length = 56, ), 
+                                        action_source = caraer_client.models.app_setting_action_source.AppSettingActionSource(
+                                            type = '', 
+                                            serverless_function_uuid = '', 
+                                            serverless_function_name = '', 
+                                            enqueue = True, ), 
+                                        content_source = caraer_client.models.app_setting_content_source.AppSettingContentSource(
+                                            type = '', 
+                                            serverless_function_uuid = '', 
+                                            serverless_function_name = '', ), 
+                                        refresh_interval_seconds = 56, 
+                                        default_value = null, 
+                                        hidden = True, 
+                                        advanced = True, 
+                                        group = '', 
+                                        tab = '', 
+                                        filter_traits = [
+                                            ''
+                                            ], 
+                                        filter_object = '', 
+                                        visible_when = [
+                                            caraer_client.models.app_setting_condition.AppSettingCondition(
+                                                field = '', 
+                                                operator = '', 
+                                                value = null, )
+                                            ], 
+                                        min = 56, 
+                                        max = 56, 
+                                        item_label = '', 
+                                        value = null, 
+                                        has_value = True, 
+                                        clear_value = True, 
+                                        mapping_value = caraer_client.models.app_setting_field_mapping_structure.AppSettingFieldMappingStructure(
+                                            object_name = '', 
+                                            target_kind = '', 
+                                            items = [
+                                                caraer_client.models.app_setting_field_mapping_structure_item.AppSettingFieldMappingStructureItem(
+                                                    field_label = '', 
+                                                    field_name = '', 
+                                                    field_help_text = '', 
+                                                    is_required = True, 
+                                                    allowed_property_types = [
+                                                        ''
+                                                        ], 
+                                                    allowed_property_formats = [
+                                                        ''
+                                                        ], 
+                                                    property_name = '', 
+                                                    literal_value = '', 
+                                                    relation_name = '', 
+                                                    object_name = '', 
+                                                    record_uuid = '', 
+                                                    format_pattern = '', 
+                                                    format_replacement = '', )
+                                                ], 
+                                            record_target = True, ), 
+                                        value_scope = '', 
+                                        action = True, 
+                                        settings_group = True, 
+                                        filter_property_types = [
+                                            ''
+                                            ], 
+                                        filter_property_formats = [
+                                            ''
+                                            ], )
+                                    ], 
+                                min = 56, 
+                                max = 56, 
+                                item_label = '', 
+                                value = null, 
+                                has_value = True, 
+                                clear_value = True, 
+                                mapping_value = caraer_client.models.app_setting_field_mapping_structure.AppSettingFieldMappingStructure(
+                                    object_name = '', 
+                                    target_kind = '', 
+                                    items = [
+                                        caraer_client.models.app_setting_field_mapping_structure_item.AppSettingFieldMappingStructureItem(
+                                            field_label = '', 
+                                            field_name = '', 
+                                            field_help_text = '', 
+                                            is_required = True, 
+                                            allowed_property_types = [
+                                                ''
+                                                ], 
+                                            allowed_property_formats = [
+                                                ''
+                                                ], 
+                                            property_name = '', 
+                                            literal_value = '', 
+                                            relation_name = '', 
+                                            object_name = '', 
+                                            record_uuid = '', 
+                                            format_pattern = '', 
+                                            format_replacement = '', )
+                                        ], 
+                                    record_target = True, ), 
+                                value_scope = '', 
+                                action = True, 
+                                settings_group = True, 
+                                filter_property_types = [
+                                    ''
+                                    ], 
+                                filter_property_formats = [
+                                    ''
+                                    ], )
+                            ], )
+                    ],
                 kind = '',
                 description = '',
                 category = '',
                 icon = '',
+                tabs = [
+                    ''
+                    ],
                 preview = '',
                 record_preview = caraer_client.models.cms_record_preview_presentation.CmsRecordPreviewPresentation(
                     title_field = '', 
@@ -93,6 +287,7 @@ class TestCmsModuleDTO(unittest.TestCase):
                         hidden = True, 
                         advanced = True, 
                         group = '', 
+                        tab = '', 
                         fields = [
                             caraer_client.models.app_setting_field_schema.AppSettingFieldSchema(
                                 name = '', 
@@ -132,9 +327,11 @@ class TestCmsModuleDTO(unittest.TestCase):
                                 hidden = True, 
                                 advanced = True, 
                                 group = '', 
+                                tab = '', 
                                 filter_traits = [
                                     ''
                                     ], 
+                                filter_object = '', 
                                 visible_when = [
                                     caraer_client.models.app_setting_condition.AppSettingCondition(
                                         field = '', 
@@ -175,8 +372,8 @@ class TestCmsModuleDTO(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                settings_group = True, 
                                 action = True, 
+                                settings_group = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -187,6 +384,7 @@ class TestCmsModuleDTO(unittest.TestCase):
                         filter_traits = [
                             ''
                             ], 
+                        filter_object = '', 
                         visible_when = [
                             caraer_client.models.app_setting_condition.AppSettingCondition(
                                 field = '', 
@@ -232,12 +430,14 @@ class TestCmsModuleDTO(unittest.TestCase):
                                 hidden = True, 
                                 advanced = True, 
                                 group = '', 
+                                tab = '', 
                                 fields = [
                                     
                                     ], 
                                 filter_traits = [
                                     ''
                                     ], 
+                                filter_object = '', 
                                 visible_when = [
                                     caraer_client.models.app_setting_condition.AppSettingCondition(
                                         field = '', 
@@ -275,8 +475,8 @@ class TestCmsModuleDTO(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                settings_group = True, 
                                 action = True, 
+                                settings_group = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -315,8 +515,8 @@ class TestCmsModuleDTO(unittest.TestCase):
                                 ], 
                             record_target = True, ), 
                         value_scope = '', 
-                        settings_group = True, 
                         action = True, 
+                        settings_group = True, 
                         filter_property_types = [
                             ''
                             ], 

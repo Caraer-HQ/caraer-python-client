@@ -8,6 +8,7 @@ from caraer_client.api.applications_api import ApplicationsApi
 from caraer_client.api.automations_api import AutomationsApi
 from caraer_client.api.billing_api import BillingApi
 from caraer_client.api.browser_authentication_api import BrowserAuthenticationApi
+from caraer_client.api.bulk_record_tasks_api import BulkRecordTasksApi
 from caraer_client.api.cms_modules_api import CMSModulesApi
 from caraer_client.api.cmsv2_environments_api import CMSV2EnvironmentsApi
 from caraer_client.api.cmsv2_pages_api import CMSV2PagesApi

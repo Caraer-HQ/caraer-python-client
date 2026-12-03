@@ -74,6 +74,7 @@ class TestSavePropertyDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -146,6 +147,7 @@ class TestSavePropertyDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -218,6 +220,7 @@ class TestSavePropertyDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -279,6 +282,7 @@ class TestSavePropertyDTO(unittest.TestCase):
                 hidden = False,
                 lifecycle_active = False,
                 required_filter = caraer_client.models.filter.Filter(
+                    strict = True, 
                     groups = [
                         caraer_client.models.filter_group.FilterGroup(
                             items = null, )

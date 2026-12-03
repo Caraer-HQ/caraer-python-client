@@ -82,6 +82,13 @@ class TestCMSV2PagesApi(unittest.TestCase):
         """
         pass
 
+    def test_history_preview_link(self) -> None:
+        """Test case for history_preview_link
+
+        Signed read-only preview URL for one draft snapshot
+        """
+        pass
+
     def test_host_on_environment(self) -> None:
         """Test case for host_on_environment
 
@@ -93,6 +100,13 @@ class TestCMSV2PagesApi(unittest.TestCase):
         """Test case for library
 
         Modules available to this company
+        """
+        pass
+
+    def test_live_link(self) -> None:
+        """Test case for live_link
+
+        Get the public URL of a published page in the selected environment
         """
         pass
 
@@ -149,6 +163,13 @@ class TestCMSV2PagesApi(unittest.TestCase):
         """Test case for restore_history
 
         Restore a draft snapshot
+        """
+        pass
+
+    def test_restore_history_snapshot(self) -> None:
+        """Test case for restore_history_snapshot
+
+        Restore the selected draft snapshot if the draft has not changed
         """
         pass
 

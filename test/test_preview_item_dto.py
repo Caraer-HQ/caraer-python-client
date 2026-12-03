@@ -36,6 +36,7 @@ class TestPreviewItemDTO(unittest.TestCase):
         if include_optional:
             return PreviewItemDTO(
                 var_property = caraer_client.models.property_dto.PropertyDTO(
+                    property_history_available = True, 
                     uuid = '0', 
                     name = '', 
                     label = '', 

@@ -7,12 +7,14 @@ Method | HTTP request | Description
 [**app_settings**](CMSV2PublicApi.md#app_settings) | **GET** /api/v2/webpages/v2/public/apps/{appName}/settings | Installed app settings with SECRET fields removed
 [**asset**](CMSV2PublicApi.md#asset) | **GET** /api/v2/webpages/v2/public/asset | Redirect to a company file for the website runtime
 [**build_manifest**](CMSV2PublicApi.md#build_manifest) | **GET** /api/v2/webpages/v2/build/manifest | Installed apps and modules for a company&#39;s website build
+[**history_preview**](CMSV2PublicApi.md#history_preview) | **GET** /api/v2/webpages/v2/public/page/{uuid}/history/{snapshotId} | Render a draft snapshot using its signed preview grant
 [**menus**](CMSV2PublicApi.md#menus) | **GET** /api/v2/webpages/v2/public/menus | Navigation menus for the header and footer
 [**page_by_path**](CMSV2PublicApi.md#page_by_path) | **GET** /api/v2/webpages/v2/public/page | A published page by URL path
 [**page_by_uuid**](CMSV2PublicApi.md#page_by_uuid) | **GET** /api/v2/webpages/v2/public/page/{uuid} | A page by record uuid
 [**page_gate**](CMSV2PublicApi.md#page_gate) | **GET** /api/v2/webpages/v2/public/page/gate | Protection info for a path, without the page document
 [**paths**](CMSV2PublicApi.md#paths) | **GET** /api/v2/webpages/v2/public/paths | Published paths per environment, for sitemaps and cache warming
 [**records**](CMSV2PublicApi.md#records) | **POST** /api/v2/webpages/v2/public/records | Public records visible in an environment
+[**redeem_app_bar_sign_in**](CMSV2PublicApi.md#redeem_app_bar_sign_in) | **POST** /api/v2/webpages/v2/public/app-bar-sign-in | Redeem a same-workspace CMS app bar sign-in code
 [**redirect**](CMSV2PublicApi.md#redirect) | **GET** /api/v2/webpages/v2/public/redirect | Resolve a historical CMS v2 path to its latest published route
 [**settings**](CMSV2PublicApi.md#settings) | **GET** /api/v2/webpages/v2/public/settings | Company settings, branding and locales
 [**unlock**](CMSV2PublicApi.md#unlock) | **POST** /api/v2/webpages/v2/public/page/{uuid}/unlock | Unlock a password-protected CMS v2 page
@@ -101,7 +103,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **asset**
-> asset(x_caraer_subdomain, key, page_uuid=page_uuid, environment=environment, locale=locale, access=access, token=token, caraer_expires=caraer_expires, caraer_sig=caraer_sig, x_caraer_webpage_access=x_caraer_webpage_access, authorization=authorization)
+> asset(x_caraer_subdomain, key, page_uuid=page_uuid, caraer_snapshot=caraer_snapshot, environment=environment, locale=locale, access=access, token=token, caraer_expires=caraer_expires, caraer_sig=caraer_sig, x_caraer_webpage_access=x_caraer_webpage_access, authorization=authorization)
 
 Redirect to a company file for the website runtime
 
@@ -137,6 +139,7 @@ with caraer_client.ApiClient(configuration) as api_client:
     x_caraer_subdomain = 'x_caraer_subdomain_example' # str | 
     key = 'key_example' # str | 
     page_uuid = 'page_uuid_example' # str |  (optional)
+    caraer_snapshot = 'caraer_snapshot_example' # str |  (optional)
     environment = 'environment_example' # str |  (optional)
     locale = 'locale_example' # str |  (optional)
     access = 'access_example' # str |  (optional)
@@ -148,7 +151,7 @@ with caraer_client.ApiClient(configuration) as api_client:
 
     try:
         # Redirect to a company file for the website runtime
-        api_instance.asset(x_caraer_subdomain, key, page_uuid=page_uuid, environment=environment, locale=locale, access=access, token=token, caraer_expires=caraer_expires, caraer_sig=caraer_sig, x_caraer_webpage_access=x_caraer_webpage_access, authorization=authorization)
+        api_instance.asset(x_caraer_subdomain, key, page_uuid=page_uuid, caraer_snapshot=caraer_snapshot, environment=environment, locale=locale, access=access, token=token, caraer_expires=caraer_expires, caraer_sig=caraer_sig, x_caraer_webpage_access=x_caraer_webpage_access, authorization=authorization)
     except Exception as e:
         print("Exception when calling CMSV2PublicApi->asset: %s\n" % e)
 ```
@@ -163,6 +166,7 @@ Name | Type | Description  | Notes
  **x_caraer_subdomain** | **str**|  | 
  **key** | **str**|  | 
  **page_uuid** | **str**|  | [optional] 
+ **caraer_snapshot** | **str**|  | [optional] 
  **environment** | **str**|  | [optional] 
  **locale** | **str**|  | [optional] 
  **access** | **str**|  | [optional] 
@@ -198,7 +202,7 @@ void (empty response body)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **build_manifest**
-> ShowResponseMapStringObject build_manifest(x_caraer_subdomain, channel=channel)
+> ShowResponseMapStringObject build_manifest(x_caraer_subdomain, channel=channel, x_caraer_vercel_deployment=x_caraer_vercel_deployment)
 
 Installed apps and modules for a company's website build
 
@@ -234,10 +238,11 @@ with caraer_client.ApiClient(configuration) as api_client:
     api_instance = caraer_client.CMSV2PublicApi(api_client)
     x_caraer_subdomain = 'x_caraer_subdomain_example' # str | 
     channel = 'channel_example' # str |  (optional)
+    x_caraer_vercel_deployment = 'x_caraer_vercel_deployment_example' # str |  (optional)
 
     try:
         # Installed apps and modules for a company's website build
-        api_response = api_instance.build_manifest(x_caraer_subdomain, channel=channel)
+        api_response = api_instance.build_manifest(x_caraer_subdomain, channel=channel, x_caraer_vercel_deployment=x_caraer_vercel_deployment)
         print("The response of CMSV2PublicApi->build_manifest:\n")
         pprint(api_response)
     except Exception as e:
@@ -253,10 +258,103 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **x_caraer_subdomain** | **str**|  | 
  **channel** | **str**|  | [optional] 
+ **x_caraer_vercel_deployment** | **str**|  | [optional] 
 
 ### Return type
 
 [**ShowResponseMapStringObject**](ShowResponseMapStringObject.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **history_preview**
+> ShowResponseCmsPageDTO history_preview(x_caraer_subdomain, uuid, snapshot_id, environment, access=access, caraer_expires=caraer_expires, caraer_sig=caraer_sig)
+
+Render a draft snapshot using its signed preview grant
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.show_response_cms_page_dto import ShowResponseCmsPageDTO
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.CMSV2PublicApi(api_client)
+    x_caraer_subdomain = 'x_caraer_subdomain_example' # str | 
+    uuid = 'uuid_example' # str | 
+    snapshot_id = 'snapshot_id_example' # str | 
+    environment = 'environment_example' # str | 
+    access = 'access_example' # str |  (optional)
+    caraer_expires = 'caraer_expires_example' # str |  (optional)
+    caraer_sig = 'caraer_sig_example' # str |  (optional)
+
+    try:
+        # Render a draft snapshot using its signed preview grant
+        api_response = api_instance.history_preview(x_caraer_subdomain, uuid, snapshot_id, environment, access=access, caraer_expires=caraer_expires, caraer_sig=caraer_sig)
+        print("The response of CMSV2PublicApi->history_preview:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CMSV2PublicApi->history_preview: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_caraer_subdomain** | **str**|  | 
+ **uuid** | **str**|  | 
+ **snapshot_id** | **str**|  | 
+ **environment** | **str**|  | 
+ **access** | **str**|  | [optional] 
+ **caraer_expires** | **str**|  | [optional] 
+ **caraer_sig** | **str**|  | [optional] 
+
+### Return type
+
+[**ShowResponseCmsPageDTO**](ShowResponseCmsPageDTO.md)
 
 ### Authorization
 
@@ -793,6 +891,89 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**ShowResponseMapStringObject**](ShowResponseMapStringObject.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **redeem_app_bar_sign_in**
+> ShowResponseExchange redeem_app_bar_sign_in(x_caraer_subdomain, request)
+
+Redeem a same-workspace CMS app bar sign-in code
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.request import Request
+from caraer_client.models.show_response_exchange import ShowResponseExchange
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.CMSV2PublicApi(api_client)
+    x_caraer_subdomain = 'x_caraer_subdomain_example' # str | 
+    request = caraer_client.Request() # Request | 
+
+    try:
+        # Redeem a same-workspace CMS app bar sign-in code
+        api_response = api_instance.redeem_app_bar_sign_in(x_caraer_subdomain, request)
+        print("The response of CMSV2PublicApi->redeem_app_bar_sign_in:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CMSV2PublicApi->redeem_app_bar_sign_in: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_caraer_subdomain** | **str**|  | 
+ **request** | [**Request**](Request.md)|  | 
+
+### Return type
+
+[**ShowResponseExchange**](ShowResponseExchange.md)
 
 ### Authorization
 

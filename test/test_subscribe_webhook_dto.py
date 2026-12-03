@@ -61,6 +61,7 @@ class TestSubscribeWebhookDTO(unittest.TestCase):
                 webhook_format = 'LEGACY',
                 parse_record = True,
                 filter = caraer_client.models.filter.Filter(
+                    strict = True, 
                     groups = [
                         caraer_client.models.filter_group.FilterGroup(
                             items = null, )
@@ -72,6 +73,7 @@ class TestSubscribeWebhookDTO(unittest.TestCase):
                 include_relations = [candidate, vacancy],
                 relation_filters = {
                     'key' : caraer_client.models.filter.Filter(
+                        strict = True, 
                         groups = [
                             caraer_client.models.filter_group.FilterGroup(
                                 items = null, )
@@ -134,6 +136,7 @@ class TestSubscribeWebhookDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -206,6 +209,7 @@ class TestSubscribeWebhookDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -278,6 +282,7 @@ class TestSubscribeWebhookDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )

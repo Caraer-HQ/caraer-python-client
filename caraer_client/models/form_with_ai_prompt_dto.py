@@ -33,6 +33,8 @@ class FormWithAiPromptDTO(BaseModel):
     """
     Data transfer object representing a form with its associated properties and structure
     """ # noqa: E501
+    module: Optional[StrictStr] = None
+    module_fields: Optional[Dict[str, Any]] = Field(default=None, alias="moduleFields")
     uuid: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Unique identifier for the entity")
     name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The name of the entity")
     label: Optional[StrictStr] = Field(default=None, description="Display label for the entity, can be different from name")
@@ -54,7 +56,7 @@ class FormWithAiPromptDTO(BaseModel):
     thank_you_message: Optional[StrictStr] = Field(default=None, description="Thank you message to be displayed after the form is submitted", alias="thankYouMessage")
     redirect_url: Optional[StrictStr] = Field(default=None, description="Redirect URL to be displayed after the form is submitted", alias="redirectUrl")
     ai_prompt: Optional[StrictStr] = Field(default=None, description="AI prompt to be used for the form", alias="aiPrompt")
-    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "object", "grids", "description", "styling", "leadscores", "relations", "wizard", "metadata", "thankYouMessage", "redirectUrl", "aiPrompt"]
+    __properties: ClassVar[List[str]] = ["module", "moduleFields", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "object", "grids", "description", "styling", "leadscores", "relations", "wizard", "metadata", "thankYouMessage", "redirectUrl", "aiPrompt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -137,6 +139,8 @@ class FormWithAiPromptDTO(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "module": obj.get("module"),
+            "moduleFields": obj.get("moduleFields"),
             "uuid": obj.get("uuid"),
             "name": obj.get("name"),
             "label": obj.get("label"),

@@ -43,6 +43,7 @@ class TestHasAppDTO(unittest.TestCase):
                 settings_values = '',
                 filters = {
                     'key' : caraer_client.models.filter.Filter(
+                        strict = True, 
                         groups = [
                             caraer_client.models.filter_group.FilterGroup(
                                 items = null, )

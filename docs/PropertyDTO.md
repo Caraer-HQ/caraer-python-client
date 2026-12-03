@@ -6,6 +6,7 @@ Data transfer object representing a property with its configuration and metadata
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**property_history_available** | **bool** | The viewer can open committed property history from the record | [optional] 
 **uuid** | **str** | Unique identifier for the entity | 
 **name** | **str** | The name identifier of the property | [optional] 
 **label** | **str** | Display label for the property | [optional] 

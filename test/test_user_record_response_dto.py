@@ -74,6 +74,7 @@ class TestUserRecordResponseDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -146,6 +147,7 @@ class TestUserRecordResponseDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -218,6 +220,7 @@ class TestUserRecordResponseDTO(unittest.TestCase):
                             ], 
                         filters = {
                             'key' : caraer_client.models.filter.Filter(
+                                strict = True, 
                                 groups = [
                                     caraer_client.models.filter_group.FilterGroup(
                                         items = null, )
@@ -278,6 +281,7 @@ class TestUserRecordResponseDTO(unittest.TestCase):
                         ], 
                     filters = {
                         'key' : caraer_client.models.filter.Filter(
+                            strict = True, 
                             groups = [
                                 caraer_client.models.filter_group.FilterGroup(
                                     items = null, )
@@ -325,6 +329,7 @@ class TestUserRecordResponseDTO(unittest.TestCase):
                                 ], 
                             filters = {
                                 'key' : caraer_client.models.filter.Filter(
+                                    strict = True, 
                                     groups = [
                                         caraer_client.models.filter_group.FilterGroup(
                                             items = null, )

@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **yaxis** | [**AnalyticsAxisConfig**](AnalyticsAxisConfig.md) |  | [optional] 
 **id** | **str** | Optional client widget id, echoed in batch responses. | [optional] 
 **main_object** | **str** |  | [optional] 
+**smart_content_context** | [**SmartContentContext**](SmartContentContext.md) |  | [optional] 
 **filter** | [**Filter**](Filter.md) |  | [optional] 
 **query** | **str** |  | [optional] 
 **x_axis** | [**AnalyticsAxisConfig**](AnalyticsAxisConfig.md) |  | [optional] 
