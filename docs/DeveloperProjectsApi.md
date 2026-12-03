@@ -277,7 +277,7 @@ Name | Type | Description  | Notes
 
 Download the deployed project source
 
-Returns the zip of the build currently deployed for this project. That archive is the source of truth for functions and CMS modules.
+Returns the zip of the build currently deployed for this project. The archive contains deployed functions. Read the app CMS catalog source for current modules.
 
 ### Example
 

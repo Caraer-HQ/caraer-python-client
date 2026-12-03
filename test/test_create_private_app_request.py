@@ -36,6 +36,7 @@ class TestCreatePrivateAppRequest(unittest.TestCase):
         if include_optional:
             return CreatePrivateAppRequest(
                 installed_version = '',
+                repository_linked = True,
                 brandmark_reference = '',
                 image_reference = '',
                 uuid = '0',
@@ -438,8 +439,8 @@ class TestCreatePrivateAppRequest(unittest.TestCase):
                                                 ], 
                                             record_target = True, ), 
                                         value_scope = '', 
-                                        action = True, 
                                         settings_group = True, 
+                                        action = True, 
                                         filter_property_types = [
                                             ''
                                             ], 
@@ -541,8 +542,8 @@ class TestCreatePrivateAppRequest(unittest.TestCase):
                                                 ], 
                                             record_target = True, ), 
                                         value_scope = '', 
-                                        action = True, 
                                         settings_group = True, 
+                                        action = True, 
                                         filter_property_types = [
                                             ''
                                             ], 
@@ -581,8 +582,8 @@ class TestCreatePrivateAppRequest(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                action = True, 
                                 settings_group = True, 
+                                action = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -931,8 +932,8 @@ class TestCreatePrivateAppRequest(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                action = True, 
                                 settings_group = True, 
+                                action = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -1034,8 +1035,8 @@ class TestCreatePrivateAppRequest(unittest.TestCase):
                                         ], 
                                     record_target = True, ), 
                                 value_scope = '', 
-                                action = True, 
                                 settings_group = True, 
+                                action = True, 
                                 filter_property_types = [
                                     ''
                                     ], 
@@ -1074,8 +1075,8 @@ class TestCreatePrivateAppRequest(unittest.TestCase):
                                 ], 
                             record_target = True, ), 
                         value_scope = '', 
-                        action = True, 
                         settings_group = True, 
+                        action = True, 
                         filter_property_types = [
                             ''
                             ], 

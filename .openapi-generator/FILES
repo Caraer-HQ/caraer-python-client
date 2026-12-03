@@ -48,6 +48,7 @@ caraer_client/configuration.py
 caraer_client/exceptions.py
 caraer_client/models/__init__.py
 caraer_client/models/access_grant_target_dto.py
+caraer_client/models/adoption.py
 caraer_client/models/advanced_record_query_plan.py
 caraer_client/models/advanced_record_query_request.py
 caraer_client/models/advanced_record_query_response.py
@@ -315,6 +316,7 @@ caraer_client/models/relation_capability_request.py
 caraer_client/models/relation_dto.py
 caraer_client/models/relation_edge_request_dto.py
 caraer_client/models/relation_pill_sort.py
+caraer_client/models/release.py
 caraer_client/models/request.py
 caraer_client/models/reset_password_request.py
 caraer_client/models/resolve_request.py
@@ -518,6 +520,7 @@ caraer_client/models/website_status.py
 caraer_client/py.typed
 caraer_client/rest.py
 docs/AccessGrantTargetDTO.md
+docs/Adoption.md
 docs/AdvancedRecordQueryPlan.md
 docs/AdvancedRecordQueryRequest.md
 docs/AdvancedRecordQueryResponse.md
@@ -815,6 +818,7 @@ docs/RelationDTO.md
 docs/RelationEdgeRequestDTO.md
 docs/RelationPillSort.md
 docs/RelationsApi.md
+docs/Release.md
 docs/Request.md
 docs/ResetPasswordRequest.md
 docs/ResolveRequest.md
@@ -1029,6 +1033,7 @@ setup.py
 test-requirements.txt
 test/__init__.py
 test/test_access_grant_target_dto.py
+test/test_adoption.py
 test/test_advanced_record_query_plan.py
 test/test_advanced_record_query_request.py
 test/test_advanced_record_query_response.py
@@ -1326,6 +1331,7 @@ test/test_relation_dto.py
 test/test_relation_edge_request_dto.py
 test/test_relation_pill_sort.py
 test/test_relations_api.py
+test/test_release.py
 test/test_request.py
 test/test_reset_password_request.py
 test/test_resolve_request.py

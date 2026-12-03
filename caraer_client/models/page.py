@@ -31,9 +31,9 @@ class Page(BaseModel):
     entries: Optional[List[Entry]] = None
     next_cursor: Optional[StrictStr] = Field(default=None, alias="nextCursor")
     capture_started_at: Optional[StrictInt] = Field(default=None, alias="captureStartedAt")
-    timeline_available: Optional[StrictBool] = Field(default=None, alias="timelineAvailable")
     source_attribution_available: Optional[StrictBool] = Field(default=None, alias="sourceAttributionAvailable")
-    __properties: ClassVar[List[str]] = ["entries", "nextCursor", "captureStartedAt", "timelineAvailable", "sourceAttributionAvailable"]
+    timeline_available: Optional[StrictBool] = Field(default=None, alias="timelineAvailable")
+    __properties: ClassVar[List[str]] = ["entries", "nextCursor", "captureStartedAt", "sourceAttributionAvailable", "timelineAvailable"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -95,8 +95,8 @@ class Page(BaseModel):
             "entries": [Entry.from_dict(_item) for _item in obj["entries"]] if obj.get("entries") is not None else None,
             "nextCursor": obj.get("nextCursor"),
             "captureStartedAt": obj.get("captureStartedAt"),
-            "timelineAvailable": obj.get("timelineAvailable"),
-            "sourceAttributionAvailable": obj.get("sourceAttributionAvailable")
+            "sourceAttributionAvailable": obj.get("sourceAttributionAvailable"),
+            "timelineAvailable": obj.get("timelineAvailable")
         })
         return _obj
 

@@ -975,7 +975,7 @@ class DeveloperProjectsApi:
     ) -> bytes:
         """Download the deployed project source
 
-        Returns the zip of the build currently deployed for this project. That archive is the source of truth for functions and CMS modules.
+        Returns the zip of the build currently deployed for this project. The archive contains deployed functions. Read the app CMS catalog source for current modules.
 
         :param project_uuid: UUID of the developer project (required)
         :type project_uuid: str
@@ -1046,7 +1046,7 @@ class DeveloperProjectsApi:
     ) -> ApiResponse[bytes]:
         """Download the deployed project source
 
-        Returns the zip of the build currently deployed for this project. That archive is the source of truth for functions and CMS modules.
+        Returns the zip of the build currently deployed for this project. The archive contains deployed functions. Read the app CMS catalog source for current modules.
 
         :param project_uuid: UUID of the developer project (required)
         :type project_uuid: str
@@ -1117,7 +1117,7 @@ class DeveloperProjectsApi:
     ) -> RESTResponseType:
         """Download the deployed project source
 
-        Returns the zip of the build currently deployed for this project. That archive is the source of truth for functions and CMS modules.
+        Returns the zip of the build currently deployed for this project. The archive contains deployed functions. Read the app CMS catalog source for current modules.
 
         :param project_uuid: UUID of the developer project (required)
         :type project_uuid: str

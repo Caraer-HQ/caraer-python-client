@@ -35,6 +35,11 @@ class TestProjectBuildDTO(unittest.TestCase):
         model = ProjectBuildDTO()
         if include_optional:
             return ProjectBuildDTO(
+                source_commit = '',
+                source_repository_id = '',
+                source_path = '',
+                source_link_generation = '',
+                cms_package_version = '',
                 uuid = '0',
                 name = '0',
                 label = '',

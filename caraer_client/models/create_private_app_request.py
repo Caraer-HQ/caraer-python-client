@@ -39,6 +39,7 @@ class CreatePrivateAppRequest(BaseModel):
     Private app creator manifest; label is required and internal name is optional
     """ # noqa: E501
     installed_version: Optional[StrictStr] = Field(default=None, description="Installed CMS package version for the selected company, or the tool's last successfully activated app build version when available", alias="installedVersion")
+    repository_linked: Optional[StrictBool] = Field(default=None, alias="repositoryLinked")
     brandmark_reference: Optional[StrictStr] = Field(default=None, description="Stable creator input for brandmark; display uses brandmark URL", alias="brandmarkReference")
     image_reference: Optional[StrictStr] = Field(default=None, description="Stable creator input for details.image; display uses image URL", alias="imageReference")
     uuid: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Unique identifier for the entity")
@@ -90,7 +91,7 @@ class CreatePrivateAppRequest(BaseModel):
     runtime_status: Optional[StrictStr] = Field(default=None, description="V2 runtime status: PENDING, PROVISIONING, READY, FAILED", alias="runtimeStatus")
     runtime_error: Optional[StrictStr] = Field(default=None, description="Last V2 runtime error message when FAILED", alias="runtimeError")
     runtime_generation: Optional[StrictInt] = Field(default=None, description="Monotonic generation for async runtime jobs", alias="runtimeGeneration")
-    __properties: ClassVar[List[str]] = ["installedVersion", "brandmarkReference", "imageReference", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "privateApp", "hideApiKeyField", "details", "appBars", "serverlessFunctions", "installWebhook", "uninstallWebhook", "rotateWebhook", "updateWebhook", "settingsSchema", "settingsSections", "externalOAuthProviders", "webhookRateLimitPerMinute", "jobRateLimitPerMinute", "appPublish", "hasApp", "image", "url", "category", "installed", "requiredScopes", "resolvedRequiredScopes", "authMethod", "oauthClientId", "oauthClientSecret", "oauthClientSecretConfigured", "oauthRedirectUris", "oauthAuthorizeUrl", "oauthTokenUrl", "installUrl", "brandmark", "description", "platformVersion", "runtime", "runtimeBaseUrl", "runtimeRevision", "runtimeStatus", "runtimeError", "runtimeGeneration"]
+    __properties: ClassVar[List[str]] = ["installedVersion", "repositoryLinked", "brandmarkReference", "imageReference", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "privateApp", "hideApiKeyField", "details", "appBars", "serverlessFunctions", "installWebhook", "uninstallWebhook", "rotateWebhook", "updateWebhook", "settingsSchema", "settingsSections", "externalOAuthProviders", "webhookRateLimitPerMinute", "jobRateLimitPerMinute", "appPublish", "hasApp", "image", "url", "category", "installed", "requiredScopes", "resolvedRequiredScopes", "authMethod", "oauthClientId", "oauthClientSecret", "oauthClientSecretConfigured", "oauthRedirectUris", "oauthAuthorizeUrl", "oauthTokenUrl", "installUrl", "brandmark", "description", "platformVersion", "runtime", "runtimeBaseUrl", "runtimeRevision", "runtimeStatus", "runtimeError", "runtimeGeneration"]
 
     @field_validator('auth_method')
     def auth_method_validate_enum(cls, value):
@@ -220,6 +221,7 @@ class CreatePrivateAppRequest(BaseModel):
 
         _obj = cls.model_validate({
             "installedVersion": obj.get("installedVersion"),
+            "repositoryLinked": obj.get("repositoryLinked"),
             "brandmarkReference": obj.get("brandmarkReference"),
             "imageReference": obj.get("imageReference"),
             "uuid": obj.get("uuid"),

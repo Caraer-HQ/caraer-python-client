@@ -38,6 +38,7 @@ class TestShowResponseAppDTO(unittest.TestCase):
                 message = 'Success',
                 data = caraer_client.models.app_dto.AppDTO(
                     installed_version = '', 
+                    repository_linked = True, 
                     brandmark_reference = '', 
                     image_reference = '', 
                     uuid = '0', 
@@ -204,8 +205,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                                     ], 
                                                 record_target = True, ), 
                                             value_scope = '', 
-                                            action = True, 
                                             settings_group = True, 
+                                            action = True, 
                                             filter_property_types = [
                                                 ''
                                                 ], 
@@ -307,8 +308,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                                     ], 
                                                 record_target = True, ), 
                                             value_scope = '', 
-                                            action = True, 
                                             settings_group = True, 
+                                            action = True, 
                                             filter_property_types = [
                                                 ''
                                                 ], 
@@ -347,8 +348,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                             ], 
                                         record_target = True, ), 
                                     value_scope = '', 
-                                    action = True, 
                                     settings_group = True, 
+                                    action = True, 
                                     filter_property_types = [
                                         ''
                                         ], 
@@ -505,8 +506,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                             ], 
                                         record_target = True, ), 
                                     value_scope = '', 
-                                    action = True, 
                                     settings_group = True, 
+                                    action = True, 
                                     filter_property_types = [
                                         ''
                                         ], 
@@ -608,8 +609,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                             ], 
                                         record_target = True, ), 
                                     value_scope = '', 
-                                    action = True, 
                                     settings_group = True, 
+                                    action = True, 
                                     filter_property_types = [
                                         ''
                                         ], 
@@ -648,8 +649,8 @@ class TestShowResponseAppDTO(unittest.TestCase):
                                     ], 
                                 record_target = True, ), 
                             value_scope = '', 
-                            action = True, 
                             settings_group = True, 
+                            action = True, 
                             filter_property_types = [
                                 ''
                                 ], 

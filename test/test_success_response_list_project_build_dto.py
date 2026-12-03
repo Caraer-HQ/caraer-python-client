@@ -38,6 +38,11 @@ class TestSuccessResponseListProjectBuildDTO(unittest.TestCase):
                 message = 'Success',
                 data = [
                     caraer_client.models.project_build_dto.ProjectBuildDTO(
+                        source_commit = '', 
+                        source_repository_id = '', 
+                        source_path = '', 
+                        source_link_generation = '', 
+                        cms_package_version = '', 
                         uuid = '0', 
                         name = '0', 
                         label = '', 

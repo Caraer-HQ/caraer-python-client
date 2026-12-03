@@ -55,8 +55,8 @@ class TestEnvelopePage(unittest.TestCase):
                         ], 
                     next_cursor = '', 
                     capture_started_at = 56, 
-                    timeline_available = True, 
-                    source_attribution_available = True, )
+                    source_attribution_available = True, 
+                    timeline_available = True, )
             )
         else:
             return EnvelopePage(

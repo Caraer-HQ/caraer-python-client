@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.790"
+__version__ = "2.0.794"
 
 # Define package exports
 __all__ = [
@@ -64,6 +64,7 @@ __all__ = [
     "ApiAttributeError",
     "ApiException",
     "AccessGrantTargetDTO",
+    "Adoption",
     "AdvancedRecordQueryPlan",
     "AdvancedRecordQueryRequest",
     "AdvancedRecordQueryResponse",
@@ -331,6 +332,7 @@ __all__ = [
     "RelationDTO",
     "RelationEdgeRequestDTO",
     "RelationPillSort",
+    "Release",
     "Request",
     "ResetPasswordRequest",
     "ResolveRequest",
@@ -584,6 +586,7 @@ from caraer_client.exceptions import ApiException as ApiException
 
 # import models into sdk package
 from caraer_client.models.access_grant_target_dto import AccessGrantTargetDTO as AccessGrantTargetDTO
+from caraer_client.models.adoption import Adoption as Adoption
 from caraer_client.models.advanced_record_query_plan import AdvancedRecordQueryPlan as AdvancedRecordQueryPlan
 from caraer_client.models.advanced_record_query_request import AdvancedRecordQueryRequest as AdvancedRecordQueryRequest
 from caraer_client.models.advanced_record_query_response import AdvancedRecordQueryResponse as AdvancedRecordQueryResponse
@@ -851,6 +854,7 @@ from caraer_client.models.relation_capability_request import RelationCapabilityR
 from caraer_client.models.relation_dto import RelationDTO as RelationDTO
 from caraer_client.models.relation_edge_request_dto import RelationEdgeRequestDTO as RelationEdgeRequestDTO
 from caraer_client.models.relation_pill_sort import RelationPillSort as RelationPillSort
+from caraer_client.models.release import Release as Release
 from caraer_client.models.request import Request as Request
 from caraer_client.models.reset_password_request import ResetPasswordRequest as ResetPasswordRequest
 from caraer_client.models.resolve_request import ResolveRequest as ResolveRequest

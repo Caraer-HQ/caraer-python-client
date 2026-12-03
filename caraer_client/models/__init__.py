@@ -14,6 +14,7 @@
 
 # import models into model package
 from caraer_client.models.access_grant_target_dto import AccessGrantTargetDTO
+from caraer_client.models.adoption import Adoption
 from caraer_client.models.advanced_record_query_plan import AdvancedRecordQueryPlan
 from caraer_client.models.advanced_record_query_request import AdvancedRecordQueryRequest
 from caraer_client.models.advanced_record_query_response import AdvancedRecordQueryResponse
@@ -281,6 +282,7 @@ from caraer_client.models.relation_capability_request import RelationCapabilityR
 from caraer_client.models.relation_dto import RelationDTO
 from caraer_client.models.relation_edge_request_dto import RelationEdgeRequestDTO
 from caraer_client.models.relation_pill_sort import RelationPillSort
+from caraer_client.models.release import Release
 from caraer_client.models.request import Request
 from caraer_client.models.reset_password_request import ResetPasswordRequest
 from caraer_client.models.resolve_request import ResolveRequest

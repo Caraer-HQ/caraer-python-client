@@ -801,7 +801,7 @@ Name | Type | Description  | Notes
 
 Retrieve a paginated list of applications
 
-Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible only when the selected company is their creator. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
+Fetches a paginated and optionally filtered list of applications. The list is sorted alphabetically by category and name. Unpublished public apps are visible to their creator company and to eligible developers in their other workspaces. The native tools list includes only published apps. On success, returns a PaginationResponse containing AppSummaryDTO objects.
 
 ### Example
 

@@ -29,6 +29,11 @@ class ProjectBuildDTO(BaseModel):
     """
     Data transfer object for a developer project build artifact.
     """ # noqa: E501
+    source_commit: Optional[StrictStr] = Field(default=None, alias="sourceCommit")
+    source_repository_id: Optional[StrictStr] = Field(default=None, alias="sourceRepositoryId")
+    source_path: Optional[StrictStr] = Field(default=None, alias="sourcePath")
+    source_link_generation: Optional[StrictStr] = Field(default=None, alias="sourceLinkGeneration")
+    cms_package_version: Optional[StrictStr] = Field(default=None, alias="cmsPackageVersion")
     uuid: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Unique identifier for the entity")
     name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The name of the entity")
     label: Optional[StrictStr] = Field(default=None, description="Display label for the entity, can be different from name")
@@ -47,7 +52,7 @@ class ProjectBuildDTO(BaseModel):
     error_message: Optional[StrictStr] = Field(default=None, description="Error message if the build failed", alias="errorMessage")
     version: Optional[StrictStr] = Field(default=None, description="Semantic version for this build", json_schema_extra={"examples": ["1.2.3"]})
     release_notes: Optional[StrictStr] = Field(default=None, description="Release notes for this build", alias="releaseNotes")
-    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "projectUuid", "status", "target", "artifactGcsPath", "manifestJson", "errorMessage", "version", "releaseNotes"]
+    __properties: ClassVar[List[str]] = ["sourceCommit", "sourceRepositoryId", "sourcePath", "sourceLinkGeneration", "cmsPackageVersion", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "projectUuid", "status", "target", "artifactGcsPath", "manifestJson", "errorMessage", "version", "releaseNotes"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -109,6 +114,11 @@ class ProjectBuildDTO(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "sourceCommit": obj.get("sourceCommit"),
+            "sourceRepositoryId": obj.get("sourceRepositoryId"),
+            "sourcePath": obj.get("sourcePath"),
+            "sourceLinkGeneration": obj.get("sourceLinkGeneration"),
+            "cmsPackageVersion": obj.get("cmsPackageVersion"),
             "uuid": obj.get("uuid"),
             "name": obj.get("name"),
             "label": obj.get("label"),

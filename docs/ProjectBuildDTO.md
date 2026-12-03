@@ -6,6 +6,11 @@ Data transfer object for a developer project build artifact.
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**source_commit** | **str** |  | [optional] 
+**source_repository_id** | **str** |  | [optional] 
+**source_path** | **str** |  | [optional] 
+**source_link_generation** | **str** |  | [optional] 
+**cms_package_version** | **str** |  | [optional] 
 **uuid** | **str** | Unique identifier for the entity | 
 **name** | **str** | The name of the entity | 
 **label** | **str** | Display label for the entity, can be different from name | [optional] 
