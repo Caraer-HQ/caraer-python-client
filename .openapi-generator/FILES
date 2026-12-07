@@ -528,6 +528,7 @@ caraer_client/models/website_deployment.py
 caraer_client/models/website_settings_dto.py
 caraer_client/models/website_status.py
 caraer_client/models/workspace_details.py
+caraer_client/models/workspace_picture.py
 caraer_client/py.typed
 caraer_client/rest.py
 docs/AccessGrantTargetDTO.md
@@ -1047,6 +1048,7 @@ docs/WebsiteDeployment.md
 docs/WebsiteSettingsDTO.md
 docs/WebsiteStatus.md
 docs/WorkspaceDetails.md
+docs/WorkspacePicture.md
 git_push.sh
 pyproject.toml
 requirements.txt
@@ -1571,4 +1573,5 @@ test/test_website_deployment.py
 test/test_website_settings_dto.py
 test/test_website_status.py
 test/test_workspace_details.py
+test/test_workspace_picture.py
 tox.ini

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -31,7 +31,8 @@ class Profile(BaseModel):
     firstname: Optional[StrictStr] = None
     lastname: Optional[StrictStr] = None
     email: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["uuid", "firstname", "lastname", "email"]
+    profile_image: Optional[StrictStr] = Field(default=None, alias="profileImage")
+    __properties: ClassVar[List[str]] = ["uuid", "firstname", "lastname", "email", "profileImage"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -87,7 +88,8 @@ class Profile(BaseModel):
             "uuid": obj.get("uuid"),
             "firstname": obj.get("firstname"),
             "lastname": obj.get("lastname"),
-            "email": obj.get("email")
+            "email": obj.get("email"),
+            "profileImage": obj.get("profileImage")
         })
         return _obj
 

@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **firstname** | **str** |  | [optional] 
 **lastname** | **str** |  | [optional] 
 **email** | **str** |  | [optional] 
+**profile_image** | **str** |  | [optional] 
 
 ## Example
 

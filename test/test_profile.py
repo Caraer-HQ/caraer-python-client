@@ -38,7 +38,8 @@ class TestProfile(unittest.TestCase):
                 uuid = '',
                 firstname = '',
                 lastname = '',
-                email = ''
+                email = '',
+                profile_image = ''
             )
         else:
             return Profile(

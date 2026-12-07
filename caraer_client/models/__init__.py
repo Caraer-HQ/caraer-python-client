@@ -494,4 +494,5 @@ from caraer_client.models.website_deployment import WebsiteDeployment
 from caraer_client.models.website_settings_dto import WebsiteSettingsDTO
 from caraer_client.models.website_status import WebsiteStatus
 from caraer_client.models.workspace_details import WorkspaceDetails
+from caraer_client.models.workspace_picture import WorkspacePicture
 

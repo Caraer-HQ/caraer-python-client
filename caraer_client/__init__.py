@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.811"
+__version__ = "2.0.812"
 
 # Define package exports
 __all__ = [
@@ -544,6 +544,7 @@ __all__ = [
     "WebsiteSettingsDTO",
     "WebsiteStatus",
     "WorkspaceDetails",
+    "WorkspacePicture",
 ]
 
 # import apis into sdk package
@@ -1077,6 +1078,7 @@ from caraer_client.models.website_deployment import WebsiteDeployment as Website
 from caraer_client.models.website_settings_dto import WebsiteSettingsDTO as WebsiteSettingsDTO
 from caraer_client.models.website_status import WebsiteStatus as WebsiteStatus
 from caraer_client.models.workspace_details import WorkspaceDetails as WorkspaceDetails
+from caraer_client.models.workspace_picture import WorkspacePicture as WorkspacePicture
 
 
 # Hand-written serverless / installation payload helpers (not OpenAPI-generated).

@@ -40,7 +40,8 @@ class TestShowResponseProfile(unittest.TestCase):
                     uuid = '', 
                     firstname = '', 
                     lastname = '', 
-                    email = '', )
+                    email = '', 
+                    profile_image = '', )
             )
         else:
             return ShowResponseProfile(
