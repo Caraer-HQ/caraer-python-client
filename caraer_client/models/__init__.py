@@ -142,6 +142,9 @@ from caraer_client.models.draft import Draft
 from caraer_client.models.duration import Duration
 from caraer_client.models.effective_appearance_dto import EffectiveAppearanceDTO
 from caraer_client.models.email import Email
+from caraer_client.models.email_change import EmailChange
+from caraer_client.models.email_confirmation import EmailConfirmation
+from caraer_client.models.email_request import EmailRequest
 from caraer_client.models.engagement_batch_request import EngagementBatchRequest
 from caraer_client.models.ensure_relation_dto import EnsureRelationDTO
 from caraer_client.models.entry import Entry
@@ -192,6 +195,7 @@ from caraer_client.models.multi_file import MultiFile
 from caraer_client.models.multi_line import MultiLine
 from caraer_client.models.multi_select import MultiSelect
 from caraer_client.models.multi_value_map_string_string import MultiValueMapStringString
+from caraer_client.models.names import Names
 from caraer_client.models.navigation_dto import NavigationDTO
 from caraer_client.models.navigation_object_dto import NavigationObjectDTO
 from caraer_client.models.navigation_view_dto import NavigationViewDTO
@@ -239,6 +243,7 @@ from caraer_client.models.pagination_response_view_dto import PaginationResponse
 from caraer_client.models.pagination_response_web_menu_dto import PaginationResponseWebMenuDTO
 from caraer_client.models.pagination_response_webpage_access_grant_dto import PaginationResponseWebpageAccessGrantDTO
 from caraer_client.models.palette import Palette
+from caraer_client.models.password_change import PasswordChange
 from caraer_client.models.permissions import Permissions
 from caraer_client.models.phone import Phone
 from caraer_client.models.portal_appearance_dto import PortalAppearanceDTO
@@ -246,6 +251,7 @@ from caraer_client.models.preview_dto import PreviewDTO
 from caraer_client.models.preview_item_dto import PreviewItemDTO
 from caraer_client.models.preview_item_settings_dto import PreviewItemSettingsDTO
 from caraer_client.models.preview_related_object_dto import PreviewRelatedObjectDTO
+from caraer_client.models.profile import Profile
 from caraer_client.models.progress import Progress
 from caraer_client.models.project_build_dto import ProjectBuildDTO
 from caraer_client.models.project_deploy_dto import ProjectDeployDTO
@@ -332,6 +338,7 @@ from caraer_client.models.show_response_developer_project_dto import ShowRespons
 from caraer_client.models.show_response_digital_identity_dto import ShowResponseDigitalIdentityDTO
 from caraer_client.models.show_response_download import ShowResponseDownload
 from caraer_client.models.show_response_draft import ShowResponseDraft
+from caraer_client.models.show_response_email_change import ShowResponseEmailChange
 from caraer_client.models.show_response_exchange import ShowResponseExchange
 from caraer_client.models.show_response_feed_dto import ShowResponseFeedDTO
 from caraer_client.models.show_response_form_dto import ShowResponseFormDTO
@@ -363,6 +370,7 @@ from caraer_client.models.show_response_object_access_grant_candidates_dto impor
 from caraer_client.models.show_response_page import ShowResponsePage
 from caraer_client.models.show_response_page_content_dto import ShowResponsePageContentDTO
 from caraer_client.models.show_response_preview_dto import ShowResponsePreviewDTO
+from caraer_client.models.show_response_profile import ShowResponseProfile
 from caraer_client.models.show_response_property_dto import ShowResponsePropertyDTO
 from caraer_client.models.show_response_public_form_dto import ShowResponsePublicFormDTO
 from caraer_client.models.show_response_relation_capabilities import ShowResponseRelationCapabilities
@@ -485,4 +493,5 @@ from caraer_client.models.webpage_unlock_request import WebpageUnlockRequest
 from caraer_client.models.website_deployment import WebsiteDeployment
 from caraer_client.models.website_settings_dto import WebsiteSettingsDTO
 from caraer_client.models.website_status import WebsiteStatus
+from caraer_client.models.workspace_details import WorkspaceDetails
 

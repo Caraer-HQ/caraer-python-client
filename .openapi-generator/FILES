@@ -176,6 +176,9 @@ caraer_client/models/draft.py
 caraer_client/models/duration.py
 caraer_client/models/effective_appearance_dto.py
 caraer_client/models/email.py
+caraer_client/models/email_change.py
+caraer_client/models/email_confirmation.py
+caraer_client/models/email_request.py
 caraer_client/models/engagement_batch_request.py
 caraer_client/models/ensure_relation_dto.py
 caraer_client/models/entry.py
@@ -226,6 +229,7 @@ caraer_client/models/multi_file.py
 caraer_client/models/multi_line.py
 caraer_client/models/multi_select.py
 caraer_client/models/multi_value_map_string_string.py
+caraer_client/models/names.py
 caraer_client/models/navigation_dto.py
 caraer_client/models/navigation_object_dto.py
 caraer_client/models/navigation_view_dto.py
@@ -273,6 +277,7 @@ caraer_client/models/pagination_response_view_dto.py
 caraer_client/models/pagination_response_web_menu_dto.py
 caraer_client/models/pagination_response_webpage_access_grant_dto.py
 caraer_client/models/palette.py
+caraer_client/models/password_change.py
 caraer_client/models/permissions.py
 caraer_client/models/phone.py
 caraer_client/models/portal_appearance_dto.py
@@ -280,6 +285,7 @@ caraer_client/models/preview_dto.py
 caraer_client/models/preview_item_dto.py
 caraer_client/models/preview_item_settings_dto.py
 caraer_client/models/preview_related_object_dto.py
+caraer_client/models/profile.py
 caraer_client/models/progress.py
 caraer_client/models/project_build_dto.py
 caraer_client/models/project_deploy_dto.py
@@ -366,6 +372,7 @@ caraer_client/models/show_response_developer_project_dto.py
 caraer_client/models/show_response_digital_identity_dto.py
 caraer_client/models/show_response_download.py
 caraer_client/models/show_response_draft.py
+caraer_client/models/show_response_email_change.py
 caraer_client/models/show_response_exchange.py
 caraer_client/models/show_response_feed_dto.py
 caraer_client/models/show_response_form_dto.py
@@ -397,6 +404,7 @@ caraer_client/models/show_response_object_access_grant_candidates_dto.py
 caraer_client/models/show_response_page.py
 caraer_client/models/show_response_page_content_dto.py
 caraer_client/models/show_response_preview_dto.py
+caraer_client/models/show_response_profile.py
 caraer_client/models/show_response_property_dto.py
 caraer_client/models/show_response_public_form_dto.py
 caraer_client/models/show_response_relation_capabilities.py
@@ -519,6 +527,7 @@ caraer_client/models/webpage_unlock_request.py
 caraer_client/models/website_deployment.py
 caraer_client/models/website_settings_dto.py
 caraer_client/models/website_status.py
+caraer_client/models/workspace_details.py
 caraer_client/py.typed
 caraer_client/rest.py
 docs/AccessGrantTargetDTO.md
@@ -668,6 +677,9 @@ docs/Draft.md
 docs/Duration.md
 docs/EffectiveAppearanceDTO.md
 docs/Email.md
+docs/EmailChange.md
+docs/EmailConfirmation.md
+docs/EmailRequest.md
 docs/EngagementBatchRequest.md
 docs/EnsureRelationDTO.md
 docs/Entry.md
@@ -723,6 +735,7 @@ docs/MultiFile.md
 docs/MultiLine.md
 docs/MultiSelect.md
 docs/MultiValueMapStringString.md
+docs/Names.md
 docs/NavigationApi.md
 docs/NavigationDTO.md
 docs/NavigationObjectDTO.md
@@ -773,6 +786,7 @@ docs/PaginationResponseViewDTO.md
 docs/PaginationResponseWebMenuDTO.md
 docs/PaginationResponseWebpageAccessGrantDTO.md
 docs/Palette.md
+docs/PasswordChange.md
 docs/Permissions.md
 docs/Phone.md
 docs/PortalAppearanceApi.md
@@ -781,6 +795,7 @@ docs/PreviewDTO.md
 docs/PreviewItemDTO.md
 docs/PreviewItemSettingsDTO.md
 docs/PreviewRelatedObjectDTO.md
+docs/Profile.md
 docs/Progress.md
 docs/ProjectBuildDTO.md
 docs/ProjectDeployDTO.md
@@ -871,6 +886,7 @@ docs/ShowResponseDeveloperProjectDTO.md
 docs/ShowResponseDigitalIdentityDTO.md
 docs/ShowResponseDownload.md
 docs/ShowResponseDraft.md
+docs/ShowResponseEmailChange.md
 docs/ShowResponseExchange.md
 docs/ShowResponseFeedDTO.md
 docs/ShowResponseFormDTO.md
@@ -902,6 +918,7 @@ docs/ShowResponseObjectAccessGrantCandidatesDTO.md
 docs/ShowResponsePage.md
 docs/ShowResponsePageContentDTO.md
 docs/ShowResponsePreviewDTO.md
+docs/ShowResponseProfile.md
 docs/ShowResponsePropertyDTO.md
 docs/ShowResponsePublicFormDTO.md
 docs/ShowResponseRelationCapabilities.md
@@ -1029,6 +1046,7 @@ docs/WebpagesApi.md
 docs/WebsiteDeployment.md
 docs/WebsiteSettingsDTO.md
 docs/WebsiteStatus.md
+docs/WorkspaceDetails.md
 git_push.sh
 pyproject.toml
 requirements.txt
@@ -1183,6 +1201,9 @@ test/test_draft.py
 test/test_duration.py
 test/test_effective_appearance_dto.py
 test/test_email.py
+test/test_email_change.py
+test/test_email_confirmation.py
+test/test_email_request.py
 test/test_engagement_batch_request.py
 test/test_ensure_relation_dto.py
 test/test_entry.py
@@ -1238,6 +1259,7 @@ test/test_multi_file.py
 test/test_multi_line.py
 test/test_multi_select.py
 test/test_multi_value_map_string_string.py
+test/test_names.py
 test/test_navigation_api.py
 test/test_navigation_dto.py
 test/test_navigation_object_dto.py
@@ -1288,6 +1310,7 @@ test/test_pagination_response_view_dto.py
 test/test_pagination_response_web_menu_dto.py
 test/test_pagination_response_webpage_access_grant_dto.py
 test/test_palette.py
+test/test_password_change.py
 test/test_permissions.py
 test/test_phone.py
 test/test_portal_appearance_api.py
@@ -1296,6 +1319,7 @@ test/test_preview_dto.py
 test/test_preview_item_dto.py
 test/test_preview_item_settings_dto.py
 test/test_preview_related_object_dto.py
+test/test_profile.py
 test/test_progress.py
 test/test_project_build_dto.py
 test/test_project_deploy_dto.py
@@ -1386,6 +1410,7 @@ test/test_show_response_developer_project_dto.py
 test/test_show_response_digital_identity_dto.py
 test/test_show_response_download.py
 test/test_show_response_draft.py
+test/test_show_response_email_change.py
 test/test_show_response_exchange.py
 test/test_show_response_feed_dto.py
 test/test_show_response_form_dto.py
@@ -1417,6 +1442,7 @@ test/test_show_response_object_access_grant_candidates_dto.py
 test/test_show_response_page.py
 test/test_show_response_page_content_dto.py
 test/test_show_response_preview_dto.py
+test/test_show_response_profile.py
 test/test_show_response_property_dto.py
 test/test_show_response_public_form_dto.py
 test/test_show_response_relation_capabilities.py
@@ -1544,4 +1570,5 @@ test/test_webpages_api.py
 test/test_website_deployment.py
 test/test_website_settings_dto.py
 test/test_website_status.py
+test/test_workspace_details.py
 tox.ini

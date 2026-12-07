@@ -426,7 +426,9 @@ class CMSV2PublicApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '302': None,
+            '429': None,
+            '503': None,
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -540,7 +542,9 @@ class CMSV2PublicApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '302': None,
+            '429': None,
+            '503': None,
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -654,7 +658,9 @@ class CMSV2PublicApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': None,
+            '302': None,
+            '429': None,
+            '503': None,
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",

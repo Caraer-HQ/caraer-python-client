@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.809"
+__version__ = "2.0.811"
 
 # Define package exports
 __all__ = [
@@ -192,6 +192,9 @@ __all__ = [
     "Duration",
     "EffectiveAppearanceDTO",
     "Email",
+    "EmailChange",
+    "EmailConfirmation",
+    "EmailRequest",
     "EngagementBatchRequest",
     "EnsureRelationDTO",
     "Entry",
@@ -242,6 +245,7 @@ __all__ = [
     "MultiLine",
     "MultiSelect",
     "MultiValueMapStringString",
+    "Names",
     "NavigationDTO",
     "NavigationObjectDTO",
     "NavigationViewDTO",
@@ -289,6 +293,7 @@ __all__ = [
     "PaginationResponseWebMenuDTO",
     "PaginationResponseWebpageAccessGrantDTO",
     "Palette",
+    "PasswordChange",
     "Permissions",
     "Phone",
     "PortalAppearanceDTO",
@@ -296,6 +301,7 @@ __all__ = [
     "PreviewItemDTO",
     "PreviewItemSettingsDTO",
     "PreviewRelatedObjectDTO",
+    "Profile",
     "Progress",
     "ProjectBuildDTO",
     "ProjectDeployDTO",
@@ -382,6 +388,7 @@ __all__ = [
     "ShowResponseDigitalIdentityDTO",
     "ShowResponseDownload",
     "ShowResponseDraft",
+    "ShowResponseEmailChange",
     "ShowResponseExchange",
     "ShowResponseFeedDTO",
     "ShowResponseFormDTO",
@@ -413,6 +420,7 @@ __all__ = [
     "ShowResponsePage",
     "ShowResponsePageContentDTO",
     "ShowResponsePreviewDTO",
+    "ShowResponseProfile",
     "ShowResponsePropertyDTO",
     "ShowResponsePublicFormDTO",
     "ShowResponseRelationCapabilities",
@@ -535,6 +543,7 @@ __all__ = [
     "WebsiteDeployment",
     "WebsiteSettingsDTO",
     "WebsiteStatus",
+    "WorkspaceDetails",
 ]
 
 # import apis into sdk package
@@ -716,6 +725,9 @@ from caraer_client.models.draft import Draft as Draft
 from caraer_client.models.duration import Duration as Duration
 from caraer_client.models.effective_appearance_dto import EffectiveAppearanceDTO as EffectiveAppearanceDTO
 from caraer_client.models.email import Email as Email
+from caraer_client.models.email_change import EmailChange as EmailChange
+from caraer_client.models.email_confirmation import EmailConfirmation as EmailConfirmation
+from caraer_client.models.email_request import EmailRequest as EmailRequest
 from caraer_client.models.engagement_batch_request import EngagementBatchRequest as EngagementBatchRequest
 from caraer_client.models.ensure_relation_dto import EnsureRelationDTO as EnsureRelationDTO
 from caraer_client.models.entry import Entry as Entry
@@ -766,6 +778,7 @@ from caraer_client.models.multi_file import MultiFile as MultiFile
 from caraer_client.models.multi_line import MultiLine as MultiLine
 from caraer_client.models.multi_select import MultiSelect as MultiSelect
 from caraer_client.models.multi_value_map_string_string import MultiValueMapStringString as MultiValueMapStringString
+from caraer_client.models.names import Names as Names
 from caraer_client.models.navigation_dto import NavigationDTO as NavigationDTO
 from caraer_client.models.navigation_object_dto import NavigationObjectDTO as NavigationObjectDTO
 from caraer_client.models.navigation_view_dto import NavigationViewDTO as NavigationViewDTO
@@ -813,6 +826,7 @@ from caraer_client.models.pagination_response_view_dto import PaginationResponse
 from caraer_client.models.pagination_response_web_menu_dto import PaginationResponseWebMenuDTO as PaginationResponseWebMenuDTO
 from caraer_client.models.pagination_response_webpage_access_grant_dto import PaginationResponseWebpageAccessGrantDTO as PaginationResponseWebpageAccessGrantDTO
 from caraer_client.models.palette import Palette as Palette
+from caraer_client.models.password_change import PasswordChange as PasswordChange
 from caraer_client.models.permissions import Permissions as Permissions
 from caraer_client.models.phone import Phone as Phone
 from caraer_client.models.portal_appearance_dto import PortalAppearanceDTO as PortalAppearanceDTO
@@ -820,6 +834,7 @@ from caraer_client.models.preview_dto import PreviewDTO as PreviewDTO
 from caraer_client.models.preview_item_dto import PreviewItemDTO as PreviewItemDTO
 from caraer_client.models.preview_item_settings_dto import PreviewItemSettingsDTO as PreviewItemSettingsDTO
 from caraer_client.models.preview_related_object_dto import PreviewRelatedObjectDTO as PreviewRelatedObjectDTO
+from caraer_client.models.profile import Profile as Profile
 from caraer_client.models.progress import Progress as Progress
 from caraer_client.models.project_build_dto import ProjectBuildDTO as ProjectBuildDTO
 from caraer_client.models.project_deploy_dto import ProjectDeployDTO as ProjectDeployDTO
@@ -906,6 +921,7 @@ from caraer_client.models.show_response_developer_project_dto import ShowRespons
 from caraer_client.models.show_response_digital_identity_dto import ShowResponseDigitalIdentityDTO as ShowResponseDigitalIdentityDTO
 from caraer_client.models.show_response_download import ShowResponseDownload as ShowResponseDownload
 from caraer_client.models.show_response_draft import ShowResponseDraft as ShowResponseDraft
+from caraer_client.models.show_response_email_change import ShowResponseEmailChange as ShowResponseEmailChange
 from caraer_client.models.show_response_exchange import ShowResponseExchange as ShowResponseExchange
 from caraer_client.models.show_response_feed_dto import ShowResponseFeedDTO as ShowResponseFeedDTO
 from caraer_client.models.show_response_form_dto import ShowResponseFormDTO as ShowResponseFormDTO
@@ -937,6 +953,7 @@ from caraer_client.models.show_response_object_access_grant_candidates_dto impor
 from caraer_client.models.show_response_page import ShowResponsePage as ShowResponsePage
 from caraer_client.models.show_response_page_content_dto import ShowResponsePageContentDTO as ShowResponsePageContentDTO
 from caraer_client.models.show_response_preview_dto import ShowResponsePreviewDTO as ShowResponsePreviewDTO
+from caraer_client.models.show_response_profile import ShowResponseProfile as ShowResponseProfile
 from caraer_client.models.show_response_property_dto import ShowResponsePropertyDTO as ShowResponsePropertyDTO
 from caraer_client.models.show_response_public_form_dto import ShowResponsePublicFormDTO as ShowResponsePublicFormDTO
 from caraer_client.models.show_response_relation_capabilities import ShowResponseRelationCapabilities as ShowResponseRelationCapabilities
@@ -1059,6 +1076,7 @@ from caraer_client.models.webpage_unlock_request import WebpageUnlockRequest as 
 from caraer_client.models.website_deployment import WebsiteDeployment as WebsiteDeployment
 from caraer_client.models.website_settings_dto import WebsiteSettingsDTO as WebsiteSettingsDTO
 from caraer_client.models.website_status import WebsiteStatus as WebsiteStatus
+from caraer_client.models.workspace_details import WorkspaceDetails as WorkspaceDetails
 
 
 # Hand-written serverless / installation payload helpers (not OpenAPI-generated).
