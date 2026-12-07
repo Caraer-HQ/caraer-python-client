@@ -48,7 +48,10 @@ class TestEntry(unittest.TestCase):
                 source = '',
                 actor_label = '',
                 mcp_tool = '',
-                restored_to = 56
+                restored_to = 56,
+                submission_uuid = '',
+                form_label = '',
+                submitted = None
             )
         else:
             return Entry(

@@ -33,6 +33,13 @@ class TestCMSV2TransferApi(unittest.TestCase):
         """
         pass
 
+    def test_build_policy(self) -> None:
+        """Test case for build_policy
+
+        Read the automatic website build policy for this company
+        """
+        pass
+
     def test_cutover(self) -> None:
         """Test case for cutover
 
@@ -44,6 +51,13 @@ class TestCMSV2TransferApi(unittest.TestCase):
         """Test case for rollback
 
         Restore the live hostname to the stored v1 project
+        """
+        pass
+
+    def test_set_build_policy(self) -> None:
+        """Test case for set_build_policy
+
+        Set the automatic website build policy for this company
         """
         pass
 

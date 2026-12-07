@@ -19,6 +19,9 @@ Name | Type | Description | Notes
 **actor_label** | **str** |  | [optional] 
 **mcp_tool** | **str** |  | [optional] 
 **restored_to** | **int** |  | [optional] 
+**submission_uuid** | **str** |  | [optional] 
+**form_label** | **str** |  | [optional] 
+**submitted** | **object** |  | [optional] 
 
 ## Example
 

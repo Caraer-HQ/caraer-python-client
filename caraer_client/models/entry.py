@@ -41,7 +41,10 @@ class Entry(BaseModel):
     actor_label: Optional[StrictStr] = Field(default=None, alias="actorLabel")
     mcp_tool: Optional[StrictStr] = Field(default=None, alias="mcpTool")
     restored_to: Optional[StrictInt] = Field(default=None, alias="restoredTo")
-    __properties: ClassVar[List[str]] = ["id", "propertyUuid", "propertyName", "propertyLabel", "format", "formatSettings", "options", "previous", "current", "changedAt", "source", "actorLabel", "mcpTool", "restoredTo"]
+    submission_uuid: Optional[StrictStr] = Field(default=None, alias="submissionUuid")
+    form_label: Optional[StrictStr] = Field(default=None, alias="formLabel")
+    submitted: Optional[Any] = None
+    __properties: ClassVar[List[str]] = ["id", "propertyUuid", "propertyName", "propertyLabel", "format", "formatSettings", "options", "previous", "current", "changedAt", "source", "actorLabel", "mcpTool", "restoredTo", "submissionUuid", "formLabel", "submitted"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -102,6 +105,11 @@ class Entry(BaseModel):
         if self.current is None and "current" in self.model_fields_set:
             _dict['current'] = None
 
+        # set to None if submitted (nullable) is None
+        # and model_fields_set contains the field
+        if self.submitted is None and "submitted" in self.model_fields_set:
+            _dict['submitted'] = None
+
         return _dict
 
     @classmethod
@@ -127,7 +135,10 @@ class Entry(BaseModel):
             "source": obj.get("source"),
             "actorLabel": obj.get("actorLabel"),
             "mcpTool": obj.get("mcpTool"),
-            "restoredTo": obj.get("restoredTo")
+            "restoredTo": obj.get("restoredTo"),
+            "submissionUuid": obj.get("submissionUuid"),
+            "formLabel": obj.get("formLabel"),
+            "submitted": obj.get("submitted")
         })
         return _obj
 

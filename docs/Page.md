@@ -8,8 +8,9 @@ Name | Type | Description | Notes
 **entries** | [**List[Entry]**](Entry.md) |  | [optional] 
 **next_cursor** | **str** |  | [optional] 
 **capture_started_at** | **int** |  | [optional] 
-**source_attribution_available** | **bool** |  | [optional] 
 **timeline_available** | **bool** |  | [optional] 
+**form_submissions_available** | **bool** |  | [optional] 
+**source_attribution_available** | **bool** |  | [optional] 
 
 ## Example
 

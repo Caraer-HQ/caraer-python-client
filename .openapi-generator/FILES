@@ -100,6 +100,7 @@ caraer_client/models/browser_auth_start_request.py
 caraer_client/models/browser_auth_start_response.py
 caraer_client/models/bucket.py
 caraer_client/models/build_failure.py
+caraer_client/models/build_policy.py
 caraer_client/models/bulk_delete_records_data.py
 caraer_client/models/bulk_delete_records_request.py
 caraer_client/models/bulk_delete_records_response.py
@@ -354,6 +355,7 @@ caraer_client/models/show_response_billing_status_dto.py
 caraer_client/models/show_response_boolean.py
 caraer_client/models/show_response_browser_auth_session_response.py
 caraer_client/models/show_response_browser_auth_start_response.py
+caraer_client/models/show_response_build_policy.py
 caraer_client/models/show_response_caraer_object_dto.py
 caraer_client/models/show_response_cms_environment_dto.py
 caraer_client/models/show_response_cms_page_document.py
@@ -579,6 +581,7 @@ docs/BrowserAuthStartResponse.md
 docs/BrowserAuthenticationApi.md
 docs/Bucket.md
 docs/BuildFailure.md
+docs/BuildPolicy.md
 docs/BulkDeleteRecordsData.md
 docs/BulkDeleteRecordsRequest.md
 docs/BulkDeleteRecordsResponse.md
@@ -857,6 +860,7 @@ docs/ShowResponseBillingStatusDTO.md
 docs/ShowResponseBoolean.md
 docs/ShowResponseBrowserAuthSessionResponse.md
 docs/ShowResponseBrowserAuthStartResponse.md
+docs/ShowResponseBuildPolicy.md
 docs/ShowResponseCaraerObjectDTO.md
 docs/ShowResponseCmsEnvironmentDTO.md
 docs/ShowResponseCmsPageDTO.md
@@ -1092,6 +1096,7 @@ test/test_browser_auth_start_response.py
 test/test_browser_authentication_api.py
 test/test_bucket.py
 test/test_build_failure.py
+test/test_build_policy.py
 test/test_bulk_delete_records_data.py
 test/test_bulk_delete_records_request.py
 test/test_bulk_delete_records_response.py
@@ -1370,6 +1375,7 @@ test/test_show_response_billing_status_dto.py
 test/test_show_response_boolean.py
 test/test_show_response_browser_auth_session_response.py
 test/test_show_response_browser_auth_start_response.py
+test/test_show_response_build_policy.py
 test/test_show_response_caraer_object_dto.py
 test/test_show_response_cms_environment_dto.py
 test/test_show_response_cms_page_document.py

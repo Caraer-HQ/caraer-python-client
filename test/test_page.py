@@ -50,12 +50,16 @@ class TestPage(unittest.TestCase):
                         source = '', 
                         actor_label = '', 
                         mcp_tool = '', 
-                        restored_to = 56, )
+                        restored_to = 56, 
+                        submission_uuid = '', 
+                        form_label = '', 
+                        submitted = null, )
                     ],
                 next_cursor = '',
                 capture_started_at = 56,
-                source_attribution_available = True,
-                timeline_available = True
+                timeline_available = True,
+                form_submissions_available = True,
+                source_attribution_available = True
             )
         else:
             return Page(

@@ -166,6 +166,13 @@ class TestRecordsApi(unittest.TestCase):
         """
         pass
 
+    def test_property_history_form_submissions(self) -> None:
+        """Test case for property_history_form_submissions
+
+        Read captured form submissions for a record
+        """
+        pass
+
     def test_query(self) -> None:
         """Test case for query
 
