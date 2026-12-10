@@ -152,6 +152,13 @@ class TestRecordsApi(unittest.TestCase):
         """
         pass
 
+    def test_linked_property_targets(self) -> None:
+        """Test case for linked_property_targets
+
+        Resolve readable record targets for linked properties
+        """
+        pass
+
     def test_preview1(self) -> None:
         """Test case for preview1
 

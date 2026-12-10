@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**index_flow**](RecordsApi.md#index_flow) | **POST** /api/v2/records/index/flow | Fetch records for flow view
 [**index_page**](RecordsApi.md#index_page) | **POST** /api/v2/records/index/page | Fetch records for page view
 [**index_table**](RecordsApi.md#index_table) | **POST** /api/v2/records/index/table | Fetch records for table view
+[**linked_property_targets**](RecordsApi.md#linked_property_targets) | **GET** /api/v2/records/{objectName}/{uuid}/linked-property-targets | Resolve readable record targets for linked properties
 [**preview1**](RecordsApi.md#preview1) | **GET** /api/v2/records/{uuid}/previews/{name} | Get record preview
 [**property_history**](RecordsApi.md#property_history) | **GET** /api/v2/records/{objectName}/{uuid}/property-history | Read committed property changes for a record
 [**property_history_form_submissions**](RecordsApi.md#property_history_form_submissions) | **GET** /api/v2/records/{objectName}/{uuid}/property-history/form-submissions | Read captured form submissions for a record
@@ -1609,6 +1610,88 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Records for table view fetched successfully |  -  |
 **400** | Invalid request |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **linked_property_targets**
+> ShowResponseMapStringLinkedPropertyTarget linked_property_targets(object_name, uuid)
+
+Resolve readable record targets for linked properties
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.show_response_map_string_linked_property_target import ShowResponseMapStringLinkedPropertyTarget
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.RecordsApi(api_client)
+    object_name = 'object_name_example' # str | 
+    uuid = 'uuid_example' # str | 
+
+    try:
+        # Resolve readable record targets for linked properties
+        api_response = api_instance.linked_property_targets(object_name, uuid)
+        print("The response of RecordsApi->linked_property_targets:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling RecordsApi->linked_property_targets: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **object_name** | **str**|  | 
+ **uuid** | **str**|  | 
+
+### Return type
+
+[**ShowResponseMapStringLinkedPropertyTarget**](ShowResponseMapStringLinkedPropertyTarget.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*, application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
 **401** | Authentication is required or the token is invalid. |  -  |
 **403** | The caller is missing a required role or scope. |  -  |
 **404** | The requested resource was not found. |  -  |

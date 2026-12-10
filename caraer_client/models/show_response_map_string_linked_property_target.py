@@ -17,19 +17,20 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import ConfigDict
-from typing import Any, ClassVar, Dict, List
-from caraer_client.models.property_format import PropertyFormat
-from caraer_client.models.setting_field import SettingField
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
+from caraer_client.models.linked_property_target import LinkedPropertyTarget
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-class Recurrence(PropertyFormat):
+class ShowResponseMapStringLinkedPropertyTarget(BaseModel):
     """
-    Recurrence
+    Represents the response for viewing or showing a specific resource.
     """ # noqa: E501
-    __properties: ClassVar[List[str]] = ["label", "name", "icon", "type", "settings", "filters", "rules"]
+    message: Optional[StrictStr] = Field(default=None, description="A message detailing the result of the operation.", json_schema_extra={"examples": ["Success"]})
+    data: Optional[Dict[str, LinkedPropertyTarget]] = Field(default=None, description="The data payload of the response, if any.")
+    __properties: ClassVar[List[str]] = ["message", "data"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -49,7 +50,7 @@ class Recurrence(PropertyFormat):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of Recurrence from a JSON string"""
+        """Create an instance of ShowResponseMapStringLinkedPropertyTarget from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -70,17 +71,17 @@ class Recurrence(PropertyFormat):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in settings (list)
-        _items = []
-        if self.settings:
-            for _item_settings in self.settings:
-                _items.append(_item_settings.to_dict() if _item_settings is not None else None)
-            _dict['settings'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each value in data (dict)
+        _field_dict = {}
+        if self.data:
+            for _key_data in self.data:
+                _field_dict[_key_data] = self.data[_key_data].to_dict() if self.data[_key_data] is not None else None
+            _dict['data'] = _field_dict
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of Recurrence from a dict"""
+        """Create an instance of ShowResponseMapStringLinkedPropertyTarget from a dict"""
         if obj is None:
             return None
 
@@ -88,13 +89,13 @@ class Recurrence(PropertyFormat):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "label": obj.get("label"),
-            "name": obj.get("name"),
-            "icon": obj.get("icon"),
-            "type": obj.get("type"),
-            "settings": [SettingField.from_dict(_item) for _item in obj["settings"]] if obj.get("settings") is not None else None,
-            "filters": obj.get("filters"),
-            "rules": obj.get("rules")
+            "message": obj.get("message"),
+            "data": dict(
+                (_k, LinkedPropertyTarget.from_dict(_v))
+                for _k, _v in obj["data"].items()
+            )
+            if obj.get("data") is not None
+            else None
         })
         return _obj
 

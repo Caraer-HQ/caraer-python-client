@@ -14,10 +14,10 @@
 
 import unittest
 
-from caraer_client.models.recurrence import Recurrence
+from caraer_client.models.linked_property_target import LinkedPropertyTarget
 
-class TestRecurrence(unittest.TestCase):
-    """Recurrence unit test stubs"""
+class TestLinkedPropertyTarget(unittest.TestCase):
+    """LinkedPropertyTarget unit test stubs"""
 
     def setUp(self):
         pass
@@ -25,24 +25,30 @@ class TestRecurrence(unittest.TestCase):
     def tearDown(self):
         pass
 
-    def make_instance(self, include_optional) -> Recurrence:
-        """Test Recurrence
+    def make_instance(self, include_optional) -> LinkedPropertyTarget:
+        """Test LinkedPropertyTarget
             include_optional is a boolean, when False only required
             params are included, when True both required and
             optional params are included """
-        # uncomment below to create an instance of `Recurrence`
+        # uncomment below to create an instance of `LinkedPropertyTarget`
         """
-        model = Recurrence()
+        model = LinkedPropertyTarget()
         if include_optional:
-            return Recurrence(
+            return LinkedPropertyTarget(
+                status = '',
+                object_name = '',
+                property_name = '',
+                record_uuid = '',
+                value = None,
+                relation_name = ''
             )
         else:
-            return Recurrence(
+            return LinkedPropertyTarget(
         )
         """
 
-    def testRecurrence(self):
-        """Test Recurrence"""
+    def testLinkedPropertyTarget(self):
+        """Test LinkedPropertyTarget"""
         # inst_req_only = self.make_instance(include_optional=False)
         # inst_req_and_optional = self.make_instance(include_optional=True)
 

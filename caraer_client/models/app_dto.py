@@ -53,7 +53,8 @@ class AppDTO(BaseModel):
     deleted_by: Optional[Record] = Field(default=None, description="Identifier of the user who deleted the entity", alias="deletedBy")
     index: Optional[StrictInt] = Field(default=None, description="Index number for ordering entities")
     private_app: Optional[StrictBool] = Field(default=None, description="Indicates whether this app is private (only available to the creator's company)", alias="privateApp")
-    hide_api_key_field: Optional[StrictBool] = Field(default=None, description="Whether to hide the API token field in marketplace installer UI. Defaults to true when omitted. Private apps show the key regardless.", alias="hideApiKeyField")
+    hide_api_key_field: Optional[StrictBool] = Field(default=None, description="Legacy API-key visibility. Use showInstallerCredentials. This alias has no effect on OAuth apps.", alias="hideApiKeyField")
+    show_installer_credentials: Optional[StrictBool] = Field(default=None, description="Show credentials for installed public API-key or OAuth apps. Defaults to hidden, with legacy API-key visibility as a fallback.", alias="showInstallerCredentials")
     details: Optional[AppDetailsDTO] = Field(default=None, description="Additional details and specifications about the application")
     app_bars: Optional[List[AppBarDTO]] = Field(default=None, description="App bars (location-specific configuration and actions)", alias="appBars")
     serverless_functions: Optional[List[ServerlessFunctionDTO]] = Field(default=None, description="Serverless functions owned by this app", alias="serverlessFunctions")
@@ -91,7 +92,7 @@ class AppDTO(BaseModel):
     runtime_status: Optional[StrictStr] = Field(default=None, description="V2 runtime status: PENDING, PROVISIONING, READY, FAILED", alias="runtimeStatus")
     runtime_error: Optional[StrictStr] = Field(default=None, description="Last V2 runtime error message when FAILED", alias="runtimeError")
     runtime_generation: Optional[StrictInt] = Field(default=None, description="Monotonic generation for async runtime jobs", alias="runtimeGeneration")
-    __properties: ClassVar[List[str]] = ["installedVersion", "repositoryLinked", "brandmarkReference", "imageReference", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "privateApp", "hideApiKeyField", "details", "appBars", "serverlessFunctions", "installWebhook", "uninstallWebhook", "rotateWebhook", "updateWebhook", "settingsSchema", "settingsSections", "externalOAuthProviders", "webhookRateLimitPerMinute", "jobRateLimitPerMinute", "appPublish", "hasApp", "image", "url", "category", "installed", "requiredScopes", "resolvedRequiredScopes", "authMethod", "oauthClientId", "oauthClientSecret", "oauthClientSecretConfigured", "oauthRedirectUris", "oauthAuthorizeUrl", "oauthTokenUrl", "installUrl", "brandmark", "description", "platformVersion", "runtime", "runtimeBaseUrl", "runtimeRevision", "runtimeStatus", "runtimeError", "runtimeGeneration"]
+    __properties: ClassVar[List[str]] = ["installedVersion", "repositoryLinked", "brandmarkReference", "imageReference", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "privateApp", "hideApiKeyField", "showInstallerCredentials", "details", "appBars", "serverlessFunctions", "installWebhook", "uninstallWebhook", "rotateWebhook", "updateWebhook", "settingsSchema", "settingsSections", "externalOAuthProviders", "webhookRateLimitPerMinute", "jobRateLimitPerMinute", "appPublish", "hasApp", "image", "url", "category", "installed", "requiredScopes", "resolvedRequiredScopes", "authMethod", "oauthClientId", "oauthClientSecret", "oauthClientSecretConfigured", "oauthRedirectUris", "oauthAuthorizeUrl", "oauthTokenUrl", "installUrl", "brandmark", "description", "platformVersion", "runtime", "runtimeBaseUrl", "runtimeRevision", "runtimeStatus", "runtimeError", "runtimeGeneration"]
 
     @field_validator('auth_method')
     def auth_method_validate_enum(cls, value):
@@ -236,6 +237,7 @@ class AppDTO(BaseModel):
             "index": obj.get("index"),
             "privateApp": obj.get("privateApp"),
             "hideApiKeyField": obj.get("hideApiKeyField"),
+            "showInstallerCredentials": obj.get("showInstallerCredentials"),
             "details": AppDetailsDTO.from_dict(obj["details"]) if obj.get("details") is not None else None,
             "appBars": [AppBarDTO.from_dict(_item) for _item in obj["appBars"]] if obj.get("appBars") is not None else None,
             "serverlessFunctions": [ServerlessFunctionDTO.from_dict(_item) for _item in obj["serverlessFunctions"]] if obj.get("serverlessFunctions") is not None else None,

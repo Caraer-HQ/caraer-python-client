@@ -210,10 +210,12 @@ caraer_client/models/grid_item_dto.py
 caraer_client/models/grid_item_settings_dto.py
 caraer_client/models/has_app_dto.py
 caraer_client/models/install_app_request.py
+caraer_client/models/installer_o_auth_credentials.py
 caraer_client/models/item.py
 caraer_client/models/layout.py
 caraer_client/models/leadscore.py
 caraer_client/models/linked_property.py
+caraer_client/models/linked_property_target.py
 caraer_client/models/load_app_setting_options_request.py
 caraer_client/models/location.py
 caraer_client/models/login.py
@@ -307,7 +309,6 @@ caraer_client/models/record_relation_request_dto.py
 caraer_client/models/record_summary.py
 caraer_client/models/record_write_envelope.py
 caraer_client/models/record_write_request.py
-caraer_client/models/recurrence.py
 caraer_client/models/reference.py
 caraer_client/models/refresh.py
 caraer_client/models/refresh_token_request.py
@@ -376,6 +377,7 @@ caraer_client/models/show_response_email_change.py
 caraer_client/models/show_response_exchange.py
 caraer_client/models/show_response_feed_dto.py
 caraer_client/models/show_response_form_dto.py
+caraer_client/models/show_response_installer_o_auth_credentials.py
 caraer_client/models/show_response_item.py
 caraer_client/models/show_response_list_app_connection_status_dto.py
 caraer_client/models/show_response_list_cms_environment_dto.py
@@ -395,6 +397,7 @@ caraer_client/models/show_response_list_webpage_picker_item_dto.py
 caraer_client/models/show_response_load_app_setting_options_response.py
 caraer_client/models/show_response_map_string_analytics_dashboard_config.py
 caraer_client/models/show_response_map_string_boolean.py
+caraer_client/models/show_response_map_string_linked_property_target.py
 caraer_client/models/show_response_map_string_object.py
 caraer_client/models/show_response_map_string_string.py
 caraer_client/models/show_response_notification_device_receipt.py
@@ -716,10 +719,12 @@ docs/GridItemDTO.md
 docs/GridItemSettingsDTO.md
 docs/HasAppDTO.md
 docs/InstallAppRequest.md
+docs/InstallerOAuthCredentials.md
 docs/Item.md
 docs/Layout.md
 docs/Leadscore.md
 docs/LinkedProperty.md
+docs/LinkedPropertyTarget.md
 docs/LoadAppSettingOptionsRequest.md
 docs/Location.md
 docs/Login.md
@@ -820,7 +825,6 @@ docs/RecordSummary.md
 docs/RecordWriteEnvelope.md
 docs/RecordWriteRequest.md
 docs/RecordsApi.md
-docs/Recurrence.md
 docs/Reference.md
 docs/Refresh.md
 docs/RefreshTokenRequest.md
@@ -891,6 +895,7 @@ docs/ShowResponseEmailChange.md
 docs/ShowResponseExchange.md
 docs/ShowResponseFeedDTO.md
 docs/ShowResponseFormDTO.md
+docs/ShowResponseInstallerOAuthCredentials.md
 docs/ShowResponseItem.md
 docs/ShowResponseListAppConnectionStatusDTO.md
 docs/ShowResponseListCmsEnvironmentDTO.md
@@ -910,6 +915,7 @@ docs/ShowResponseListWebpagePickerItemDTO.md
 docs/ShowResponseLoadAppSettingOptionsResponse.md
 docs/ShowResponseMapStringAnalyticsDashboardConfig.md
 docs/ShowResponseMapStringBoolean.md
+docs/ShowResponseMapStringLinkedPropertyTarget.md
 docs/ShowResponseMapStringObject.md
 docs/ShowResponseMapStringString.md
 docs/ShowResponseNotificationDeviceReceipt.md
@@ -1241,10 +1247,12 @@ test/test_grid_item_dto.py
 test/test_grid_item_settings_dto.py
 test/test_has_app_dto.py
 test/test_install_app_request.py
+test/test_installer_o_auth_credentials.py
 test/test_item.py
 test/test_layout.py
 test/test_leadscore.py
 test/test_linked_property.py
+test/test_linked_property_target.py
 test/test_load_app_setting_options_request.py
 test/test_location.py
 test/test_login.py
@@ -1345,7 +1353,6 @@ test/test_record_summary.py
 test/test_record_write_envelope.py
 test/test_record_write_request.py
 test/test_records_api.py
-test/test_recurrence.py
 test/test_reference.py
 test/test_refresh.py
 test/test_refresh_token_request.py
@@ -1416,6 +1423,7 @@ test/test_show_response_email_change.py
 test/test_show_response_exchange.py
 test/test_show_response_feed_dto.py
 test/test_show_response_form_dto.py
+test/test_show_response_installer_o_auth_credentials.py
 test/test_show_response_item.py
 test/test_show_response_list_app_connection_status_dto.py
 test/test_show_response_list_cms_environment_dto.py
@@ -1435,6 +1443,7 @@ test/test_show_response_list_webpage_picker_item_dto.py
 test/test_show_response_load_app_setting_options_response.py
 test/test_show_response_map_string_analytics_dashboard_config.py
 test/test_show_response_map_string_boolean.py
+test/test_show_response_map_string_linked_property_target.py
 test/test_show_response_map_string_object.py
 test/test_show_response_map_string_string.py
 test/test_show_response_notification_device_receipt.py

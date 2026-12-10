@@ -264,6 +264,7 @@ class TestAppDTO(unittest.TestCase):
                 index = 56,
                 private_app = True,
                 hide_api_key_field = True,
+                show_installer_credentials = True,
                 details = caraer_client.models.app_details_dto.AppDetailsDTO(
                     title = '', 
                     description = '', 

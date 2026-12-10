@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.814"
+__version__ = "2.0.840"
 
 # Define package exports
 __all__ = [
@@ -226,10 +226,12 @@ __all__ = [
     "GridItemSettingsDTO",
     "HasAppDTO",
     "InstallAppRequest",
+    "InstallerOAuthCredentials",
     "Item",
     "Layout",
     "Leadscore",
     "LinkedProperty",
+    "LinkedPropertyTarget",
     "LoadAppSettingOptionsRequest",
     "Location",
     "Login",
@@ -323,7 +325,6 @@ __all__ = [
     "RecordSummary",
     "RecordWriteEnvelope",
     "RecordWriteRequest",
-    "Recurrence",
     "Reference",
     "Refresh",
     "RefreshTokenRequest",
@@ -392,6 +393,7 @@ __all__ = [
     "ShowResponseExchange",
     "ShowResponseFeedDTO",
     "ShowResponseFormDTO",
+    "ShowResponseInstallerOAuthCredentials",
     "ShowResponseItem",
     "ShowResponseListAppConnectionStatusDTO",
     "ShowResponseListCmsEnvironmentDTO",
@@ -411,6 +413,7 @@ __all__ = [
     "ShowResponseLoadAppSettingOptionsResponse",
     "ShowResponseMapStringAnalyticsDashboardConfig",
     "ShowResponseMapStringBoolean",
+    "ShowResponseMapStringLinkedPropertyTarget",
     "ShowResponseMapStringObject",
     "ShowResponseMapStringString",
     "ShowResponseNotificationDeviceReceipt",
@@ -760,10 +763,12 @@ from caraer_client.models.grid_item_dto import GridItemDTO as GridItemDTO
 from caraer_client.models.grid_item_settings_dto import GridItemSettingsDTO as GridItemSettingsDTO
 from caraer_client.models.has_app_dto import HasAppDTO as HasAppDTO
 from caraer_client.models.install_app_request import InstallAppRequest as InstallAppRequest
+from caraer_client.models.installer_o_auth_credentials import InstallerOAuthCredentials as InstallerOAuthCredentials
 from caraer_client.models.item import Item as Item
 from caraer_client.models.layout import Layout as Layout
 from caraer_client.models.leadscore import Leadscore as Leadscore
 from caraer_client.models.linked_property import LinkedProperty as LinkedProperty
+from caraer_client.models.linked_property_target import LinkedPropertyTarget as LinkedPropertyTarget
 from caraer_client.models.load_app_setting_options_request import LoadAppSettingOptionsRequest as LoadAppSettingOptionsRequest
 from caraer_client.models.location import Location as Location
 from caraer_client.models.login import Login as Login
@@ -857,7 +862,6 @@ from caraer_client.models.record_relation_request_dto import RecordRelationReque
 from caraer_client.models.record_summary import RecordSummary as RecordSummary
 from caraer_client.models.record_write_envelope import RecordWriteEnvelope as RecordWriteEnvelope
 from caraer_client.models.record_write_request import RecordWriteRequest as RecordWriteRequest
-from caraer_client.models.recurrence import Recurrence as Recurrence
 from caraer_client.models.reference import Reference as Reference
 from caraer_client.models.refresh import Refresh as Refresh
 from caraer_client.models.refresh_token_request import RefreshTokenRequest as RefreshTokenRequest
@@ -926,6 +930,7 @@ from caraer_client.models.show_response_email_change import ShowResponseEmailCha
 from caraer_client.models.show_response_exchange import ShowResponseExchange as ShowResponseExchange
 from caraer_client.models.show_response_feed_dto import ShowResponseFeedDTO as ShowResponseFeedDTO
 from caraer_client.models.show_response_form_dto import ShowResponseFormDTO as ShowResponseFormDTO
+from caraer_client.models.show_response_installer_o_auth_credentials import ShowResponseInstallerOAuthCredentials as ShowResponseInstallerOAuthCredentials
 from caraer_client.models.show_response_item import ShowResponseItem as ShowResponseItem
 from caraer_client.models.show_response_list_app_connection_status_dto import ShowResponseListAppConnectionStatusDTO as ShowResponseListAppConnectionStatusDTO
 from caraer_client.models.show_response_list_cms_environment_dto import ShowResponseListCmsEnvironmentDTO as ShowResponseListCmsEnvironmentDTO
@@ -945,6 +950,7 @@ from caraer_client.models.show_response_list_webpage_picker_item_dto import Show
 from caraer_client.models.show_response_load_app_setting_options_response import ShowResponseLoadAppSettingOptionsResponse as ShowResponseLoadAppSettingOptionsResponse
 from caraer_client.models.show_response_map_string_analytics_dashboard_config import ShowResponseMapStringAnalyticsDashboardConfig as ShowResponseMapStringAnalyticsDashboardConfig
 from caraer_client.models.show_response_map_string_boolean import ShowResponseMapStringBoolean as ShowResponseMapStringBoolean
+from caraer_client.models.show_response_map_string_linked_property_target import ShowResponseMapStringLinkedPropertyTarget as ShowResponseMapStringLinkedPropertyTarget
 from caraer_client.models.show_response_map_string_object import ShowResponseMapStringObject as ShowResponseMapStringObject
 from caraer_client.models.show_response_map_string_string import ShowResponseMapStringString as ShowResponseMapStringString
 from caraer_client.models.show_response_notification_device_receipt import ShowResponseNotificationDeviceReceipt as ShowResponseNotificationDeviceReceipt

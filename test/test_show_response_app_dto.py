@@ -53,6 +53,7 @@ class TestShowResponseAppDTO(unittest.TestCase):
                     index = 56, 
                     private_app = True, 
                     hide_api_key_field = True, 
+                    show_installer_credentials = True, 
                     details = null, 
                     app_bars = [
                         caraer_client.models.app_bar_dto.AppBarDTO(
