@@ -98,6 +98,7 @@ caraer_client/models/browser_auth_exchange_request.py
 caraer_client/models/browser_auth_session_response.py
 caraer_client/models/browser_auth_start_request.py
 caraer_client/models/browser_auth_start_response.py
+caraer_client/models/browser_version_request.py
 caraer_client/models/bucket.py
 caraer_client/models/build_failure.py
 caraer_client/models/build_policy.py
@@ -128,6 +129,7 @@ caraer_client/models/cms_page_seo_request.py
 caraer_client/models/cms_preview_configuration.py
 caraer_client/models/cms_preview_presentation_dto.py
 caraer_client/models/cms_public_menu_dto.py
+caraer_client/models/cms_react_preview_dto.py
 caraer_client/models/cms_record_module_render_context.py
 caraer_client/models/cms_record_module_session_request.py
 caraer_client/models/cms_record_preview_presentation.py
@@ -167,6 +169,7 @@ caraer_client/models/delete_response_feed_dto.py
 caraer_client/models/delete_response_string.py
 caraer_client/models/delete_response_void.py
 caraer_client/models/deploy_build_request.py
+caraer_client/models/descriptor.py
 caraer_client/models/developer_sandbox_dto.py
 caraer_client/models/device_approve_request.py
 caraer_client/models/device_poll_request.py
@@ -227,6 +230,7 @@ caraer_client/models/mapping_item_dto.py
 caraer_client/models/migrate_app_to_v2_request.py
 caraer_client/models/model_date.py
 caraer_client/models/model_field.py
+caraer_client/models/module_asset_access_request.py
 caraer_client/models/multi_file.py
 caraer_client/models/multi_line.py
 caraer_client/models/multi_select.py
@@ -296,15 +300,19 @@ caraer_client/models/property_dto.py
 caraer_client/models/property_dto_format.py
 caraer_client/models/property_format.py
 caraer_client/models/property_option.py
+caraer_client/models/props.py
 caraer_client/models/public_form_dto.py
 caraer_client/models/public_user_dto.py
 caraer_client/models/query.py
 caraer_client/models/query_evidence.py
+caraer_client/models/react_examples_request.py
 caraer_client/models/receipt.py
 caraer_client/models/receipt_envelope.py
 caraer_client/models/record.py
 caraer_client/models/record_dto.py
 caraer_client/models/record_pagination_request.py
+caraer_client/models/record_preview_sample.py
+caraer_client/models/record_preview_sample_request.py
 caraer_client/models/record_relation_request_dto.py
 caraer_client/models/record_summary.py
 caraer_client/models/record_write_envelope.py
@@ -397,6 +405,7 @@ caraer_client/models/show_response_list_webpage_picker_item_dto.py
 caraer_client/models/show_response_load_app_setting_options_response.py
 caraer_client/models/show_response_map_string_analytics_dashboard_config.py
 caraer_client/models/show_response_map_string_boolean.py
+caraer_client/models/show_response_map_string_cms_react_preview_dto.py
 caraer_client/models/show_response_map_string_linked_property_target.py
 caraer_client/models/show_response_map_string_object.py
 caraer_client/models/show_response_map_string_string.py
@@ -410,6 +419,7 @@ caraer_client/models/show_response_preview_dto.py
 caraer_client/models/show_response_profile.py
 caraer_client/models/show_response_property_dto.py
 caraer_client/models/show_response_public_form_dto.py
+caraer_client/models/show_response_record_preview_sample.py
 caraer_client/models/show_response_relation_capabilities.py
 caraer_client/models/show_response_relation_dto.py
 caraer_client/models/show_response_restore_result.py
@@ -592,6 +602,7 @@ docs/BrowserAuthSessionResponse.md
 docs/BrowserAuthStartRequest.md
 docs/BrowserAuthStartResponse.md
 docs/BrowserAuthenticationApi.md
+docs/BrowserVersionRequest.md
 docs/Bucket.md
 docs/BuildFailure.md
 docs/BuildPolicy.md
@@ -631,6 +642,7 @@ docs/CmsPageSeoRequest.md
 docs/CmsPreviewConfiguration.md
 docs/CmsPreviewPresentationDTO.md
 docs/CmsPublicMenuDTO.md
+docs/CmsReactPreviewDTO.md
 docs/CmsRecordModuleRenderContext.md
 docs/CmsRecordModuleSessionRequest.md
 docs/CmsRecordPreviewPresentation.md
@@ -670,6 +682,7 @@ docs/DeleteResponseFeedDTO.md
 docs/DeleteResponseString.md
 docs/DeleteResponseVoid.md
 docs/DeployBuildRequest.md
+docs/Descriptor.md
 docs/DeveloperProjectsApi.md
 docs/DeveloperSandboxDTO.md
 docs/DeveloperSandboxesApi.md
@@ -737,6 +750,7 @@ docs/MigrateAppToV2Request.md
 docs/ModelDate.md
 docs/ModelField.md
 docs/ModuleApi.md
+docs/ModuleAssetAccessRequest.md
 docs/MultiFile.md
 docs/MultiLine.md
 docs/MultiSelect.md
@@ -811,15 +825,19 @@ docs/PropertyDTO.md
 docs/PropertyDTOFormat.md
 docs/PropertyFormat.md
 docs/PropertyOption.md
+docs/Props.md
 docs/PublicFormDTO.md
 docs/PublicUserDTO.md
 docs/Query.md
 docs/QueryEvidence.md
+docs/ReactExamplesRequest.md
 docs/Receipt.md
 docs/ReceiptEnvelope.md
 docs/Record.md
 docs/RecordDTO.md
 docs/RecordPaginationRequest.md
+docs/RecordPreviewSample.md
+docs/RecordPreviewSampleRequest.md
 docs/RecordRelationRequestDTO.md
 docs/RecordSummary.md
 docs/RecordWriteEnvelope.md
@@ -915,6 +933,7 @@ docs/ShowResponseListWebpagePickerItemDTO.md
 docs/ShowResponseLoadAppSettingOptionsResponse.md
 docs/ShowResponseMapStringAnalyticsDashboardConfig.md
 docs/ShowResponseMapStringBoolean.md
+docs/ShowResponseMapStringCmsReactPreviewDTO.md
 docs/ShowResponseMapStringLinkedPropertyTarget.md
 docs/ShowResponseMapStringObject.md
 docs/ShowResponseMapStringString.md
@@ -928,6 +947,7 @@ docs/ShowResponsePreviewDTO.md
 docs/ShowResponseProfile.md
 docs/ShowResponsePropertyDTO.md
 docs/ShowResponsePublicFormDTO.md
+docs/ShowResponseRecordPreviewSample.md
 docs/ShowResponseRelationCapabilities.md
 docs/ShowResponseRelationDTO.md
 docs/ShowResponseRestoreResult.md
@@ -1120,6 +1140,7 @@ test/test_browser_auth_session_response.py
 test/test_browser_auth_start_request.py
 test/test_browser_auth_start_response.py
 test/test_browser_authentication_api.py
+test/test_browser_version_request.py
 test/test_bucket.py
 test/test_build_failure.py
 test/test_build_policy.py
@@ -1153,6 +1174,7 @@ test/test_cms_page_seo_request.py
 test/test_cms_preview_configuration.py
 test/test_cms_preview_presentation_dto.py
 test/test_cms_public_menu_dto.py
+test/test_cms_react_preview_dto.py
 test/test_cms_record_module_render_context.py
 test/test_cms_record_module_session_request.py
 test/test_cms_record_preview_presentation.py
@@ -1198,6 +1220,7 @@ test/test_delete_response_feed_dto.py
 test/test_delete_response_string.py
 test/test_delete_response_void.py
 test/test_deploy_build_request.py
+test/test_descriptor.py
 test/test_developer_projects_api.py
 test/test_developer_sandbox_dto.py
 test/test_developer_sandboxes_api.py
@@ -1265,6 +1288,7 @@ test/test_migrate_app_to_v2_request.py
 test/test_model_date.py
 test/test_model_field.py
 test/test_module_api.py
+test/test_module_asset_access_request.py
 test/test_multi_file.py
 test/test_multi_line.py
 test/test_multi_select.py
@@ -1339,15 +1363,19 @@ test/test_property_dto.py
 test/test_property_dto_format.py
 test/test_property_format.py
 test/test_property_option.py
+test/test_props.py
 test/test_public_form_dto.py
 test/test_public_user_dto.py
 test/test_query.py
 test/test_query_evidence.py
+test/test_react_examples_request.py
 test/test_receipt.py
 test/test_receipt_envelope.py
 test/test_record.py
 test/test_record_dto.py
 test/test_record_pagination_request.py
+test/test_record_preview_sample.py
+test/test_record_preview_sample_request.py
 test/test_record_relation_request_dto.py
 test/test_record_summary.py
 test/test_record_write_envelope.py
@@ -1443,6 +1471,7 @@ test/test_show_response_list_webpage_picker_item_dto.py
 test/test_show_response_load_app_setting_options_response.py
 test/test_show_response_map_string_analytics_dashboard_config.py
 test/test_show_response_map_string_boolean.py
+test/test_show_response_map_string_cms_react_preview_dto.py
 test/test_show_response_map_string_linked_property_target.py
 test/test_show_response_map_string_object.py
 test/test_show_response_map_string_string.py
@@ -1456,6 +1485,7 @@ test/test_show_response_preview_dto.py
 test/test_show_response_profile.py
 test/test_show_response_property_dto.py
 test/test_show_response_public_form_dto.py
+test/test_show_response_record_preview_sample.py
 test/test_show_response_relation_capabilities.py
 test/test_show_response_relation_dto.py
 test/test_show_response_restore_result.py

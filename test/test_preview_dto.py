@@ -898,6 +898,34 @@ class TestPreviewDTO(unittest.TestCase):
                     title = '', 
                     subtitle = '', 
                     image = '', ),
+                cms_react_preview = caraer_client.models.cms_react_preview_dto.CmsReactPreviewDTO(
+                    artifact = caraer_client.models.descriptor.Descriptor(
+                        ref = '', 
+                        version = '', 
+                        runtime_version = 56, 
+                        digest = '', 
+                        entry = caraer_client.models.download.Download(
+                            url = '', 
+                            integrity = '', ), 
+                        styles = [
+                            caraer_client.models.download.Download(
+                                url = '', 
+                                integrity = '', )
+                            ], ), 
+                    props = caraer_client.models.props.Props(
+                        fields = {
+                            'key' : null
+                            }, 
+                        raw_fields = {
+                            'key' : null
+                            }, 
+                        record = {
+                            'key' : ''
+                            }, 
+                        module = {
+                            'key' : ''
+                            }, ), 
+                    asset_session = '', ),
                 profile_image = caraer_client.models.property_dto.PropertyDTO(
                     property_history_available = True, 
                     uuid = '0', 
@@ -1085,10 +1113,10 @@ class TestPreviewDTO(unittest.TestCase):
                     uuid = '0', 
                     properties = [
                         caraer_client.models.filled_property.FilledProperty(
-                            icon = '', 
                             name = '', 
                             value = null, 
                             type = '', 
+                            icon = '', 
                             label = '', )
                         ], 
                     objects = {
@@ -1133,10 +1161,10 @@ class TestPreviewDTO(unittest.TestCase):
                             uuid = '0', 
                             properties = [
                                 caraer_client.models.filled_property.FilledProperty(
-                                    icon = '', 
                                     name = '', 
                                     value = null, 
                                     type = '', 
+                                    icon = '', 
                                     label = '', )
                                 ], 
                             objects = {
@@ -1158,10 +1186,10 @@ class TestPreviewDTO(unittest.TestCase):
                     uuid = '0', 
                     properties = [
                         caraer_client.models.filled_property.FilledProperty(
-                            icon = '', 
                             name = '', 
                             value = null, 
                             type = '', 
+                            icon = '', 
                             label = '', )
                         ], 
                     objects = {
@@ -1206,10 +1234,10 @@ class TestPreviewDTO(unittest.TestCase):
                             uuid = '0', 
                             properties = [
                                 caraer_client.models.filled_property.FilledProperty(
-                                    icon = '', 
                                     name = '', 
                                     value = null, 
                                     type = '', 
+                                    icon = '', 
                                     label = '', )
                                 ], 
                             objects = {
@@ -1231,10 +1259,10 @@ class TestPreviewDTO(unittest.TestCase):
                     uuid = '0', 
                     properties = [
                         caraer_client.models.filled_property.FilledProperty(
-                            icon = '', 
                             name = '', 
                             value = null, 
                             type = '', 
+                            icon = '', 
                             label = '', )
                         ], 
                     objects = {
@@ -1279,10 +1307,10 @@ class TestPreviewDTO(unittest.TestCase):
                             uuid = '0', 
                             properties = [
                                 caraer_client.models.filled_property.FilledProperty(
-                                    icon = '', 
                                     name = '', 
                                     value = null, 
                                     type = '', 
+                                    icon = '', 
                                     label = '', )
                                 ], 
                             objects = {

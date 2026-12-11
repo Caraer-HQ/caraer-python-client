@@ -28,7 +28,8 @@ class Download(BaseModel):
     Download
     """ # noqa: E501
     url: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["url"]
+    integrity: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["url", "integrity"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,7 +82,8 @@ class Download(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "url": obj.get("url")
+            "url": obj.get("url"),
+            "integrity": obj.get("integrity")
         })
         return _obj
 

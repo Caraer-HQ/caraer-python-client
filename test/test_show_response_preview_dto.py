@@ -71,6 +71,34 @@ class TestShowResponsePreviewDTO(unittest.TestCase):
                         title = '', 
                         subtitle = '', 
                         image = '', ), 
+                    cms_react_preview = caraer_client.models.cms_react_preview_dto.CmsReactPreviewDTO(
+                        artifact = caraer_client.models.descriptor.Descriptor(
+                            ref = '', 
+                            version = '', 
+                            runtime_version = 56, 
+                            digest = '', 
+                            entry = caraer_client.models.download.Download(
+                                url = '', 
+                                integrity = '', ), 
+                            styles = [
+                                caraer_client.models.download.Download(
+                                    url = '', 
+                                    integrity = '', )
+                                ], ), 
+                        props = caraer_client.models.props.Props(
+                            fields = {
+                                'key' : null
+                                }, 
+                            raw_fields = {
+                                'key' : null
+                                }, 
+                            record = {
+                                'key' : ''
+                                }, 
+                            module = {
+                                'key' : ''
+                                }, ), 
+                        asset_session = '', ), 
                     profile_image = null, 
                     profile_image_position = 'top', 
                     profile_image_styling = null, 

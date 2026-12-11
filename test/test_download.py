@@ -35,7 +35,8 @@ class TestDownload(unittest.TestCase):
         model = Download()
         if include_optional:
             return Download(
-                url = ''
+                url = '',
+                integrity = ''
             )
         else:
             return Download(

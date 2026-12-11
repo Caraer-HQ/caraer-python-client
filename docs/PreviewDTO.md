@@ -16,6 +16,7 @@ Name | Type | Description | Notes
 **renderer** | **str** | Rendering mode. Omitted means the original grid renderer. | [optional] 
 **cms_module** | [**CmsPreviewConfiguration**](CmsPreviewConfiguration.md) |  | [optional] 
 **cms_presentation** | [**CmsPreviewPresentationDTO**](CmsPreviewPresentationDTO.md) |  | [optional] 
+**cms_react_preview** | [**CmsReactPreviewDTO**](CmsReactPreviewDTO.md) |  | [optional] 
 **profile_image** | [**PropertyDTO**](PropertyDTO.md) | Profile image property | [optional] 
 **profile_image_position** | **str** | Profile image position (top, left, right, bottom, background) | [optional] 
 **profile_image_styling** | [**PageContentStylingDTO**](PageContentStylingDTO.md) | Style set for the profile image | [optional] 

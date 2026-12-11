@@ -23,6 +23,7 @@ from typing_extensions import Annotated
 from caraer_client.models.caraer_object_dto import CaraerObjectDTO
 from caraer_client.models.cms_preview_configuration import CmsPreviewConfiguration
 from caraer_client.models.cms_preview_presentation_dto import CmsPreviewPresentationDTO
+from caraer_client.models.cms_react_preview_dto import CmsReactPreviewDTO
 from caraer_client.models.page_content_styling_dto import PageContentStylingDTO
 from caraer_client.models.preview_item_dto import PreviewItemDTO
 from caraer_client.models.property_dto import PropertyDTO
@@ -45,6 +46,7 @@ class PreviewDTO(BaseModel):
     renderer: Optional[StrictStr] = Field(default=None, description="Rendering mode. Omitted means the original grid renderer.")
     cms_module: Optional[CmsPreviewConfiguration] = Field(default=None, alias="cmsModule")
     cms_presentation: Optional[CmsPreviewPresentationDTO] = Field(default=None, alias="cmsPresentation")
+    cms_react_preview: Optional[CmsReactPreviewDTO] = Field(default=None, alias="cmsReactPreview")
     profile_image: Optional[PropertyDTO] = Field(default=None, description="Profile image property", alias="profileImage")
     profile_image_position: Optional[StrictStr] = Field(default=None, description="Profile image position (top, left, right, bottom, background)", alias="profileImagePosition", json_schema_extra={"examples": ["top"]})
     profile_image_styling: Optional[PageContentStylingDTO] = Field(default=None, description="Style set for the profile image", alias="profileImageStyling")
@@ -68,7 +70,7 @@ class PreviewDTO(BaseModel):
     deleted_at: Optional[StrictInt] = Field(default=None, description="Unix timestamp when the entity was deleted (null if not deleted)", alias="deletedAt")
     deleted_by: Optional[Record] = Field(default=None, description="Identifier of the user who deleted the entity", alias="deletedBy")
     index: Optional[StrictInt] = Field(default=None, description="Index number for ordering entities")
-    __properties: ClassVar[List[str]] = ["description", "object", "recordUuid", "primary", "edgeProperties", "grid", "previewType", "renderer", "cmsModule", "cmsPresentation", "profileImage", "profileImagePosition", "profileImageStyling", "firstInitialProperty", "secondInitialProperty", "profileImageValue", "firstInitialPropertyValue", "secondInitialPropertyValue", "customCss", "url", "styling", "sortProperty", "sortValue", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index"]
+    __properties: ClassVar[List[str]] = ["description", "object", "recordUuid", "primary", "edgeProperties", "grid", "previewType", "renderer", "cmsModule", "cmsPresentation", "cmsReactPreview", "profileImage", "profileImagePosition", "profileImageStyling", "firstInitialProperty", "secondInitialProperty", "profileImageValue", "firstInitialPropertyValue", "secondInitialPropertyValue", "customCss", "url", "styling", "sortProperty", "sortValue", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index"]
 
     @field_validator('renderer')
     def renderer_validate_enum(cls, value):
@@ -136,6 +138,9 @@ class PreviewDTO(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of cms_presentation
         if self.cms_presentation:
             _dict['cmsPresentation'] = self.cms_presentation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of cms_react_preview
+        if self.cms_react_preview:
+            _dict['cmsReactPreview'] = self.cms_react_preview.to_dict()
         # override the default output from pydantic by calling `to_dict()` of profile_image
         if self.profile_image:
             _dict['profileImage'] = self.profile_image.to_dict()
@@ -190,6 +195,7 @@ class PreviewDTO(BaseModel):
             "renderer": obj.get("renderer"),
             "cmsModule": CmsPreviewConfiguration.from_dict(obj["cmsModule"]) if obj.get("cmsModule") is not None else None,
             "cmsPresentation": CmsPreviewPresentationDTO.from_dict(obj["cmsPresentation"]) if obj.get("cmsPresentation") is not None else None,
+            "cmsReactPreview": CmsReactPreviewDTO.from_dict(obj["cmsReactPreview"]) if obj.get("cmsReactPreview") is not None else None,
             "profileImage": PropertyDTO.from_dict(obj["profileImage"]) if obj.get("profileImage") is not None else None,
             "profileImagePosition": obj.get("profileImagePosition"),
             "profileImageStyling": PageContentStylingDTO.from_dict(obj["profileImageStyling"]) if obj.get("profileImageStyling") is not None else None,

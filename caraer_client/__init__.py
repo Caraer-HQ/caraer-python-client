@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.840"
+__version__ = "2.0.864"
 
 # Define package exports
 __all__ = [
@@ -114,6 +114,7 @@ __all__ = [
     "BrowserAuthSessionResponse",
     "BrowserAuthStartRequest",
     "BrowserAuthStartResponse",
+    "BrowserVersionRequest",
     "Bucket",
     "BuildFailure",
     "BuildPolicy",
@@ -145,6 +146,7 @@ __all__ = [
     "CmsPreviewConfiguration",
     "CmsPreviewPresentationDTO",
     "CmsPublicMenuDTO",
+    "CmsReactPreviewDTO",
     "CmsRecordModuleRenderContext",
     "CmsRecordModuleSessionRequest",
     "CmsRecordPreviewPresentation",
@@ -183,6 +185,7 @@ __all__ = [
     "DeleteResponseString",
     "DeleteResponseVoid",
     "DeployBuildRequest",
+    "Descriptor",
     "DeveloperSandboxDTO",
     "DeviceApproveRequest",
     "DevicePollRequest",
@@ -243,6 +246,7 @@ __all__ = [
     "MigrateAppToV2Request",
     "ModelDate",
     "ModelField",
+    "ModuleAssetAccessRequest",
     "MultiFile",
     "MultiLine",
     "MultiSelect",
@@ -312,15 +316,19 @@ __all__ = [
     "PropertyDTOFormat",
     "PropertyFormat",
     "PropertyOption",
+    "Props",
     "PublicFormDTO",
     "PublicUserDTO",
     "Query",
     "QueryEvidence",
+    "ReactExamplesRequest",
     "Receipt",
     "ReceiptEnvelope",
     "Record",
     "RecordDTO",
     "RecordPaginationRequest",
+    "RecordPreviewSample",
+    "RecordPreviewSampleRequest",
     "RecordRelationRequestDTO",
     "RecordSummary",
     "RecordWriteEnvelope",
@@ -413,6 +421,7 @@ __all__ = [
     "ShowResponseLoadAppSettingOptionsResponse",
     "ShowResponseMapStringAnalyticsDashboardConfig",
     "ShowResponseMapStringBoolean",
+    "ShowResponseMapStringCmsReactPreviewDTO",
     "ShowResponseMapStringLinkedPropertyTarget",
     "ShowResponseMapStringObject",
     "ShowResponseMapStringString",
@@ -426,6 +435,7 @@ __all__ = [
     "ShowResponseProfile",
     "ShowResponsePropertyDTO",
     "ShowResponsePublicFormDTO",
+    "ShowResponseRecordPreviewSample",
     "ShowResponseRelationCapabilities",
     "ShowResponseRelationDTO",
     "ShowResponseRestoreResult",
@@ -651,6 +661,7 @@ from caraer_client.models.browser_auth_exchange_request import BrowserAuthExchan
 from caraer_client.models.browser_auth_session_response import BrowserAuthSessionResponse as BrowserAuthSessionResponse
 from caraer_client.models.browser_auth_start_request import BrowserAuthStartRequest as BrowserAuthStartRequest
 from caraer_client.models.browser_auth_start_response import BrowserAuthStartResponse as BrowserAuthStartResponse
+from caraer_client.models.browser_version_request import BrowserVersionRequest as BrowserVersionRequest
 from caraer_client.models.bucket import Bucket as Bucket
 from caraer_client.models.build_failure import BuildFailure as BuildFailure
 from caraer_client.models.build_policy import BuildPolicy as BuildPolicy
@@ -682,6 +693,7 @@ from caraer_client.models.cms_page_seo_request import CmsPageSeoRequest as CmsPa
 from caraer_client.models.cms_preview_configuration import CmsPreviewConfiguration as CmsPreviewConfiguration
 from caraer_client.models.cms_preview_presentation_dto import CmsPreviewPresentationDTO as CmsPreviewPresentationDTO
 from caraer_client.models.cms_public_menu_dto import CmsPublicMenuDTO as CmsPublicMenuDTO
+from caraer_client.models.cms_react_preview_dto import CmsReactPreviewDTO as CmsReactPreviewDTO
 from caraer_client.models.cms_record_module_render_context import CmsRecordModuleRenderContext as CmsRecordModuleRenderContext
 from caraer_client.models.cms_record_module_session_request import CmsRecordModuleSessionRequest as CmsRecordModuleSessionRequest
 from caraer_client.models.cms_record_preview_presentation import CmsRecordPreviewPresentation as CmsRecordPreviewPresentation
@@ -720,6 +732,7 @@ from caraer_client.models.delete_response_feed_dto import DeleteResponseFeedDTO 
 from caraer_client.models.delete_response_string import DeleteResponseString as DeleteResponseString
 from caraer_client.models.delete_response_void import DeleteResponseVoid as DeleteResponseVoid
 from caraer_client.models.deploy_build_request import DeployBuildRequest as DeployBuildRequest
+from caraer_client.models.descriptor import Descriptor as Descriptor
 from caraer_client.models.developer_sandbox_dto import DeveloperSandboxDTO as DeveloperSandboxDTO
 from caraer_client.models.device_approve_request import DeviceApproveRequest as DeviceApproveRequest
 from caraer_client.models.device_poll_request import DevicePollRequest as DevicePollRequest
@@ -780,6 +793,7 @@ from caraer_client.models.mapping_item_dto import MappingItemDTO as MappingItemD
 from caraer_client.models.migrate_app_to_v2_request import MigrateAppToV2Request as MigrateAppToV2Request
 from caraer_client.models.model_date import ModelDate as ModelDate
 from caraer_client.models.model_field import ModelField as ModelField
+from caraer_client.models.module_asset_access_request import ModuleAssetAccessRequest as ModuleAssetAccessRequest
 from caraer_client.models.multi_file import MultiFile as MultiFile
 from caraer_client.models.multi_line import MultiLine as MultiLine
 from caraer_client.models.multi_select import MultiSelect as MultiSelect
@@ -849,15 +863,19 @@ from caraer_client.models.property_dto import PropertyDTO as PropertyDTO
 from caraer_client.models.property_dto_format import PropertyDTOFormat as PropertyDTOFormat
 from caraer_client.models.property_format import PropertyFormat as PropertyFormat
 from caraer_client.models.property_option import PropertyOption as PropertyOption
+from caraer_client.models.props import Props as Props
 from caraer_client.models.public_form_dto import PublicFormDTO as PublicFormDTO
 from caraer_client.models.public_user_dto import PublicUserDTO as PublicUserDTO
 from caraer_client.models.query import Query as Query
 from caraer_client.models.query_evidence import QueryEvidence as QueryEvidence
+from caraer_client.models.react_examples_request import ReactExamplesRequest as ReactExamplesRequest
 from caraer_client.models.receipt import Receipt as Receipt
 from caraer_client.models.receipt_envelope import ReceiptEnvelope as ReceiptEnvelope
 from caraer_client.models.record import Record as Record
 from caraer_client.models.record_dto import RecordDTO as RecordDTO
 from caraer_client.models.record_pagination_request import RecordPaginationRequest as RecordPaginationRequest
+from caraer_client.models.record_preview_sample import RecordPreviewSample as RecordPreviewSample
+from caraer_client.models.record_preview_sample_request import RecordPreviewSampleRequest as RecordPreviewSampleRequest
 from caraer_client.models.record_relation_request_dto import RecordRelationRequestDTO as RecordRelationRequestDTO
 from caraer_client.models.record_summary import RecordSummary as RecordSummary
 from caraer_client.models.record_write_envelope import RecordWriteEnvelope as RecordWriteEnvelope
@@ -950,6 +968,7 @@ from caraer_client.models.show_response_list_webpage_picker_item_dto import Show
 from caraer_client.models.show_response_load_app_setting_options_response import ShowResponseLoadAppSettingOptionsResponse as ShowResponseLoadAppSettingOptionsResponse
 from caraer_client.models.show_response_map_string_analytics_dashboard_config import ShowResponseMapStringAnalyticsDashboardConfig as ShowResponseMapStringAnalyticsDashboardConfig
 from caraer_client.models.show_response_map_string_boolean import ShowResponseMapStringBoolean as ShowResponseMapStringBoolean
+from caraer_client.models.show_response_map_string_cms_react_preview_dto import ShowResponseMapStringCmsReactPreviewDTO as ShowResponseMapStringCmsReactPreviewDTO
 from caraer_client.models.show_response_map_string_linked_property_target import ShowResponseMapStringLinkedPropertyTarget as ShowResponseMapStringLinkedPropertyTarget
 from caraer_client.models.show_response_map_string_object import ShowResponseMapStringObject as ShowResponseMapStringObject
 from caraer_client.models.show_response_map_string_string import ShowResponseMapStringString as ShowResponseMapStringString
@@ -963,6 +982,7 @@ from caraer_client.models.show_response_preview_dto import ShowResponsePreviewDT
 from caraer_client.models.show_response_profile import ShowResponseProfile as ShowResponseProfile
 from caraer_client.models.show_response_property_dto import ShowResponsePropertyDTO as ShowResponsePropertyDTO
 from caraer_client.models.show_response_public_form_dto import ShowResponsePublicFormDTO as ShowResponsePublicFormDTO
+from caraer_client.models.show_response_record_preview_sample import ShowResponseRecordPreviewSample as ShowResponseRecordPreviewSample
 from caraer_client.models.show_response_relation_capabilities import ShowResponseRelationCapabilities as ShowResponseRelationCapabilities
 from caraer_client.models.show_response_relation_dto import ShowResponseRelationDTO as ShowResponseRelationDTO
 from caraer_client.models.show_response_restore_result import ShowResponseRestoreResult as ShowResponseRestoreResult

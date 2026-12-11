@@ -37,7 +37,8 @@ class TestShowResponseDownload(unittest.TestCase):
             return ShowResponseDownload(
                 message = 'Success',
                 data = caraer_client.models.download.Download(
-                    url = '', )
+                    url = '', 
+                    integrity = '', )
             )
         else:
             return ShowResponseDownload(
