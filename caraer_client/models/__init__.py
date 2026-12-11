@@ -58,6 +58,7 @@ from caraer_client.models.app_setting_options_source import AppSettingOptionsSou
 from caraer_client.models.app_settings_section import AppSettingsSection
 from caraer_client.models.app_subcategory_dto import AppSubcategoryDTO
 from caraer_client.models.archived_record_object_dto import ArchivedRecordObjectDTO
+from caraer_client.models.assignment import Assignment
 from caraer_client.models.audience import Audience
 from caraer_client.models.billing_settings_dto import BillingSettingsDTO
 from caraer_client.models.browser_auth_exchange_request import BrowserAuthExchangeRequest
@@ -320,6 +321,7 @@ from caraer_client.models.send_request import SendRequest
 from caraer_client.models.serverless_function_dto import ServerlessFunctionDTO
 from caraer_client.models.serverless_function_ref_dto import ServerlessFunctionRefDTO
 from caraer_client.models.session import Session
+from caraer_client.models.set_user_team_request import SetUserTeamRequest
 from caraer_client.models.setting_field import SettingField
 from caraer_client.models.setting_option import SettingOption
 from caraer_client.models.show_item import ShowItem
@@ -332,6 +334,7 @@ from caraer_client.models.show_response_app_external_o_auth_provider_dto import 
 from caraer_client.models.show_response_app_inbound_route_dto import ShowResponseAppInboundRouteDTO
 from caraer_client.models.show_response_app_o_auth_start_response_dto import ShowResponseAppOAuthStartResponseDTO
 from caraer_client.models.show_response_app_schedule_dto import ShowResponseAppScheduleDTO
+from caraer_client.models.show_response_assignment import ShowResponseAssignment
 from caraer_client.models.show_response_billing_status_dto import ShowResponseBillingStatusDTO
 from caraer_client.models.show_response_boolean import ShowResponseBoolean
 from caraer_client.models.show_response_browser_auth_session_response import ShowResponseBrowserAuthSessionResponse
@@ -468,6 +471,7 @@ from caraer_client.models.tag import Tag
 from caraer_client.models.target_status import TargetStatus
 from caraer_client.models.team import Team
 from caraer_client.models.team_dto import TeamDTO
+from caraer_client.models.team_summary import TeamSummary
 from caraer_client.models.template_webpage_dto import TemplateWebpageDTO
 from caraer_client.models.test_serverless_function_request import TestServerlessFunctionRequest
 from caraer_client.models.test_webhook_request import TestWebhookRequest

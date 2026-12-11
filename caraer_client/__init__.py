@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.865"
+__version__ = "2.0.876"
 
 # Define package exports
 __all__ = [
@@ -51,6 +51,7 @@ __all__ = [
     "ServerlessFunctionsApi",
     "SyncApi",
     "TraitsApi",
+    "UsersApi",
     "ViewsApi",
     "WebMenusApi",
     "WebpagesApi",
@@ -108,6 +109,7 @@ __all__ = [
     "AppSettingsSection",
     "AppSubcategoryDTO",
     "ArchivedRecordObjectDTO",
+    "Assignment",
     "Audience",
     "BillingSettingsDTO",
     "BrowserAuthExchangeRequest",
@@ -370,6 +372,7 @@ __all__ = [
     "ServerlessFunctionDTO",
     "ServerlessFunctionRefDTO",
     "Session",
+    "SetUserTeamRequest",
     "SettingField",
     "SettingOption",
     "ShowItem",
@@ -382,6 +385,7 @@ __all__ = [
     "ShowResponseAppInboundRouteDTO",
     "ShowResponseAppOAuthStartResponseDTO",
     "ShowResponseAppScheduleDTO",
+    "ShowResponseAssignment",
     "ShowResponseBillingStatusDTO",
     "ShowResponseBoolean",
     "ShowResponseBrowserAuthSessionResponse",
@@ -518,6 +522,7 @@ __all__ = [
     "TargetStatus",
     "Team",
     "TeamDTO",
+    "TeamSummary",
     "TemplateWebpageDTO",
     "TestServerlessFunctionRequest",
     "TestWebhookRequest",
@@ -594,6 +599,7 @@ from caraer_client.api.relations_api import RelationsApi as RelationsApi
 from caraer_client.api.serverless_functions_api import ServerlessFunctionsApi as ServerlessFunctionsApi
 from caraer_client.api.sync_api import SyncApi as SyncApi
 from caraer_client.api.traits_api import TraitsApi as TraitsApi
+from caraer_client.api.users_api import UsersApi as UsersApi
 from caraer_client.api.views_api import ViewsApi as ViewsApi
 from caraer_client.api.web_menus_api import WebMenusApi as WebMenusApi
 from caraer_client.api.webpages_api import WebpagesApi as WebpagesApi
@@ -655,6 +661,7 @@ from caraer_client.models.app_setting_options_source import AppSettingOptionsSou
 from caraer_client.models.app_settings_section import AppSettingsSection as AppSettingsSection
 from caraer_client.models.app_subcategory_dto import AppSubcategoryDTO as AppSubcategoryDTO
 from caraer_client.models.archived_record_object_dto import ArchivedRecordObjectDTO as ArchivedRecordObjectDTO
+from caraer_client.models.assignment import Assignment as Assignment
 from caraer_client.models.audience import Audience as Audience
 from caraer_client.models.billing_settings_dto import BillingSettingsDTO as BillingSettingsDTO
 from caraer_client.models.browser_auth_exchange_request import BrowserAuthExchangeRequest as BrowserAuthExchangeRequest
@@ -917,6 +924,7 @@ from caraer_client.models.send_request import SendRequest as SendRequest
 from caraer_client.models.serverless_function_dto import ServerlessFunctionDTO as ServerlessFunctionDTO
 from caraer_client.models.serverless_function_ref_dto import ServerlessFunctionRefDTO as ServerlessFunctionRefDTO
 from caraer_client.models.session import Session as Session
+from caraer_client.models.set_user_team_request import SetUserTeamRequest as SetUserTeamRequest
 from caraer_client.models.setting_field import SettingField as SettingField
 from caraer_client.models.setting_option import SettingOption as SettingOption
 from caraer_client.models.show_item import ShowItem as ShowItem
@@ -929,6 +937,7 @@ from caraer_client.models.show_response_app_external_o_auth_provider_dto import 
 from caraer_client.models.show_response_app_inbound_route_dto import ShowResponseAppInboundRouteDTO as ShowResponseAppInboundRouteDTO
 from caraer_client.models.show_response_app_o_auth_start_response_dto import ShowResponseAppOAuthStartResponseDTO as ShowResponseAppOAuthStartResponseDTO
 from caraer_client.models.show_response_app_schedule_dto import ShowResponseAppScheduleDTO as ShowResponseAppScheduleDTO
+from caraer_client.models.show_response_assignment import ShowResponseAssignment as ShowResponseAssignment
 from caraer_client.models.show_response_billing_status_dto import ShowResponseBillingStatusDTO as ShowResponseBillingStatusDTO
 from caraer_client.models.show_response_boolean import ShowResponseBoolean as ShowResponseBoolean
 from caraer_client.models.show_response_browser_auth_session_response import ShowResponseBrowserAuthSessionResponse as ShowResponseBrowserAuthSessionResponse
@@ -1065,6 +1074,7 @@ from caraer_client.models.tag import Tag as Tag
 from caraer_client.models.target_status import TargetStatus as TargetStatus
 from caraer_client.models.team import Team as Team
 from caraer_client.models.team_dto import TeamDTO as TeamDTO
+from caraer_client.models.team_summary import TeamSummary as TeamSummary
 from caraer_client.models.template_webpage_dto import TemplateWebpageDTO as TemplateWebpageDTO
 from caraer_client.models.test_serverless_function_request import TestServerlessFunctionRequest as TestServerlessFunctionRequest
 from caraer_client.models.test_webhook_request import TestWebhookRequest as TestWebhookRequest

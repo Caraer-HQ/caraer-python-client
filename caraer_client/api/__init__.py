@@ -34,6 +34,7 @@ from caraer_client.api.relations_api import RelationsApi
 from caraer_client.api.serverless_functions_api import ServerlessFunctionsApi
 from caraer_client.api.sync_api import SyncApi
 from caraer_client.api.traits_api import TraitsApi
+from caraer_client.api.users_api import UsersApi
 from caraer_client.api.views_api import ViewsApi
 from caraer_client.api.web_menus_api import WebMenusApi
 from caraer_client.api.webpages_api import WebpagesApi

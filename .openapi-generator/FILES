@@ -39,6 +39,7 @@ caraer_client/api/relations_api.py
 caraer_client/api/serverless_functions_api.py
 caraer_client/api/sync_api.py
 caraer_client/api/traits_api.py
+caraer_client/api/users_api.py
 caraer_client/api/views_api.py
 caraer_client/api/web_menus_api.py
 caraer_client/api/webpages_api.py
@@ -92,6 +93,7 @@ caraer_client/models/app_setting_options_source.py
 caraer_client/models/app_settings_section.py
 caraer_client/models/app_subcategory_dto.py
 caraer_client/models/archived_record_object_dto.py
+caraer_client/models/assignment.py
 caraer_client/models/audience.py
 caraer_client/models/billing_settings_dto.py
 caraer_client/models/browser_auth_exchange_request.py
@@ -354,6 +356,7 @@ caraer_client/models/send_request.py
 caraer_client/models/serverless_function_dto.py
 caraer_client/models/serverless_function_ref_dto.py
 caraer_client/models/session.py
+caraer_client/models/set_user_team_request.py
 caraer_client/models/setting_field.py
 caraer_client/models/setting_option.py
 caraer_client/models/show_item.py
@@ -366,6 +369,7 @@ caraer_client/models/show_response_app_external_o_auth_provider_dto.py
 caraer_client/models/show_response_app_inbound_route_dto.py
 caraer_client/models/show_response_app_o_auth_start_response_dto.py
 caraer_client/models/show_response_app_schedule_dto.py
+caraer_client/models/show_response_assignment.py
 caraer_client/models/show_response_billing_status_dto.py
 caraer_client/models/show_response_boolean.py
 caraer_client/models/show_response_browser_auth_session_response.py
@@ -502,6 +506,7 @@ caraer_client/models/tag.py
 caraer_client/models/target_status.py
 caraer_client/models/team.py
 caraer_client/models/team_dto.py
+caraer_client/models/team_summary.py
 caraer_client/models/template_webpage_dto.py
 caraer_client/models/test_serverless_function_request.py
 caraer_client/models/test_webhook_request.py
@@ -593,6 +598,7 @@ docs/AppSettingsSection.md
 docs/AppSubcategoryDTO.md
 docs/ApplicationsApi.md
 docs/ArchivedRecordObjectDTO.md
+docs/Assignment.md
 docs/Audience.md
 docs/AutomationsApi.md
 docs/BillingApi.md
@@ -882,6 +888,7 @@ docs/ServerlessFunctionDTO.md
 docs/ServerlessFunctionRefDTO.md
 docs/ServerlessFunctionsApi.md
 docs/Session.md
+docs/SetUserTeamRequest.md
 docs/SettingField.md
 docs/SettingOption.md
 docs/ShowItem.md
@@ -894,6 +901,7 @@ docs/ShowResponseAppExternalOAuthProviderDTO.md
 docs/ShowResponseAppInboundRouteDTO.md
 docs/ShowResponseAppOAuthStartResponseDTO.md
 docs/ShowResponseAppScheduleDTO.md
+docs/ShowResponseAssignment.md
 docs/ShowResponseBillingStatusDTO.md
 docs/ShowResponseBoolean.md
 docs/ShowResponseBrowserAuthSessionResponse.md
@@ -1031,6 +1039,7 @@ docs/Tag.md
 docs/TargetStatus.md
 docs/Team.md
 docs/TeamDTO.md
+docs/TeamSummary.md
 docs/TemplateWebpageDTO.md
 docs/TestServerlessFunctionRequest.md
 docs/TestWebhookRequest.md
@@ -1051,6 +1060,7 @@ docs/UsedInResult.md
 docs/UserDTO.md
 docs/UserRecordResponseDTO.md
 docs/UserWithCursorLocationDTO.md
+docs/UsersApi.md
 docs/ValidationError.md
 docs/Version.md
 docs/ViewDTO.md
@@ -1131,6 +1141,7 @@ test/test_app_settings_section.py
 test/test_app_subcategory_dto.py
 test/test_applications_api.py
 test/test_archived_record_object_dto.py
+test/test_assignment.py
 test/test_audience.py
 test/test_automations_api.py
 test/test_billing_api.py
@@ -1420,6 +1431,7 @@ test/test_serverless_function_dto.py
 test/test_serverless_function_ref_dto.py
 test/test_serverless_functions_api.py
 test/test_session.py
+test/test_set_user_team_request.py
 test/test_setting_field.py
 test/test_setting_option.py
 test/test_show_item.py
@@ -1432,6 +1444,7 @@ test/test_show_response_app_external_o_auth_provider_dto.py
 test/test_show_response_app_inbound_route_dto.py
 test/test_show_response_app_o_auth_start_response_dto.py
 test/test_show_response_app_schedule_dto.py
+test/test_show_response_assignment.py
 test/test_show_response_billing_status_dto.py
 test/test_show_response_boolean.py
 test/test_show_response_browser_auth_session_response.py
@@ -1569,6 +1582,7 @@ test/test_tag.py
 test/test_target_status.py
 test/test_team.py
 test/test_team_dto.py
+test/test_team_summary.py
 test/test_template_webpage_dto.py
 test/test_test_serverless_function_request.py
 test/test_test_webhook_request.py
@@ -1589,6 +1603,7 @@ test/test_used_in_result.py
 test/test_user_dto.py
 test/test_user_record_response_dto.py
 test/test_user_with_cursor_location_dto.py
+test/test_users_api.py
 test/test_validation_error.py
 test/test_version.py
 test/test_view_dto.py
