@@ -43,7 +43,7 @@ class TestCMSV2TransferApi(unittest.TestCase):
     def test_cutover(self) -> None:
         """Test case for cutover
 
-        Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+        Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
         """
         pass
 

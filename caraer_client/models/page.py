@@ -31,10 +31,10 @@ class Page(BaseModel):
     entries: Optional[List[Entry]] = None
     next_cursor: Optional[StrictStr] = Field(default=None, alias="nextCursor")
     capture_started_at: Optional[StrictInt] = Field(default=None, alias="captureStartedAt")
+    source_attribution_available: Optional[StrictBool] = Field(default=None, alias="sourceAttributionAvailable")
     timeline_available: Optional[StrictBool] = Field(default=None, alias="timelineAvailable")
     form_submissions_available: Optional[StrictBool] = Field(default=None, alias="formSubmissionsAvailable")
-    source_attribution_available: Optional[StrictBool] = Field(default=None, alias="sourceAttributionAvailable")
-    __properties: ClassVar[List[str]] = ["entries", "nextCursor", "captureStartedAt", "timelineAvailable", "formSubmissionsAvailable", "sourceAttributionAvailable"]
+    __properties: ClassVar[List[str]] = ["entries", "nextCursor", "captureStartedAt", "sourceAttributionAvailable", "timelineAvailable", "formSubmissionsAvailable"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -96,9 +96,9 @@ class Page(BaseModel):
             "entries": [Entry.from_dict(_item) for _item in obj["entries"]] if obj.get("entries") is not None else None,
             "nextCursor": obj.get("nextCursor"),
             "captureStartedAt": obj.get("captureStartedAt"),
+            "sourceAttributionAvailable": obj.get("sourceAttributionAvailable"),
             "timelineAvailable": obj.get("timelineAvailable"),
-            "formSubmissionsAvailable": obj.get("formSubmissionsAvailable"),
-            "sourceAttributionAvailable": obj.get("sourceAttributionAvailable")
+            "formSubmissionsAvailable": obj.get("formSubmissionsAvailable")
         })
         return _obj
 

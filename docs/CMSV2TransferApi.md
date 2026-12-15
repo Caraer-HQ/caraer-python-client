@@ -6,7 +6,7 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**attach**](CMSV2TransferApi.md#attach) | **POST** /api/v2/company/{companyUuid}/cms-transfer/attach | Attach a project, link Caraer-HQ/caraer-web, write its v2 environment, and deploy
 [**build_policy**](CMSV2TransferApi.md#build_policy) | **GET** /api/v2/company/{companyUuid}/cms-transfer/build-policy | Read the automatic website build policy for this company
-[**cutover**](CMSV2TransferApi.md#cutover) | **POST** /api/v2/company/{companyUuid}/cms-transfer/cutover | Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+[**cutover**](CMSV2TransferApi.md#cutover) | **POST** /api/v2/company/{companyUuid}/cms-transfer/cutover | Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
 [**rollback**](CMSV2TransferApi.md#rollback) | **POST** /api/v2/company/{companyUuid}/cms-transfer/rollback | Restore the live hostname to the stored v1 project
 [**set_build_policy**](CMSV2TransferApi.md#set_build_policy) | **PUT** /api/v2/company/{companyUuid}/cms-transfer/build-policy | Set the automatic website build policy for this company
 [**status**](CMSV2TransferApi.md#status) | **GET** /api/v2/company/{companyUuid}/cms-transfer | Transfer status for one company
@@ -175,9 +175,9 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **cutover**
-> ShowResponseCompanyDTO cutover(company_uuid)
+> ShowResponseCompanyDTO cutover(company_uuid, cutover_request=cutover_request)
 
-Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
 
 ### Example
 
@@ -185,6 +185,7 @@ Switch the live site to CMS v2: schema, caraer-web repo, and hostname
 
 ```python
 import caraer_client
+from caraer_client.models.cutover_request import CutoverRequest
 from caraer_client.models.show_response_company_dto import ShowResponseCompanyDTO
 from caraer_client.rest import ApiException
 from pprint import pprint
@@ -210,10 +211,11 @@ with caraer_client.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = caraer_client.CMSV2TransferApi(api_client)
     company_uuid = 'company_uuid_example' # str | 
+    cutover_request = caraer_client.CutoverRequest() # CutoverRequest |  (optional)
 
     try:
-        # Switch the live site to CMS v2: schema, caraer-web repo, and hostname
-        api_response = api_instance.cutover(company_uuid)
+        # Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
+        api_response = api_instance.cutover(company_uuid, cutover_request=cutover_request)
         print("The response of CMSV2TransferApi->cutover:\n")
         pprint(api_response)
     except Exception as e:
@@ -228,6 +230,7 @@ with caraer_client.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **company_uuid** | **str**|  | 
+ **cutover_request** | [**CutoverRequest**](CutoverRequest.md)|  | [optional] 
 
 ### Return type
 
@@ -239,7 +242,7 @@ Name | Type | Description  | Notes
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json
  - **Accept**: application/json
 
 ### HTTP response details

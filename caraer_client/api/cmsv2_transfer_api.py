@@ -16,8 +16,9 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from pydantic import StrictStr
-from typing import Dict
+from typing import Dict, Optional
 from caraer_client.models.build_policy import BuildPolicy
+from caraer_client.models.cutover_request import CutoverRequest
 from caraer_client.models.show_response_build_policy import ShowResponseBuildPolicy
 from caraer_client.models.show_response_company_dto import ShowResponseCompanyDTO
 from caraer_client.models.show_response_map_string_object import ShowResponseMapStringObject
@@ -612,6 +613,7 @@ class CMSV2TransferApi:
     def cutover(
         self,
         company_uuid: StrictStr,
+        cutover_request: Optional[CutoverRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -625,11 +627,13 @@ class CMSV2TransferApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ShowResponseCompanyDTO:
-        """Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+        """Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
 
 
         :param company_uuid: (required)
         :type company_uuid: str
+        :param cutover_request:
+        :type cutover_request: CutoverRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -654,6 +658,7 @@ class CMSV2TransferApi:
 
         _param = self._cutover_serialize(
             company_uuid=company_uuid,
+            cutover_request=cutover_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -682,6 +687,7 @@ class CMSV2TransferApi:
     def cutover_with_http_info(
         self,
         company_uuid: StrictStr,
+        cutover_request: Optional[CutoverRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -695,11 +701,13 @@ class CMSV2TransferApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ShowResponseCompanyDTO]:
-        """Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+        """Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
 
 
         :param company_uuid: (required)
         :type company_uuid: str
+        :param cutover_request:
+        :type cutover_request: CutoverRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -724,6 +732,7 @@ class CMSV2TransferApi:
 
         _param = self._cutover_serialize(
             company_uuid=company_uuid,
+            cutover_request=cutover_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -752,6 +761,7 @@ class CMSV2TransferApi:
     def cutover_without_preload_content(
         self,
         company_uuid: StrictStr,
+        cutover_request: Optional[CutoverRequest] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -765,11 +775,13 @@ class CMSV2TransferApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Switch the live site to CMS v2: schema, caraer-web repo, and hostname
+        """Switch to CMS v2. Pass expectedDeploymentId to reuse the verified production alias without rebuilding.
 
 
         :param company_uuid: (required)
         :type company_uuid: str
+        :param cutover_request:
+        :type cutover_request: CutoverRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -794,6 +806,7 @@ class CMSV2TransferApi:
 
         _param = self._cutover_serialize(
             company_uuid=company_uuid,
+            cutover_request=cutover_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -817,6 +830,7 @@ class CMSV2TransferApi:
     def _cutover_serialize(
         self,
         company_uuid,
+        cutover_request,
         _request_auth,
         _content_type,
         _headers,
@@ -844,6 +858,8 @@ class CMSV2TransferApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
+        if cutover_request is not None:
+            _body_params = cutover_request
 
 
         # set the HTTP header `Accept`
@@ -854,6 +870,19 @@ class CMSV2TransferApi:
                 ]
             )
 
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
 
         # authentication setting
         _auth_settings: List[str] = [

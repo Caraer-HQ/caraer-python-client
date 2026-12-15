@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.883"
+__version__ = "2.0.884"
 
 # Define package exports
 __all__ = [
@@ -180,6 +180,7 @@ __all__ = [
     "CurrencyRange",
     "CursorLocation",
     "CustomFontDTO",
+    "CutoverRequest",
     "DateRange",
     "Decision",
     "DeleteResponse",
@@ -732,6 +733,7 @@ from caraer_client.models.currency import Currency as Currency
 from caraer_client.models.currency_range import CurrencyRange as CurrencyRange
 from caraer_client.models.cursor_location import CursorLocation as CursorLocation
 from caraer_client.models.custom_font_dto import CustomFontDTO as CustomFontDTO
+from caraer_client.models.cutover_request import CutoverRequest as CutoverRequest
 from caraer_client.models.date_range import DateRange as DateRange
 from caraer_client.models.decision import Decision as Decision
 from caraer_client.models.delete_response import DeleteResponse as DeleteResponse
