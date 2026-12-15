@@ -47,10 +47,17 @@ class TestCMSV2TransferApi(unittest.TestCase):
         """
         pass
 
+    def test_retire_v1(self) -> None:
+        """Test case for retire_v1
+
+        End rollback support and detach legacy CMS fields. Keeps both projects, records and values.
+        """
+        pass
+
     def test_rollback(self) -> None:
         """Test case for rollback
 
-        Restore the live hostname to the stored v1 project
+        Restore v1 routing and the saved Page trait versions
         """
         pass
 

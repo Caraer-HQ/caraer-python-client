@@ -346,6 +346,7 @@ caraer_client/models/restore_response_saved_filter_dto.py
 caraer_client/models/restore_response_team_dto.py
 caraer_client/models/restore_response_view_dto.py
 caraer_client/models/restore_result.py
+caraer_client/models/retirement_request.py
 caraer_client/models/review_request.py
 caraer_client/models/sample_payload_request.py
 caraer_client/models/save_property_dto.py
@@ -878,6 +879,7 @@ docs/RestoreResponseSavedFilterDTO.md
 docs/RestoreResponseTeamDTO.md
 docs/RestoreResponseViewDTO.md
 docs/RestoreResult.md
+docs/RetirementRequest.md
 docs/ReviewRequest.md
 docs/SamplePayloadRequest.md
 docs/SavePropertyDTO.md
@@ -1422,6 +1424,7 @@ test/test_restore_response_saved_filter_dto.py
 test/test_restore_response_team_dto.py
 test/test_restore_response_view_dto.py
 test/test_restore_result.py
+test/test_retirement_request.py
 test/test_review_request.py
 test/test_sample_payload_request.py
 test/test_save_property_dto.py

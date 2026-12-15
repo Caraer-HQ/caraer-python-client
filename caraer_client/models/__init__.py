@@ -311,6 +311,7 @@ from caraer_client.models.restore_response_saved_filter_dto import RestoreRespon
 from caraer_client.models.restore_response_team_dto import RestoreResponseTeamDTO
 from caraer_client.models.restore_response_view_dto import RestoreResponseViewDTO
 from caraer_client.models.restore_result import RestoreResult
+from caraer_client.models.retirement_request import RetirementRequest
 from caraer_client.models.review_request import ReviewRequest
 from caraer_client.models.sample_payload_request import SamplePayloadRequest
 from caraer_client.models.save_property_dto import SavePropertyDTO

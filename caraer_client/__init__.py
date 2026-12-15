@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.884"
+__version__ = "2.0.885"
 
 # Define package exports
 __all__ = [
@@ -362,6 +362,7 @@ __all__ = [
     "RestoreResponseTeamDTO",
     "RestoreResponseViewDTO",
     "RestoreResult",
+    "RetirementRequest",
     "ReviewRequest",
     "SamplePayloadRequest",
     "SavePropertyDTO",
@@ -915,6 +916,7 @@ from caraer_client.models.restore_response_saved_filter_dto import RestoreRespon
 from caraer_client.models.restore_response_team_dto import RestoreResponseTeamDTO as RestoreResponseTeamDTO
 from caraer_client.models.restore_response_view_dto import RestoreResponseViewDTO as RestoreResponseViewDTO
 from caraer_client.models.restore_result import RestoreResult as RestoreResult
+from caraer_client.models.retirement_request import RetirementRequest as RetirementRequest
 from caraer_client.models.review_request import ReviewRequest as ReviewRequest
 from caraer_client.models.sample_payload_request import SamplePayloadRequest as SamplePayloadRequest
 from caraer_client.models.save_property_dto import SavePropertyDTO as SavePropertyDTO
