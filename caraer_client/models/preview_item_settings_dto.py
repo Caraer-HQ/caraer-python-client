@@ -37,7 +37,7 @@ class PreviewItemSettingsDTO(BaseModel):
     editable: Optional[StrictBool] = Field(default=None, description="Whether this preview property is editable inline.")
     divider_rows: Optional[StrictInt] = Field(default=None, description="Rows covered by a vertical divider, including its starting row. Defaults to one.", alias="dividerRows")
     grid_tile: Optional[GridTile] = Field(default=None, description="Optional placement in the 12-column preview grid. Coordinates start at zero. Absent for automatic sizing.", alias="gridTile")
-    related_preview: Optional[StrictStr] = Field(default=None, description="Related record preview identifier. V2 defaults to detail.", alias="relatedPreview")
+    related_preview: Optional[StrictStr] = Field(default=None, description="Related record preview identifier. V2 defaults to pill.", alias="relatedPreview")
     related_display: Optional[StrictStr] = Field(default=None, description="Layout for related records. Defaults to list.", alias="relatedDisplay")
     additional_related_objects: Optional[List[RelatedTarget]] = Field(default=None, description="Subsequent related objects in display order, after relatedObject.", alias="additionalRelatedObjects")
     help_text: Optional[StrictStr] = Field(default=None, description="The help text of the preview item.", alias="helpText")

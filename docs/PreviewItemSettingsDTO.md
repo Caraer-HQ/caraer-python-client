@@ -14,7 +14,7 @@ Name | Type | Description | Notes
 **editable** | **bool** | Whether this preview property is editable inline. | [optional] 
 **divider_rows** | **int** | Rows covered by a vertical divider, including its starting row. Defaults to one. | [optional] 
 **grid_tile** | [**GridTile**](GridTile.md) | Optional placement in the 12-column preview grid. Coordinates start at zero. Absent for automatic sizing. | [optional] 
-**related_preview** | **str** | Related record preview identifier. V2 defaults to detail. | [optional] 
+**related_preview** | **str** | Related record preview identifier. V2 defaults to pill. | [optional] 
 **related_display** | **str** | Layout for related records. Defaults to list. | [optional] 
 **additional_related_objects** | [**List[RelatedTarget]**](RelatedTarget.md) | Subsequent related objects in display order, after relatedObject. | [optional] 
 **help_text** | **str** | The help text of the preview item. | [optional] 
