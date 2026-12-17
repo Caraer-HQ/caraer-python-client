@@ -104,6 +104,7 @@ caraer_client/models/browser_version_request.py
 caraer_client/models/bucket.py
 caraer_client/models/build_failure.py
 caraer_client/models/build_policy.py
+caraer_client/models/bulk.py
 caraer_client/models/bulk_delete_records_data.py
 caraer_client/models/bulk_delete_records_request.py
 caraer_client/models/bulk_delete_records_response.py
@@ -351,6 +352,7 @@ caraer_client/models/restore_response_saved_filter_dto.py
 caraer_client/models/restore_response_team_dto.py
 caraer_client/models/restore_response_view_dto.py
 caraer_client/models/restore_result.py
+caraer_client/models/results.py
 caraer_client/models/retirement_request.py
 caraer_client/models/review_request.py
 caraer_client/models/routing.py
@@ -399,6 +401,7 @@ caraer_client/models/show_response_exchange.py
 caraer_client/models/show_response_feed_dto.py
 caraer_client/models/show_response_form_dto.py
 caraer_client/models/show_response_installer_o_auth_credentials.py
+caraer_client/models/show_response_integer.py
 caraer_client/models/show_response_inventory.py
 caraer_client/models/show_response_item.py
 caraer_client/models/show_response_list_app_connection_status_dto.py
@@ -438,6 +441,7 @@ caraer_client/models/show_response_redirect.py
 caraer_client/models/show_response_relation_capabilities.py
 caraer_client/models/show_response_relation_dto.py
 caraer_client/models/show_response_restore_result.py
+caraer_client/models/show_response_results.py
 caraer_client/models/show_response_saved_filter_dto.py
 caraer_client/models/show_response_serverless_function_dto.py
 caraer_client/models/show_response_session.py
@@ -446,6 +450,7 @@ caraer_client/models/show_response_smart_content_resolve_response.py
 caraer_client/models/show_response_snapshot.py
 caraer_client/models/show_response_string.py
 caraer_client/models/show_response_subscribe_webhook_dto.py
+caraer_client/models/show_response_targets.py
 caraer_client/models/show_response_template_webpage_dto.py
 caraer_client/models/show_response_timeline.py
 caraer_client/models/show_response_trait_dto.py
@@ -522,6 +527,7 @@ caraer_client/models/sync_dto.py
 caraer_client/models/tag.py
 caraer_client/models/target.py
 caraer_client/models/target_status.py
+caraer_client/models/targets.py
 caraer_client/models/team.py
 caraer_client/models/team_dto.py
 caraer_client/models/team_summary.py
@@ -632,6 +638,7 @@ docs/BrowserVersionRequest.md
 docs/Bucket.md
 docs/BuildFailure.md
 docs/BuildPolicy.md
+docs/Bulk.md
 docs/BulkDeleteRecordsData.md
 docs/BulkDeleteRecordsRequest.md
 docs/BulkDeleteRecordsResponse.md
@@ -902,6 +909,7 @@ docs/RestoreResponseSavedFilterDTO.md
 docs/RestoreResponseTeamDTO.md
 docs/RestoreResponseViewDTO.md
 docs/RestoreResult.md
+docs/Results.md
 docs/RetirementRequest.md
 docs/ReviewRequest.md
 docs/Routing.md
@@ -951,6 +959,7 @@ docs/ShowResponseExchange.md
 docs/ShowResponseFeedDTO.md
 docs/ShowResponseFormDTO.md
 docs/ShowResponseInstallerOAuthCredentials.md
+docs/ShowResponseInteger.md
 docs/ShowResponseInventory.md
 docs/ShowResponseItem.md
 docs/ShowResponseListAppConnectionStatusDTO.md
@@ -990,6 +999,7 @@ docs/ShowResponseRedirect.md
 docs/ShowResponseRelationCapabilities.md
 docs/ShowResponseRelationDTO.md
 docs/ShowResponseRestoreResult.md
+docs/ShowResponseResults.md
 docs/ShowResponseSavedFilterDTO.md
 docs/ShowResponseServerlessFunctionDTO.md
 docs/ShowResponseSession.md
@@ -998,6 +1008,7 @@ docs/ShowResponseSmartContentResolveResponse.md
 docs/ShowResponseSnapshot.md
 docs/ShowResponseString.md
 docs/ShowResponseSubscribeWebhookDTO.md
+docs/ShowResponseTargets.md
 docs/ShowResponseTemplateWebpageDTO.md
 docs/ShowResponseTimeline.md
 docs/ShowResponseTraitDTO.md
@@ -1075,6 +1086,7 @@ docs/SyncDTO.md
 docs/Tag.md
 docs/Target.md
 docs/TargetStatus.md
+docs/Targets.md
 docs/Team.md
 docs/TeamDTO.md
 docs/TeamSummary.md
@@ -1195,6 +1207,7 @@ test/test_browser_version_request.py
 test/test_bucket.py
 test/test_build_failure.py
 test/test_build_policy.py
+test/test_bulk.py
 test/test_bulk_delete_records_data.py
 test/test_bulk_delete_records_request.py
 test/test_bulk_delete_records_response.py
@@ -1465,6 +1478,7 @@ test/test_restore_response_saved_filter_dto.py
 test/test_restore_response_team_dto.py
 test/test_restore_response_view_dto.py
 test/test_restore_result.py
+test/test_results.py
 test/test_retirement_request.py
 test/test_review_request.py
 test/test_routing.py
@@ -1514,6 +1528,7 @@ test/test_show_response_exchange.py
 test/test_show_response_feed_dto.py
 test/test_show_response_form_dto.py
 test/test_show_response_installer_o_auth_credentials.py
+test/test_show_response_integer.py
 test/test_show_response_inventory.py
 test/test_show_response_item.py
 test/test_show_response_list_app_connection_status_dto.py
@@ -1553,6 +1568,7 @@ test/test_show_response_redirect.py
 test/test_show_response_relation_capabilities.py
 test/test_show_response_relation_dto.py
 test/test_show_response_restore_result.py
+test/test_show_response_results.py
 test/test_show_response_saved_filter_dto.py
 test/test_show_response_serverless_function_dto.py
 test/test_show_response_session.py
@@ -1561,6 +1577,7 @@ test/test_show_response_smart_content_resolve_response.py
 test/test_show_response_snapshot.py
 test/test_show_response_string.py
 test/test_show_response_subscribe_webhook_dto.py
+test/test_show_response_targets.py
 test/test_show_response_template_webpage_dto.py
 test/test_show_response_timeline.py
 test/test_show_response_trait_dto.py
@@ -1638,6 +1655,7 @@ test/test_sync_dto.py
 test/test_tag.py
 test/test_target.py
 test/test_target_status.py
+test/test_targets.py
 test/test_team.py
 test/test_team_dto.py
 test/test_team_summary.py

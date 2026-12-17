@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.914"
+__version__ = "2.0.917"
 
 # Define package exports
 __all__ = [
@@ -120,6 +120,7 @@ __all__ = [
     "Bucket",
     "BuildFailure",
     "BuildPolicy",
+    "Bulk",
     "BulkDeleteRecordsData",
     "BulkDeleteRecordsRequest",
     "BulkDeleteRecordsResponse",
@@ -367,6 +368,7 @@ __all__ = [
     "RestoreResponseTeamDTO",
     "RestoreResponseViewDTO",
     "RestoreResult",
+    "Results",
     "RetirementRequest",
     "ReviewRequest",
     "Routing",
@@ -415,6 +417,7 @@ __all__ = [
     "ShowResponseFeedDTO",
     "ShowResponseFormDTO",
     "ShowResponseInstallerOAuthCredentials",
+    "ShowResponseInteger",
     "ShowResponseInventory",
     "ShowResponseItem",
     "ShowResponseListAppConnectionStatusDTO",
@@ -454,6 +457,7 @@ __all__ = [
     "ShowResponseRelationCapabilities",
     "ShowResponseRelationDTO",
     "ShowResponseRestoreResult",
+    "ShowResponseResults",
     "ShowResponseSavedFilterDTO",
     "ShowResponseServerlessFunctionDTO",
     "ShowResponseSession",
@@ -462,6 +466,7 @@ __all__ = [
     "ShowResponseSnapshot",
     "ShowResponseString",
     "ShowResponseSubscribeWebhookDTO",
+    "ShowResponseTargets",
     "ShowResponseTemplateWebpageDTO",
     "ShowResponseTimeline",
     "ShowResponseTraitDTO",
@@ -538,6 +543,7 @@ __all__ = [
     "Tag",
     "Target",
     "TargetStatus",
+    "Targets",
     "Team",
     "TeamDTO",
     "TeamSummary",
@@ -692,6 +698,7 @@ from caraer_client.models.browser_version_request import BrowserVersionRequest a
 from caraer_client.models.bucket import Bucket as Bucket
 from caraer_client.models.build_failure import BuildFailure as BuildFailure
 from caraer_client.models.build_policy import BuildPolicy as BuildPolicy
+from caraer_client.models.bulk import Bulk as Bulk
 from caraer_client.models.bulk_delete_records_data import BulkDeleteRecordsData as BulkDeleteRecordsData
 from caraer_client.models.bulk_delete_records_request import BulkDeleteRecordsRequest as BulkDeleteRecordsRequest
 from caraer_client.models.bulk_delete_records_response import BulkDeleteRecordsResponse as BulkDeleteRecordsResponse
@@ -939,6 +946,7 @@ from caraer_client.models.restore_response_saved_filter_dto import RestoreRespon
 from caraer_client.models.restore_response_team_dto import RestoreResponseTeamDTO as RestoreResponseTeamDTO
 from caraer_client.models.restore_response_view_dto import RestoreResponseViewDTO as RestoreResponseViewDTO
 from caraer_client.models.restore_result import RestoreResult as RestoreResult
+from caraer_client.models.results import Results as Results
 from caraer_client.models.retirement_request import RetirementRequest as RetirementRequest
 from caraer_client.models.review_request import ReviewRequest as ReviewRequest
 from caraer_client.models.routing import Routing as Routing
@@ -987,6 +995,7 @@ from caraer_client.models.show_response_exchange import ShowResponseExchange as 
 from caraer_client.models.show_response_feed_dto import ShowResponseFeedDTO as ShowResponseFeedDTO
 from caraer_client.models.show_response_form_dto import ShowResponseFormDTO as ShowResponseFormDTO
 from caraer_client.models.show_response_installer_o_auth_credentials import ShowResponseInstallerOAuthCredentials as ShowResponseInstallerOAuthCredentials
+from caraer_client.models.show_response_integer import ShowResponseInteger as ShowResponseInteger
 from caraer_client.models.show_response_inventory import ShowResponseInventory as ShowResponseInventory
 from caraer_client.models.show_response_item import ShowResponseItem as ShowResponseItem
 from caraer_client.models.show_response_list_app_connection_status_dto import ShowResponseListAppConnectionStatusDTO as ShowResponseListAppConnectionStatusDTO
@@ -1026,6 +1035,7 @@ from caraer_client.models.show_response_redirect import ShowResponseRedirect as 
 from caraer_client.models.show_response_relation_capabilities import ShowResponseRelationCapabilities as ShowResponseRelationCapabilities
 from caraer_client.models.show_response_relation_dto import ShowResponseRelationDTO as ShowResponseRelationDTO
 from caraer_client.models.show_response_restore_result import ShowResponseRestoreResult as ShowResponseRestoreResult
+from caraer_client.models.show_response_results import ShowResponseResults as ShowResponseResults
 from caraer_client.models.show_response_saved_filter_dto import ShowResponseSavedFilterDTO as ShowResponseSavedFilterDTO
 from caraer_client.models.show_response_serverless_function_dto import ShowResponseServerlessFunctionDTO as ShowResponseServerlessFunctionDTO
 from caraer_client.models.show_response_session import ShowResponseSession as ShowResponseSession
@@ -1034,6 +1044,7 @@ from caraer_client.models.show_response_smart_content_resolve_response import Sh
 from caraer_client.models.show_response_snapshot import ShowResponseSnapshot as ShowResponseSnapshot
 from caraer_client.models.show_response_string import ShowResponseString as ShowResponseString
 from caraer_client.models.show_response_subscribe_webhook_dto import ShowResponseSubscribeWebhookDTO as ShowResponseSubscribeWebhookDTO
+from caraer_client.models.show_response_targets import ShowResponseTargets as ShowResponseTargets
 from caraer_client.models.show_response_template_webpage_dto import ShowResponseTemplateWebpageDTO as ShowResponseTemplateWebpageDTO
 from caraer_client.models.show_response_timeline import ShowResponseTimeline as ShowResponseTimeline
 from caraer_client.models.show_response_trait_dto import ShowResponseTraitDTO as ShowResponseTraitDTO
@@ -1110,6 +1121,7 @@ from caraer_client.models.sync_dto import SyncDTO as SyncDTO
 from caraer_client.models.tag import Tag as Tag
 from caraer_client.models.target import Target as Target
 from caraer_client.models.target_status import TargetStatus as TargetStatus
+from caraer_client.models.targets import Targets as Targets
 from caraer_client.models.team import Team as Team
 from caraer_client.models.team_dto import TeamDTO as TeamDTO
 from caraer_client.models.team_summary import TeamSummary as TeamSummary
