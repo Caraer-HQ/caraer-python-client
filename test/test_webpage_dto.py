@@ -39,6 +39,7 @@ class TestWebpageDTO(unittest.TestCase):
                     ''
                     ],
                 editor_environment = '',
+                offline_with_notice = True,
                 canonical_url = '',
                 last_modified = '',
                 environment = '',

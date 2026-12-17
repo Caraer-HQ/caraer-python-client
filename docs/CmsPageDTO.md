@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **environment** | **str** |  | [optional] 
 **state** | **str** |  | [optional] 
 **published** | **bool** |  | [optional] 
+**offline_with_notice** | **bool** |  | [optional] 
 **document** | [**CmsPageDocument**](CmsPageDocument.md) |  | [optional] 
 **record** | [**RecordSummary**](RecordSummary.md) |  | [optional] 
 **protection** | **Dict[str, Optional[object]]** |  | [optional] 

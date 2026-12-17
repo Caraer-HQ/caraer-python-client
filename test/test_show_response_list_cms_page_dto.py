@@ -45,6 +45,7 @@ class TestShowResponseListCmsPageDTO(unittest.TestCase):
                         environment = '', 
                         state = '', 
                         published = True, 
+                        offline_with_notice = True, 
                         document = caraer_client.models.cms_page_document.CmsPageDocument(
                             version = 56, 
                             revision = 56, 

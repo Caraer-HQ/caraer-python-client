@@ -36,6 +36,7 @@ class CmsPageDTO(BaseModel):
     environment: Optional[StrictStr] = None
     state: Optional[StrictStr] = None
     published: Optional[StrictBool] = None
+    offline_with_notice: Optional[StrictBool] = Field(default=None, alias="offlineWithNotice")
     document: Optional[CmsPageDocument] = None
     record: Optional[RecordSummary] = None
     protection: Optional[Dict[str, Any]] = None
@@ -43,7 +44,7 @@ class CmsPageDTO(BaseModel):
     publish_at: Optional[StrictInt] = Field(default=None, alias="publishAt")
     published_at: Optional[StrictInt] = Field(default=None, alias="publishedAt")
     unpublish_at: Optional[StrictInt] = Field(default=None, alias="unpublishAt")
-    __properties: ClassVar[List[str]] = ["uuid", "title", "slug", "locale", "environment", "state", "published", "document", "record", "protection", "locales", "publishAt", "publishedAt", "unpublishAt"]
+    __properties: ClassVar[List[str]] = ["uuid", "title", "slug", "locale", "environment", "state", "published", "offlineWithNotice", "document", "record", "protection", "locales", "publishAt", "publishedAt", "unpublishAt"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -109,6 +110,7 @@ class CmsPageDTO(BaseModel):
             "environment": obj.get("environment"),
             "state": obj.get("state"),
             "published": obj.get("published"),
+            "offlineWithNotice": obj.get("offlineWithNotice"),
             "document": CmsPageDocument.from_dict(obj["document"]) if obj.get("document") is not None else None,
             "record": RecordSummary.from_dict(obj["record"]) if obj.get("record") is not None else None,
             "protection": obj.get("protection"),
