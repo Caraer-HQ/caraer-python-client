@@ -17,6 +17,7 @@ Name | Type | Description | Notes
 **tabs** | **List[str]** |  | [optional] 
 **preview** | **str** |  | [optional] 
 **record_preview** | [**CmsRecordPreviewPresentation**](CmsRecordPreviewPresentation.md) |  | [optional] 
+**preview_runtime_version** | **int** |  | [optional] 
 **app_uuid** | **str** |  | [optional] 
 **app_name** | **str** |  | [optional] 
 **app_label** | **str** |  | [optional] 

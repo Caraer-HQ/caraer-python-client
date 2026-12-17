@@ -346,6 +346,9 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                             ]
                         ], 
                     preview_type = 'detail', 
+                    modal_exclusions = [
+                        ''
+                        ], 
                     renderer = 'legacy', 
                     cms_module = caraer_client.models.cms_preview_configuration.CmsPreviewConfiguration(
                         module = '', 
@@ -370,7 +373,10 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                 caraer_client.models.download.Download(
                                     url = '', 
                                     integrity = '', )
-                                ], ), 
+                                ], 
+                            definition = {
+                                'key' : null
+                                }, ), 
                         props = caraer_client.models.props.Props(
                             fields = {
                                 'key' : null
@@ -398,6 +404,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                     styling = null, 
                     sort_property = '', 
                     sort_value = null, 
+                    pinned = True, 
                     uuid = '0', 
                     name = '0', 
                     label = '', 
@@ -532,6 +539,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                         widgets = [
                                             caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                 id = '', 
+                                                dashboard_module = '', 
                                                 title = '', 
                                                 chart_type = '', 
                                                 main_object = '', 
@@ -810,6 +818,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                                 widgets = [
                                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                         id = '', 
+                                                        dashboard_module = '', 
                                                         title = '', 
                                                         chart_type = '', 
                                                         main_object = '', 
@@ -1097,6 +1106,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                 widgets = [
                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                         id = '', 
+                                        dashboard_module = '', 
                                         title = '', 
                                         chart_type = '', 
                                         main_object = '', 
@@ -1369,6 +1379,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                                 widgets = [
                                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                         id = '', 
+                                                        dashboard_module = '', 
                                                         title = '', 
                                                         chart_type = '', 
                                                         main_object = '', 
@@ -1640,6 +1651,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                         widgets = [
                                             caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                 id = '', 
+                                                dashboard_module = '', 
                                                 title = '', 
                                                 chart_type = '', 
                                                 main_object = '', 
@@ -1941,6 +1953,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                 widgets = [
                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                         id = '', 
+                                        dashboard_module = '', 
                                         title = '', 
                                         chart_type = '', 
                                         main_object = '', 
@@ -2213,6 +2226,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                                 widgets = [
                                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                         id = '', 
+                                                        dashboard_module = '', 
                                                         title = '', 
                                                         chart_type = '', 
                                                         main_object = '', 
@@ -2484,6 +2498,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                         widgets = [
                                             caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                 id = '', 
+                                                dashboard_module = '', 
                                                 title = '', 
                                                 chart_type = '', 
                                                 main_object = '', 

@@ -143,6 +143,7 @@ class TestPreviewDTO(unittest.TestCase):
                                 widgets = [
                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                         id = '', 
+                                        dashboard_module = '', 
                                         title = '', 
                                         chart_type = '', 
                                         main_object = '', 
@@ -415,6 +416,7 @@ class TestPreviewDTO(unittest.TestCase):
                                                 widgets = [
                                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                         id = '', 
+                                                        dashboard_module = '', 
                                                         title = '', 
                                                         chart_type = '', 
                                                         main_object = '', 
@@ -686,6 +688,7 @@ class TestPreviewDTO(unittest.TestCase):
                                         widgets = [
                                             caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                 id = '', 
+                                                dashboard_module = '', 
                                                 title = '', 
                                                 chart_type = '', 
                                                 main_object = '', 
@@ -887,6 +890,9 @@ class TestPreviewDTO(unittest.TestCase):
                         ]
                     ],
                 preview_type = 'detail',
+                modal_exclusions = [
+                    ''
+                    ],
                 renderer = 'legacy',
                 cms_module = caraer_client.models.cms_preview_configuration.CmsPreviewConfiguration(
                     module = '', 
@@ -911,7 +917,10 @@ class TestPreviewDTO(unittest.TestCase):
                             caraer_client.models.download.Download(
                                 url = '', 
                                 integrity = '', )
-                            ], ), 
+                            ], 
+                        definition = {
+                            'key' : null
+                            }, ), 
                     props = caraer_client.models.props.Props(
                         fields = {
                             'key' : null
@@ -1094,6 +1103,7 @@ class TestPreviewDTO(unittest.TestCase):
                     desktop = null, ),
                 sort_property = '',
                 sort_value = None,
+                pinned = True,
                 uuid = '0',
                 name = '0',
                 label = '',

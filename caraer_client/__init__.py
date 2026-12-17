@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.917"
+__version__ = "2.0.918"
 
 # Define package exports
 __all__ = [
@@ -183,6 +183,8 @@ __all__ = [
     "CursorLocation",
     "CustomFontDTO",
     "CutoverRequest",
+    "DashboardChoice",
+    "DashboardRequest",
     "DateRange",
     "Decision",
     "DeleteResponse",
@@ -233,6 +235,7 @@ __all__ = [
     "GraphTraversalSpec",
     "GridItemDTO",
     "GridItemSettingsDTO",
+    "GridTile",
     "HasAppDTO",
     "InstallAppRequest",
     "InstallerOAuthCredentials",
@@ -346,6 +349,7 @@ __all__ = [
     "Refresh",
     "RefreshTokenRequest",
     "RegisterRequest",
+    "RelatedTarget",
     "RelationCapabilities",
     "RelationCapabilityEdge",
     "RelationCapabilityEdges",
@@ -406,6 +410,7 @@ __all__ = [
     "ShowResponseCmsEnvironmentDTO",
     "ShowResponseCmsPageDTO",
     "ShowResponseCmsPageDocument",
+    "ShowResponseCmsReactPreviewDTO",
     "ShowResponseCmsRecordModuleRenderContext",
     "ShowResponseCompanyDTO",
     "ShowResponseDeveloperProjectDTO",
@@ -425,6 +430,7 @@ __all__ = [
     "ShowResponseListCmsModuleDTO",
     "ShowResponseListCmsPageDTO",
     "ShowResponseListCmsPublicMenuDTO",
+    "ShowResponseListDashboardChoice",
     "ShowResponseListEntry",
     "ShowResponseListEnvironmentDTO",
     "ShowResponseListFormObjectSummaryDTO",
@@ -761,6 +767,8 @@ from caraer_client.models.currency_range import CurrencyRange as CurrencyRange
 from caraer_client.models.cursor_location import CursorLocation as CursorLocation
 from caraer_client.models.custom_font_dto import CustomFontDTO as CustomFontDTO
 from caraer_client.models.cutover_request import CutoverRequest as CutoverRequest
+from caraer_client.models.dashboard_choice import DashboardChoice as DashboardChoice
+from caraer_client.models.dashboard_request import DashboardRequest as DashboardRequest
 from caraer_client.models.date_range import DateRange as DateRange
 from caraer_client.models.decision import Decision as Decision
 from caraer_client.models.delete_response import DeleteResponse as DeleteResponse
@@ -811,6 +819,7 @@ from caraer_client.models.graph_path_evidence import GraphPathEvidence as GraphP
 from caraer_client.models.graph_traversal_spec import GraphTraversalSpec as GraphTraversalSpec
 from caraer_client.models.grid_item_dto import GridItemDTO as GridItemDTO
 from caraer_client.models.grid_item_settings_dto import GridItemSettingsDTO as GridItemSettingsDTO
+from caraer_client.models.grid_tile import GridTile as GridTile
 from caraer_client.models.has_app_dto import HasAppDTO as HasAppDTO
 from caraer_client.models.install_app_request import InstallAppRequest as InstallAppRequest
 from caraer_client.models.installer_o_auth_credentials import InstallerOAuthCredentials as InstallerOAuthCredentials
@@ -924,6 +933,7 @@ from caraer_client.models.reference import Reference as Reference
 from caraer_client.models.refresh import Refresh as Refresh
 from caraer_client.models.refresh_token_request import RefreshTokenRequest as RefreshTokenRequest
 from caraer_client.models.register_request import RegisterRequest as RegisterRequest
+from caraer_client.models.related_target import RelatedTarget as RelatedTarget
 from caraer_client.models.relation_capabilities import RelationCapabilities as RelationCapabilities
 from caraer_client.models.relation_capability_edge import RelationCapabilityEdge as RelationCapabilityEdge
 from caraer_client.models.relation_capability_edges import RelationCapabilityEdges as RelationCapabilityEdges
@@ -984,6 +994,7 @@ from caraer_client.models.show_response_caraer_object_dto import ShowResponseCar
 from caraer_client.models.show_response_cms_environment_dto import ShowResponseCmsEnvironmentDTO as ShowResponseCmsEnvironmentDTO
 from caraer_client.models.show_response_cms_page_dto import ShowResponseCmsPageDTO as ShowResponseCmsPageDTO
 from caraer_client.models.show_response_cms_page_document import ShowResponseCmsPageDocument as ShowResponseCmsPageDocument
+from caraer_client.models.show_response_cms_react_preview_dto import ShowResponseCmsReactPreviewDTO as ShowResponseCmsReactPreviewDTO
 from caraer_client.models.show_response_cms_record_module_render_context import ShowResponseCmsRecordModuleRenderContext as ShowResponseCmsRecordModuleRenderContext
 from caraer_client.models.show_response_company_dto import ShowResponseCompanyDTO as ShowResponseCompanyDTO
 from caraer_client.models.show_response_developer_project_dto import ShowResponseDeveloperProjectDTO as ShowResponseDeveloperProjectDTO
@@ -1003,6 +1014,7 @@ from caraer_client.models.show_response_list_cms_environment_dto import ShowResp
 from caraer_client.models.show_response_list_cms_module_dto import ShowResponseListCmsModuleDTO as ShowResponseListCmsModuleDTO
 from caraer_client.models.show_response_list_cms_page_dto import ShowResponseListCmsPageDTO as ShowResponseListCmsPageDTO
 from caraer_client.models.show_response_list_cms_public_menu_dto import ShowResponseListCmsPublicMenuDTO as ShowResponseListCmsPublicMenuDTO
+from caraer_client.models.show_response_list_dashboard_choice import ShowResponseListDashboardChoice as ShowResponseListDashboardChoice
 from caraer_client.models.show_response_list_entry import ShowResponseListEntry as ShowResponseListEntry
 from caraer_client.models.show_response_list_environment_dto import ShowResponseListEnvironmentDTO as ShowResponseListEnvironmentDTO
 from caraer_client.models.show_response_list_form_object_summary_dto import ShowResponseListFormObjectSummaryDTO as ShowResponseListFormObjectSummaryDTO

@@ -47,7 +47,10 @@ class TestCmsReactPreviewDTO(unittest.TestCase):
                         caraer_client.models.download.Download(
                             url = '', 
                             integrity = '', )
-                        ], ),
+                        ], 
+                    definition = {
+                        'key' : null
+                        }, ),
                 props = caraer_client.models.props.Props(
                     fields = {
                         'key' : null

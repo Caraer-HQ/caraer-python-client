@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **edge_properties** | **Dict[str, Optional[object]]** | Values stored on the relation edge for properties declared on the relation schema. Only present when the preview was loaded through such a relation. | [optional] 
 **grid** | **List[List[PreviewItemDTO]]** | Rows of the preview grid | [optional] 
 **preview_type** | **str** | Preview type | [optional] 
+**modal_exclusions** | **List[str]** | Schema entries intentionally omitted from the automatic Modal layout | [optional] 
 **renderer** | **str** | Rendering mode. Omitted means the original grid renderer. | [optional] 
 **cms_module** | [**CmsPreviewConfiguration**](CmsPreviewConfiguration.md) |  | [optional] 
 **cms_presentation** | [**CmsPreviewPresentationDTO**](CmsPreviewPresentationDTO.md) |  | [optional] 
@@ -30,6 +31,7 @@ Name | Type | Description | Notes
 **styling** | [**PageContentStylingDTO**](PageContentStylingDTO.md) | The styling of the preview | [optional] 
 **sort_property** | **str** | Property name used for server-side list sorting | [optional] 
 **sort_value** | **object** | Raw stored value of the sort property for this record | [optional] 
+**pinned** | **bool** | Readable pin state when the list was sorted by pin | [optional] 
 **uuid** | **str** | Unique identifier for the entity | 
 **name** | **str** | The name of the entity | 
 **label** | **str** | Display label for the entity, can be different from name | [optional] 

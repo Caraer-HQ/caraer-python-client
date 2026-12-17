@@ -34,7 +34,8 @@ class Descriptor(BaseModel):
     digest: Optional[StrictStr] = None
     entry: Optional[Download] = None
     styles: Optional[List[Download]] = None
-    __properties: ClassVar[List[str]] = ["ref", "version", "runtimeVersion", "digest", "entry", "styles"]
+    definition: Optional[Dict[str, Any]] = None
+    __properties: ClassVar[List[str]] = ["ref", "version", "runtimeVersion", "digest", "entry", "styles", "definition"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,7 +102,8 @@ class Descriptor(BaseModel):
             "runtimeVersion": obj.get("runtimeVersion"),
             "digest": obj.get("digest"),
             "entry": Download.from_dict(obj["entry"]) if obj.get("entry") is not None else None,
-            "styles": [Download.from_dict(_item) for _item in obj["styles"]] if obj.get("styles") is not None else None
+            "styles": [Download.from_dict(_item) for _item in obj["styles"]] if obj.get("styles") is not None else None,
+            "definition": obj.get("definition")
         })
         return _obj
 

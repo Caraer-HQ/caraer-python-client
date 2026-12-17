@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictInt
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from caraer_client.models.analytics_widget_config import AnalyticsWidgetConfig
+from caraer_client.models.cms_preview_configuration import CmsPreviewConfiguration
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +33,10 @@ class Tile(BaseModel):
     y: Optional[StrictInt] = None
     w: Optional[StrictInt] = None
     h: Optional[StrictInt] = None
-    __properties: ClassVar[List[str]] = ["x", "y", "w", "h"]
+    preview: Optional[StrictStr] = None
+    widget: Optional[AnalyticsWidgetConfig] = None
+    record_module: Optional[CmsPreviewConfiguration] = Field(default=None, alias="recordModule")
+    __properties: ClassVar[List[str]] = ["x", "y", "w", "h", "preview", "widget", "recordModule"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,6 +77,12 @@ class Tile(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of widget
+        if self.widget:
+            _dict['widget'] = self.widget.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of record_module
+        if self.record_module:
+            _dict['recordModule'] = self.record_module.to_dict()
         return _dict
 
     @classmethod
@@ -87,7 +98,10 @@ class Tile(BaseModel):
             "x": obj.get("x"),
             "y": obj.get("y"),
             "w": obj.get("w"),
-            "h": obj.get("h")
+            "h": obj.get("h"),
+            "preview": obj.get("preview"),
+            "widget": AnalyticsWidgetConfig.from_dict(obj["widget"]) if obj.get("widget") is not None else None,
+            "recordModule": CmsPreviewConfiguration.from_dict(obj["recordModule"]) if obj.get("recordModule") is not None else None
         })
         return _obj
 

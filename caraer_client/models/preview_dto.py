@@ -43,6 +43,7 @@ class PreviewDTO(BaseModel):
     edge_properties: Optional[Dict[str, Any]] = Field(default=None, description="Values stored on the relation edge for properties declared on the relation schema. Only present when the preview was loaded through such a relation.", alias="edgeProperties", json_schema_extra={"examples": [{"partstat": "ACCEPTED"}]})
     grid: Optional[Annotated[List[List[PreviewItemDTO]], Field(max_length=2147483647)]] = Field(default=None, description="Rows of the preview grid")
     preview_type: Optional[StrictStr] = Field(default=None, description="Preview type", alias="previewType", json_schema_extra={"examples": ["detail"]})
+    modal_exclusions: Optional[List[StrictStr]] = Field(default=None, description="Schema entries intentionally omitted from the automatic Modal layout", alias="modalExclusions")
     renderer: Optional[StrictStr] = Field(default=None, description="Rendering mode. Omitted means the original grid renderer.")
     cms_module: Optional[CmsPreviewConfiguration] = Field(default=None, alias="cmsModule")
     cms_presentation: Optional[CmsPreviewPresentationDTO] = Field(default=None, alias="cmsPresentation")
@@ -60,6 +61,7 @@ class PreviewDTO(BaseModel):
     styling: Optional[PageContentStylingDTO] = Field(default=None, description="The styling of the preview")
     sort_property: Optional[StrictStr] = Field(default=None, description="Property name used for server-side list sorting", alias="sortProperty")
     sort_value: Optional[Any] = Field(default=None, description="Raw stored value of the sort property for this record", alias="sortValue")
+    pinned: Optional[StrictBool] = Field(default=None, description="Readable pin state when the list was sorted by pin")
     uuid: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Unique identifier for the entity")
     name: Annotated[str, Field(min_length=1, strict=True)] = Field(description="The name of the entity")
     label: Optional[StrictStr] = Field(default=None, description="Display label for the entity, can be different from name")
@@ -70,7 +72,7 @@ class PreviewDTO(BaseModel):
     deleted_at: Optional[StrictInt] = Field(default=None, description="Unix timestamp when the entity was deleted (null if not deleted)", alias="deletedAt")
     deleted_by: Optional[Record] = Field(default=None, description="Identifier of the user who deleted the entity", alias="deletedBy")
     index: Optional[StrictInt] = Field(default=None, description="Index number for ordering entities")
-    __properties: ClassVar[List[str]] = ["description", "object", "recordUuid", "primary", "edgeProperties", "grid", "previewType", "renderer", "cmsModule", "cmsPresentation", "cmsReactPreview", "profileImage", "profileImagePosition", "profileImageStyling", "firstInitialProperty", "secondInitialProperty", "profileImageValue", "firstInitialPropertyValue", "secondInitialPropertyValue", "customCss", "url", "styling", "sortProperty", "sortValue", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index"]
+    __properties: ClassVar[List[str]] = ["description", "object", "recordUuid", "primary", "edgeProperties", "grid", "previewType", "modalExclusions", "renderer", "cmsModule", "cmsPresentation", "cmsReactPreview", "profileImage", "profileImagePosition", "profileImageStyling", "firstInitialProperty", "secondInitialProperty", "profileImageValue", "firstInitialPropertyValue", "secondInitialPropertyValue", "customCss", "url", "styling", "sortProperty", "sortValue", "pinned", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index"]
 
     @field_validator('renderer')
     def renderer_validate_enum(cls, value):
@@ -192,6 +194,7 @@ class PreviewDTO(BaseModel):
                     for _item in obj["grid"]
                 ] if obj.get("grid") is not None else None,
             "previewType": obj.get("previewType"),
+            "modalExclusions": obj.get("modalExclusions"),
             "renderer": obj.get("renderer"),
             "cmsModule": CmsPreviewConfiguration.from_dict(obj["cmsModule"]) if obj.get("cmsModule") is not None else None,
             "cmsPresentation": CmsPreviewPresentationDTO.from_dict(obj["cmsPresentation"]) if obj.get("cmsPresentation") is not None else None,
@@ -209,6 +212,7 @@ class PreviewDTO(BaseModel):
             "styling": PageContentStylingDTO.from_dict(obj["styling"]) if obj.get("styling") is not None else None,
             "sortProperty": obj.get("sortProperty"),
             "sortValue": obj.get("sortValue"),
+            "pinned": obj.get("pinned"),
             "uuid": obj.get("uuid"),
             "name": obj.get("name"),
             "label": obj.get("label"),

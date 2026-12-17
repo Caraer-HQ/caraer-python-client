@@ -167,6 +167,8 @@ caraer_client/models/currency_range.py
 caraer_client/models/cursor_location.py
 caraer_client/models/custom_font_dto.py
 caraer_client/models/cutover_request.py
+caraer_client/models/dashboard_choice.py
+caraer_client/models/dashboard_request.py
 caraer_client/models/date_range.py
 caraer_client/models/decision.py
 caraer_client/models/delete_response.py
@@ -217,6 +219,7 @@ caraer_client/models/graph_path_evidence.py
 caraer_client/models/graph_traversal_spec.py
 caraer_client/models/grid_item_dto.py
 caraer_client/models/grid_item_settings_dto.py
+caraer_client/models/grid_tile.py
 caraer_client/models/has_app_dto.py
 caraer_client/models/install_app_request.py
 caraer_client/models/installer_o_auth_credentials.py
@@ -330,6 +333,7 @@ caraer_client/models/reference.py
 caraer_client/models/refresh.py
 caraer_client/models/refresh_token_request.py
 caraer_client/models/register_request.py
+caraer_client/models/related_target.py
 caraer_client/models/relation_capabilities.py
 caraer_client/models/relation_capability_edge.py
 caraer_client/models/relation_capability_edges.py
@@ -390,6 +394,7 @@ caraer_client/models/show_response_caraer_object_dto.py
 caraer_client/models/show_response_cms_environment_dto.py
 caraer_client/models/show_response_cms_page_document.py
 caraer_client/models/show_response_cms_page_dto.py
+caraer_client/models/show_response_cms_react_preview_dto.py
 caraer_client/models/show_response_cms_record_module_render_context.py
 caraer_client/models/show_response_company_dto.py
 caraer_client/models/show_response_developer_project_dto.py
@@ -409,6 +414,7 @@ caraer_client/models/show_response_list_cms_environment_dto.py
 caraer_client/models/show_response_list_cms_module_dto.py
 caraer_client/models/show_response_list_cms_page_dto.py
 caraer_client/models/show_response_list_cms_public_menu_dto.py
+caraer_client/models/show_response_list_dashboard_choice.py
 caraer_client/models/show_response_list_entry.py
 caraer_client/models/show_response_list_environment_dto.py
 caraer_client/models/show_response_list_form_object_summary_dto.py
@@ -710,6 +716,8 @@ docs/CurrencyRange.md
 docs/CursorLocation.md
 docs/CustomFontDTO.md
 docs/CutoverRequest.md
+docs/DashboardChoice.md
+docs/DashboardRequest.md
 docs/DateRange.md
 docs/Decision.md
 docs/DeleteResponse.md
@@ -766,6 +774,7 @@ docs/GraphPathEvidence.md
 docs/GraphTraversalSpec.md
 docs/GridItemDTO.md
 docs/GridItemSettingsDTO.md
+docs/GridTile.md
 docs/HasAppDTO.md
 docs/InstallAppRequest.md
 docs/InstallerOAuthCredentials.md
@@ -886,6 +895,7 @@ docs/Reference.md
 docs/Refresh.md
 docs/RefreshTokenRequest.md
 docs/RegisterRequest.md
+docs/RelatedTarget.md
 docs/RelationCapabilities.md
 docs/RelationCapabilityEdge.md
 docs/RelationCapabilityEdges.md
@@ -948,6 +958,7 @@ docs/ShowResponseCaraerObjectDTO.md
 docs/ShowResponseCmsEnvironmentDTO.md
 docs/ShowResponseCmsPageDTO.md
 docs/ShowResponseCmsPageDocument.md
+docs/ShowResponseCmsReactPreviewDTO.md
 docs/ShowResponseCmsRecordModuleRenderContext.md
 docs/ShowResponseCompanyDTO.md
 docs/ShowResponseDeveloperProjectDTO.md
@@ -967,6 +978,7 @@ docs/ShowResponseListCmsEnvironmentDTO.md
 docs/ShowResponseListCmsModuleDTO.md
 docs/ShowResponseListCmsPageDTO.md
 docs/ShowResponseListCmsPublicMenuDTO.md
+docs/ShowResponseListDashboardChoice.md
 docs/ShowResponseListEntry.md
 docs/ShowResponseListEnvironmentDTO.md
 docs/ShowResponseListFormObjectSummaryDTO.md
@@ -1279,6 +1291,8 @@ test/test_currency_range.py
 test/test_cursor_location.py
 test/test_custom_font_dto.py
 test/test_cutover_request.py
+test/test_dashboard_choice.py
+test/test_dashboard_request.py
 test/test_date_range.py
 test/test_decision.py
 test/test_delete_response.py
@@ -1335,6 +1349,7 @@ test/test_graph_path_evidence.py
 test/test_graph_traversal_spec.py
 test/test_grid_item_dto.py
 test/test_grid_item_settings_dto.py
+test/test_grid_tile.py
 test/test_has_app_dto.py
 test/test_install_app_request.py
 test/test_installer_o_auth_credentials.py
@@ -1455,6 +1470,7 @@ test/test_reference.py
 test/test_refresh.py
 test/test_refresh_token_request.py
 test/test_register_request.py
+test/test_related_target.py
 test/test_relation_capabilities.py
 test/test_relation_capability_edge.py
 test/test_relation_capability_edges.py
@@ -1517,6 +1533,7 @@ test/test_show_response_caraer_object_dto.py
 test/test_show_response_cms_environment_dto.py
 test/test_show_response_cms_page_document.py
 test/test_show_response_cms_page_dto.py
+test/test_show_response_cms_react_preview_dto.py
 test/test_show_response_cms_record_module_render_context.py
 test/test_show_response_company_dto.py
 test/test_show_response_developer_project_dto.py
@@ -1536,6 +1553,7 @@ test/test_show_response_list_cms_environment_dto.py
 test/test_show_response_list_cms_module_dto.py
 test/test_show_response_list_cms_page_dto.py
 test/test_show_response_list_cms_public_menu_dto.py
+test/test_show_response_list_dashboard_choice.py
 test/test_show_response_list_entry.py
 test/test_show_response_list_environment_dto.py
 test/test_show_response_list_form_object_summary_dto.py

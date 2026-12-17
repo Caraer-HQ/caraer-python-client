@@ -42,6 +42,7 @@ class TestInstallAppRequest(unittest.TestCase):
                         type = '', 
                         required = True, 
                         help_text = '', 
+                        related_display = '', 
                         text = '', 
                         paragraph = '', 
                         options = [
@@ -82,6 +83,7 @@ class TestInstallAppRequest(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [
@@ -185,6 +187,7 @@ class TestInstallAppRequest(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [

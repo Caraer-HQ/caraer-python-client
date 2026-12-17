@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from caraer_client.models.app_setting_field_schema import AppSettingFieldSchema
 from caraer_client.models.cms_form_input import CmsFormInput
@@ -42,6 +42,7 @@ class CmsModuleDTO(BaseModel):
     tabs: Optional[List[StrictStr]] = None
     preview: Optional[StrictStr] = None
     record_preview: Optional[CmsRecordPreviewPresentation] = Field(default=None, alias="recordPreview")
+    preview_runtime_version: Optional[StrictInt] = Field(default=None, alias="previewRuntimeVersion")
     app_uuid: Optional[StrictStr] = Field(default=None, alias="appUuid")
     app_name: Optional[StrictStr] = Field(default=None, alias="appName")
     app_label: Optional[StrictStr] = Field(default=None, alias="appLabel")
@@ -50,7 +51,7 @@ class CmsModuleDTO(BaseModel):
     retired: Optional[StrictBool] = None
     fields: Optional[List[AppSettingFieldSchema]] = None
     frameworks: Optional[Dict[str, StrictStr]] = None
-    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "ref", "inputs", "kind", "description", "category", "icon", "tabs", "preview", "recordPreview", "appUuid", "appName", "appLabel", "packageName", "version", "retired", "fields", "frameworks"]
+    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "ref", "inputs", "kind", "description", "category", "icon", "tabs", "preview", "recordPreview", "previewRuntimeVersion", "appUuid", "appName", "appLabel", "packageName", "version", "retired", "fields", "frameworks"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -130,6 +131,7 @@ class CmsModuleDTO(BaseModel):
             "tabs": obj.get("tabs"),
             "preview": obj.get("preview"),
             "recordPreview": CmsRecordPreviewPresentation.from_dict(obj["recordPreview"]) if obj.get("recordPreview") is not None else None,
+            "previewRuntimeVersion": obj.get("previewRuntimeVersion"),
             "appUuid": obj.get("appUuid"),
             "appName": obj.get("appName"),
             "appLabel": obj.get("appLabel"),

@@ -46,7 +46,10 @@ class TestDescriptor(unittest.TestCase):
                     caraer_client.models.download.Download(
                         url = '', 
                         integrity = '', )
-                    ]
+                    ],
+                definition = {
+                    'key' : null
+                    }
             )
         else:
             return Descriptor(

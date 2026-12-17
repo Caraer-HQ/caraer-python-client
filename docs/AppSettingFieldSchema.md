@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **type** | **str** |  | [optional] 
 **required** | **bool** |  | [optional] 
 **help_text** | **str** |  | [optional] 
+**related_display** | **str** |  | [optional] 
 **text** | **str** |  | [optional] 
 **paragraph** | **str** |  | [optional] 
 **options** | [**List[SettingOption]**](SettingOption.md) |  | [optional] 

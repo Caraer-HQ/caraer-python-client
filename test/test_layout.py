@@ -52,7 +52,110 @@ class TestLayout(unittest.TestCase):
                         x = 56, 
                         y = 56, 
                         w = 56, 
-                        h = 56, )
+                        h = 56, 
+                        preview = '', 
+                        widget = caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
+                            id = '', 
+                            dashboard_module = '', 
+                            title = '', 
+                            chart_type = '', 
+                            main_object = '', 
+                            x = 56, 
+                            y = 56, 
+                            w = 56, 
+                            h = 56, 
+                            filter = caraer_client.models.filter.Filter(
+                                strict = True, 
+                                groups = [
+                                    caraer_client.models.filter_group.FilterGroup(
+                                        items = null, )
+                                    ], 
+                                event_participant_uuids = [
+                                    ''
+                                    ], ), 
+                            x_axis = caraer_client.models.analytics_axis_config.AnalyticsAxisConfig(
+                                property = caraer_client.models.analytics_property_ref.AnalyticsPropertyRef(
+                                    object = '', 
+                                    relation = '', 
+                                    property_name = '', ), 
+                                time_bucket = '', 
+                                time_zone = '', 
+                                window_days = 56, 
+                                bin_count = 56, 
+                                metric = '', 
+                                label = '', ), 
+                            y_axis = caraer_client.models.analytics_axis_config.AnalyticsAxisConfig(
+                                property = caraer_client.models.analytics_property_ref.AnalyticsPropertyRef(
+                                    object = '', 
+                                    relation = '', 
+                                    property_name = '', ), 
+                                time_bucket = '', 
+                                time_zone = '', 
+                                window_days = 56, 
+                                bin_count = 56, 
+                                metric = '', 
+                                label = '', ), 
+                            series = caraer_client.models.analytics_series_config.AnalyticsSeriesConfig(
+                                group_by = caraer_client.models.analytics_property_ref.AnalyticsPropertyRef(
+                                    object = '', 
+                                    relation = '', 
+                                    property_name = '', ), ), 
+                            comparison_metrics = [
+                                caraer_client.models.analytics_comparison_metric.AnalyticsComparisonMetric(
+                                    key = '', 
+                                    label = '', 
+                                    main_object = '', 
+                                    filter = caraer_client.models.filter.Filter(
+                                        strict = True, 
+                                        groups = [
+                                            caraer_client.models.filter_group.FilterGroup(
+                                                items = null, )
+                                            ], 
+                                        event_participant_uuids = [
+                                            ''
+                                            ], ), 
+                                    y_axis = caraer_client.models.analytics_axis_config.AnalyticsAxisConfig(
+                                        property = caraer_client.models.analytics_property_ref.AnalyticsPropertyRef(
+                                            object = '', 
+                                            relation = '', 
+                                            property_name = '', ), 
+                                        time_bucket = '', 
+                                        time_zone = '', 
+                                        window_days = 56, 
+                                        bin_count = 56, 
+                                        metric = '', 
+                                        label = '', ), )
+                                ], 
+                            trend = caraer_client.models.analytics_trend_config.AnalyticsTrendConfig(
+                                property = caraer_client.models.analytics_property_ref.AnalyticsPropertyRef(
+                                    object = '', 
+                                    relation = '', 
+                                    property_name = '', ), 
+                                window_days = 56, ), 
+                            limit = 56, 
+                            sort = '', 
+                            exclude_empty_values = True, 
+                            style = caraer_client.models.analytics_widget_style.AnalyticsWidgetStyle(
+                                show_legend = True, 
+                                show_grid = True, 
+                                show_value_labels = True, 
+                                bar_orientation = '', 
+                                bar_grouping = '', 
+                                colors = {
+                                    'key' : ''
+                                    }, 
+                                reference_lines = [
+                                    caraer_client.models.analytics_reference_line.AnalyticsReferenceLine(
+                                        value = 1.337, 
+                                        label = '', 
+                                        color = '', )
+                                    ], ), ), 
+                        record_module = caraer_client.models.cms_preview_configuration.CmsPreviewConfiguration(
+                            module = '', 
+                            fields = {
+                                'key' : null
+                                }, 
+                            environment = '', ), )
                     }
             )
         else:

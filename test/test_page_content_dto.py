@@ -312,6 +312,9 @@ class TestPageContentDTO(unittest.TestCase):
                                     ]
                                 ], 
                             preview_type = 'detail', 
+                            modal_exclusions = [
+                                ''
+                                ], 
                             renderer = 'legacy', 
                             cms_module = caraer_client.models.cms_preview_configuration.CmsPreviewConfiguration(
                                 module = '', 
@@ -336,7 +339,10 @@ class TestPageContentDTO(unittest.TestCase):
                                         caraer_client.models.download.Download(
                                             url = '', 
                                             integrity = '', )
-                                        ], ), 
+                                        ], 
+                                    definition = {
+                                        'key' : null
+                                        }, ), 
                                 props = caraer_client.models.props.Props(
                                     fields = {
                                         'key' : null
@@ -364,6 +370,7 @@ class TestPageContentDTO(unittest.TestCase):
                             styling = null, 
                             sort_property = '', 
                             sort_value = null, 
+                            pinned = True, 
                             uuid = '0', 
                             name = '0', 
                             label = '', 

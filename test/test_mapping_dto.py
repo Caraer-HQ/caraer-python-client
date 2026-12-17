@@ -381,6 +381,7 @@ class TestMappingDTO(unittest.TestCase):
                                         widgets = [
                                             caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                 id = '', 
+                                                dashboard_module = '', 
                                                 title = '', 
                                                 chart_type = '', 
                                                 main_object = '', 
@@ -653,6 +654,7 @@ class TestMappingDTO(unittest.TestCase):
                                                         widgets = [
                                                             caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                                 id = '', 
+                                                                dashboard_module = '', 
                                                                 title = '', 
                                                                 chart_type = '', 
                                                                 main_object = '', 
@@ -924,6 +926,7 @@ class TestMappingDTO(unittest.TestCase):
                                                 widgets = [
                                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                         id = '', 
+                                                        dashboard_module = '', 
                                                         title = '', 
                                                         chart_type = '', 
                                                         main_object = '', 
@@ -1263,6 +1266,7 @@ class TestMappingDTO(unittest.TestCase):
                                 widgets = [
                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                         id = '', 
+                                        dashboard_module = '', 
                                         title = '', 
                                         chart_type = '', 
                                         main_object = '', 
@@ -1535,6 +1539,7 @@ class TestMappingDTO(unittest.TestCase):
                                                 widgets = [
                                                     caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                         id = '', 
+                                                        dashboard_module = '', 
                                                         title = '', 
                                                         chart_type = '', 
                                                         main_object = '', 
@@ -1806,6 +1811,7 @@ class TestMappingDTO(unittest.TestCase):
                                         widgets = [
                                             caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                 id = '', 
+                                                dashboard_module = '', 
                                                 title = '', 
                                                 chart_type = '', 
                                                 main_object = '', 

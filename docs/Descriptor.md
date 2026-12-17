@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **digest** | **str** |  | [optional] 
 **entry** | [**Download**](Download.md) |  | [optional] 
 **styles** | [**List[Download]**](Download.md) |  | [optional] 
+**definition** | **Dict[str, Optional[object]]** |  | [optional] 
 
 ## Example
 

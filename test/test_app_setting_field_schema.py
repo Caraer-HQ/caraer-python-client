@@ -40,6 +40,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                 type = '',
                 required = True,
                 help_text = '',
+                related_display = '',
                 text = '',
                 paragraph = '',
                 options = [
@@ -80,6 +81,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                         type = '', 
                         required = True, 
                         help_text = '', 
+                        related_display = '', 
                         text = '', 
                         paragraph = '', 
                         options = [
@@ -120,6 +122,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [
@@ -223,6 +226,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [
@@ -366,6 +370,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                         type = '', 
                         required = True, 
                         help_text = '', 
+                        related_display = '', 
                         text = '', 
                         paragraph = '', 
                         options = [
@@ -406,6 +411,7 @@ class TestAppSettingFieldSchema(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [

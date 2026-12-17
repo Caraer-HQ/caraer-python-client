@@ -549,7 +549,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **conditional_update**
-> UpdateResponseObject conditional_update(object_name, uuid, record_write_request)
+> UpdateResponseObject conditional_update(object_name, uuid, record_dto)
 
 Conditionally update a record
 
@@ -561,7 +561,7 @@ Checks expectedProperties under the record write lock and returns 409 without sa
 
 ```python
 import caraer_client
-from caraer_client.models.record_write_request import RecordWriteRequest
+from caraer_client.models.record_dto import RecordDTO
 from caraer_client.models.update_response_object import UpdateResponseObject
 from caraer_client.rest import ApiException
 from pprint import pprint
@@ -588,11 +588,11 @@ with caraer_client.ApiClient(configuration) as api_client:
     api_instance = caraer_client.RecordsApi(api_client)
     object_name = 'object_name_example' # str | 
     uuid = 'uuid_example' # str | 
-    record_write_request = caraer_client.RecordWriteRequest() # RecordWriteRequest | 
+    record_dto = caraer_client.RecordDTO() # RecordDTO | Direct record body or {objectName, record} envelope to update
 
     try:
         # Conditionally update a record
-        api_response = api_instance.conditional_update(object_name, uuid, record_write_request)
+        api_response = api_instance.conditional_update(object_name, uuid, record_dto)
         print("The response of RecordsApi->conditional_update:\n")
         pprint(api_response)
     except Exception as e:
@@ -608,7 +608,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **object_name** | **str**|  | 
  **uuid** | **str**|  | 
- **record_write_request** | [**RecordWriteRequest**](RecordWriteRequest.md)|  | 
+ **record_dto** | [**RecordDTO**](RecordDTO.md)| Direct record body or {objectName, record} envelope to update | 
 
 ### Return type
 

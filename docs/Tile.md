@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **y** | **int** |  | [optional] 
 **w** | **int** |  | [optional] 
 **h** | **int** |  | [optional] 
+**preview** | **str** |  | [optional] 
+**widget** | [**AnalyticsWidgetConfig**](AnalyticsWidgetConfig.md) |  | [optional] 
+**record_module** | [**CmsPreviewConfiguration**](CmsPreviewConfiguration.md) |  | [optional] 
 
 ## Example
 

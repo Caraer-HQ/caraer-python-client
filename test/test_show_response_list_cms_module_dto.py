@@ -59,6 +59,7 @@ class TestShowResponseListCmsModuleDTO(unittest.TestCase):
                                         type = '', 
                                         required = True, 
                                         help_text = '', 
+                                        related_display = '', 
                                         text = '', 
                                         paragraph = '', 
                                         options = [
@@ -109,6 +110,7 @@ class TestShowResponseListCmsModuleDTO(unittest.TestCase):
                                                 type = '', 
                                                 required = True, 
                                                 help_text = '', 
+                                                related_display = '', 
                                                 text = '', 
                                                 paragraph = '', 
                                                 options = [
@@ -245,6 +247,7 @@ class TestShowResponseListCmsModuleDTO(unittest.TestCase):
                             title_field = '', 
                             subtitle_field = '', 
                             image_field = '', ), 
+                        preview_runtime_version = 56, 
                         app_uuid = '', 
                         app_name = '', 
                         app_label = '', 
@@ -258,6 +261,7 @@ class TestShowResponseListCmsModuleDTO(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [
@@ -308,6 +312,7 @@ class TestShowResponseListCmsModuleDTO(unittest.TestCase):
                                         type = '', 
                                         required = True, 
                                         help_text = '', 
+                                        related_display = '', 
                                         text = '', 
                                         paragraph = '', 
                                         options = [

@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from caraer_client.models.grid_tile import GridTile
+from caraer_client.models.related_target import RelatedTarget
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,13 +35,28 @@ class PreviewItemSettingsDTO(BaseModel):
     icon_size: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The size of the icon.", alias="iconSize")
     default_value: Optional[StrictStr] = Field(default=None, description="The default value of the preview item.", alias="defaultValue")
     editable: Optional[StrictBool] = Field(default=None, description="Whether this preview property is editable inline.")
+    divider_rows: Optional[StrictInt] = Field(default=None, description="Rows covered by a vertical divider, including its starting row. Defaults to one.", alias="dividerRows")
+    grid_tile: Optional[GridTile] = Field(default=None, description="Optional placement in the 12-column preview grid. Coordinates start at zero. Absent for automatic sizing.", alias="gridTile")
+    related_preview: Optional[StrictStr] = Field(default=None, description="Related record preview identifier. V2 defaults to detail.", alias="relatedPreview")
+    related_display: Optional[StrictStr] = Field(default=None, description="Layout for related records. Defaults to list.", alias="relatedDisplay")
+    additional_related_objects: Optional[List[RelatedTarget]] = Field(default=None, description="Subsequent related objects in display order, after relatedObject.", alias="additionalRelatedObjects")
     help_text: Optional[StrictStr] = Field(default=None, description="The help text of the preview item.", alias="helpText")
     paragraph: Optional[StrictStr] = Field(default=None, description="The paragraph of the preview item p, h1, h2, h3, h4, h5, h6.")
     show_color: Optional[StrictBool] = Field(default=None, description="Whether the preview item should show the color of the select option.", alias="showColor")
     show_border: Optional[StrictBool] = Field(default=None, description="Whether the preview item should show the border around the select option.", alias="showBorder")
     button_type: Optional[StrictStr] = Field(default=None, description="What type the button should be (primary, secondary or tertiary)", alias="buttonType")
     show_favicon: Optional[StrictBool] = Field(default=None, description="Whether to show the favicon of the button URL.", alias="showFavicon")
-    __properties: ClassVar[List[str]] = ["showIcon", "iconPadding", "iconColor", "iconSize", "defaultValue", "editable", "helpText", "paragraph", "showColor", "showBorder", "buttonType", "showFavicon"]
+    __properties: ClassVar[List[str]] = ["showIcon", "iconPadding", "iconColor", "iconSize", "defaultValue", "editable", "dividerRows", "gridTile", "relatedPreview", "relatedDisplay", "additionalRelatedObjects", "helpText", "paragraph", "showColor", "showBorder", "buttonType", "showFavicon"]
+
+    @field_validator('related_display')
+    def related_display_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['list', 'timeline']):
+            raise ValueError("must be one of enum values ('list', 'timeline')")
+        return value
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +97,15 @@ class PreviewItemSettingsDTO(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of grid_tile
+        if self.grid_tile:
+            _dict['gridTile'] = self.grid_tile.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in additional_related_objects (list)
+        _items = []
+        if self.additional_related_objects:
+            for _item_additional_related_objects in self.additional_related_objects:
+                _items.append(_item_additional_related_objects.to_dict() if _item_additional_related_objects is not None else None)
+            _dict['additionalRelatedObjects'] = _items
         return _dict
 
     @classmethod
@@ -98,6 +124,11 @@ class PreviewItemSettingsDTO(BaseModel):
             "iconSize": obj.get("iconSize"),
             "defaultValue": obj.get("defaultValue"),
             "editable": obj.get("editable"),
+            "dividerRows": obj.get("dividerRows"),
+            "gridTile": GridTile.from_dict(obj["gridTile"]) if obj.get("gridTile") is not None else None,
+            "relatedPreview": obj.get("relatedPreview"),
+            "relatedDisplay": obj.get("relatedDisplay"),
+            "additionalRelatedObjects": [RelatedTarget.from_dict(_item) for _item in obj["additionalRelatedObjects"]] if obj.get("additionalRelatedObjects") is not None else None,
             "helpText": obj.get("helpText"),
             "paragraph": obj.get("paragraph"),
             "showColor": obj.get("showColor"),

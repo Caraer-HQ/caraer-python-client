@@ -36,6 +36,7 @@ class TestAnalyticsWidgetConfig(unittest.TestCase):
         if include_optional:
             return AnalyticsWidgetConfig(
                 id = '',
+                dashboard_module = '',
                 title = '',
                 chart_type = '',
                 main_object = '',

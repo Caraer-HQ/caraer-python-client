@@ -34,6 +34,7 @@ class AnalyticsWidgetConfig(BaseModel):
     AnalyticsWidgetConfig
     """ # noqa: E501
     id: Optional[StrictStr] = None
+    dashboard_module: Optional[StrictStr] = Field(default=None, alias="dashboardModule")
     title: Optional[StrictStr] = None
     chart_type: Optional[StrictStr] = Field(default=None, alias="chartType")
     main_object: Optional[StrictStr] = Field(default=None, alias="mainObject")
@@ -51,7 +52,7 @@ class AnalyticsWidgetConfig(BaseModel):
     sort: Optional[StrictStr] = None
     exclude_empty_values: Optional[StrictBool] = Field(default=None, alias="excludeEmptyValues")
     style: Optional[AnalyticsWidgetStyle] = None
-    __properties: ClassVar[List[str]] = ["id", "title", "chartType", "mainObject", "x", "y", "w", "h", "filter", "xAxis", "yAxis", "series", "comparisonMetrics", "trend", "limit", "sort", "excludeEmptyValues", "style"]
+    __properties: ClassVar[List[str]] = ["id", "dashboardModule", "title", "chartType", "mainObject", "x", "y", "w", "h", "filter", "xAxis", "yAxis", "series", "comparisonMetrics", "trend", "limit", "sort", "excludeEmptyValues", "style"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -129,6 +130,7 @@ class AnalyticsWidgetConfig(BaseModel):
 
         _obj = cls.model_validate({
             "id": obj.get("id"),
+            "dashboardModule": obj.get("dashboardModule"),
             "title": obj.get("title"),
             "chartType": obj.get("chartType"),
             "mainObject": obj.get("mainObject"),

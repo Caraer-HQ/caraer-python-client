@@ -38,6 +38,7 @@ class AppSettingFieldSchema(BaseModel):
     type: Optional[StrictStr] = None
     required: Optional[StrictBool] = None
     help_text: Optional[StrictStr] = Field(default=None, alias="helpText")
+    related_display: Optional[StrictStr] = Field(default=None, alias="relatedDisplay")
     text: Optional[StrictStr] = None
     paragraph: Optional[StrictStr] = None
     options: Optional[List[SettingOption]] = None
@@ -67,7 +68,7 @@ class AppSettingFieldSchema(BaseModel):
     settings_group: Optional[StrictBool] = Field(default=None, alias="settingsGroup")
     filter_property_types: Optional[List[StrictStr]] = Field(default=None, alias="filterPropertyTypes")
     filter_property_formats: Optional[List[StrictStr]] = Field(default=None, alias="filterPropertyFormats")
-    __properties: ClassVar[List[str]] = ["name", "label", "type", "required", "helpText", "text", "paragraph", "options", "optionsSource", "actionSource", "contentSource", "refreshIntervalSeconds", "defaultValue", "hidden", "advanced", "group", "tab", "fields", "filterTraits", "filterObject", "visibleWhen", "itemFields", "min", "max", "itemLabel", "value", "hasValue", "clearValue", "mappingValue", "valueScope", "action", "settingsGroup", "filterPropertyTypes", "filterPropertyFormats"]
+    __properties: ClassVar[List[str]] = ["name", "label", "type", "required", "helpText", "relatedDisplay", "text", "paragraph", "options", "optionsSource", "actionSource", "contentSource", "refreshIntervalSeconds", "defaultValue", "hidden", "advanced", "group", "tab", "fields", "filterTraits", "filterObject", "visibleWhen", "itemFields", "min", "max", "itemLabel", "value", "hasValue", "clearValue", "mappingValue", "valueScope", "action", "settingsGroup", "filterPropertyTypes", "filterPropertyFormats"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -171,6 +172,7 @@ class AppSettingFieldSchema(BaseModel):
             "type": obj.get("type"),
             "required": obj.get("required"),
             "helpText": obj.get("helpText"),
+            "relatedDisplay": obj.get("relatedDisplay"),
             "text": obj.get("text"),
             "paragraph": obj.get("paragraph"),
             "options": [SettingOption.from_dict(_item) for _item in obj["options"]] if obj.get("options") is not None else None,

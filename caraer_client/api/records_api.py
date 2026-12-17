@@ -34,7 +34,6 @@ from caraer_client.models.pagination_response_object import PaginationResponseOb
 from caraer_client.models.pagination_response_preview_dto import PaginationResponsePreviewDTO
 from caraer_client.models.record_dto import RecordDTO
 from caraer_client.models.record_pagination_request import RecordPaginationRequest
-from caraer_client.models.record_write_request import RecordWriteRequest
 from caraer_client.models.relation_capability_request import RelationCapabilityRequest
 from caraer_client.models.relation_edge_request_dto import RelationEdgeRequestDTO
 from caraer_client.models.search_request import SearchRequest
@@ -1847,7 +1846,7 @@ class RecordsApi:
         self,
         object_name: StrictStr,
         uuid: StrictStr,
-        record_write_request: RecordWriteRequest,
+        record_dto: Annotated[RecordDTO, Field(description="Direct record body or {objectName, record} envelope to update")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1869,8 +1868,8 @@ class RecordsApi:
         :type object_name: str
         :param uuid: (required)
         :type uuid: str
-        :param record_write_request: (required)
-        :type record_write_request: RecordWriteRequest
+        :param record_dto: Direct record body or {objectName, record} envelope to update (required)
+        :type record_dto: RecordDTO
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1896,7 +1895,7 @@ class RecordsApi:
         _param = self._conditional_update_serialize(
             object_name=object_name,
             uuid=uuid,
-            record_write_request=record_write_request,
+            record_dto=record_dto,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1926,7 +1925,7 @@ class RecordsApi:
         self,
         object_name: StrictStr,
         uuid: StrictStr,
-        record_write_request: RecordWriteRequest,
+        record_dto: Annotated[RecordDTO, Field(description="Direct record body or {objectName, record} envelope to update")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1948,8 +1947,8 @@ class RecordsApi:
         :type object_name: str
         :param uuid: (required)
         :type uuid: str
-        :param record_write_request: (required)
-        :type record_write_request: RecordWriteRequest
+        :param record_dto: Direct record body or {objectName, record} envelope to update (required)
+        :type record_dto: RecordDTO
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1975,7 +1974,7 @@ class RecordsApi:
         _param = self._conditional_update_serialize(
             object_name=object_name,
             uuid=uuid,
-            record_write_request=record_write_request,
+            record_dto=record_dto,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2005,7 +2004,7 @@ class RecordsApi:
         self,
         object_name: StrictStr,
         uuid: StrictStr,
-        record_write_request: RecordWriteRequest,
+        record_dto: Annotated[RecordDTO, Field(description="Direct record body or {objectName, record} envelope to update")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2027,8 +2026,8 @@ class RecordsApi:
         :type object_name: str
         :param uuid: (required)
         :type uuid: str
-        :param record_write_request: (required)
-        :type record_write_request: RecordWriteRequest
+        :param record_dto: Direct record body or {objectName, record} envelope to update (required)
+        :type record_dto: RecordDTO
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2054,7 +2053,7 @@ class RecordsApi:
         _param = self._conditional_update_serialize(
             object_name=object_name,
             uuid=uuid,
-            record_write_request=record_write_request,
+            record_dto=record_dto,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2079,7 +2078,7 @@ class RecordsApi:
         self,
         object_name,
         uuid,
-        record_write_request,
+        record_dto,
         _request_auth,
         _content_type,
         _headers,
@@ -2109,8 +2108,8 @@ class RecordsApi:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if record_write_request is not None:
-            _body_params = record_write_request
+        if record_dto is not None:
+            _body_params = record_dto
 
 
         # set the HTTP header `Accept`

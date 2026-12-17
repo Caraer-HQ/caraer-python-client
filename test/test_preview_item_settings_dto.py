@@ -41,6 +41,20 @@ class TestPreviewItemSettingsDTO(unittest.TestCase):
                 icon_size = 1.337,
                 default_value = '',
                 editable = True,
+                divider_rows = 56,
+                grid_tile = caraer_client.models.grid_tile.GridTile(
+                    x = 56, 
+                    y = 56, 
+                    w = 56, 
+                    h = 56, ),
+                related_preview = '',
+                related_display = 'list',
+                additional_related_objects = [
+                    caraer_client.models.related_target.RelatedTarget(
+                        object_uuid = '', 
+                        relation_uuid = '', 
+                        preview = '', )
+                    ],
                 help_text = '',
                 paragraph = '',
                 show_color = True,

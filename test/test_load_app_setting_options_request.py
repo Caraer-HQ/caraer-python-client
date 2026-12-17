@@ -44,6 +44,7 @@ class TestLoadAppSettingOptionsRequest(unittest.TestCase):
                         type = '', 
                         required = True, 
                         help_text = '', 
+                        related_display = '', 
                         text = '', 
                         paragraph = '', 
                         options = [
@@ -84,6 +85,7 @@ class TestLoadAppSettingOptionsRequest(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [
@@ -187,6 +189,7 @@ class TestLoadAppSettingOptionsRequest(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [
@@ -327,6 +330,7 @@ class TestLoadAppSettingOptionsRequest(unittest.TestCase):
                         type = '', 
                         required = True, 
                         help_text = '', 
+                        related_display = '', 
                         text = '', 
                         paragraph = '', 
                         options = [
@@ -367,6 +371,7 @@ class TestLoadAppSettingOptionsRequest(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [
@@ -470,6 +475,7 @@ class TestLoadAppSettingOptionsRequest(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [

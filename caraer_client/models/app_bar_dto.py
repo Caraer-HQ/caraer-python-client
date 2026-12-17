@@ -48,13 +48,16 @@ class AppBarDTO(BaseModel):
     capability_function: Optional[StrictStr] = Field(default=None, alias="capabilityFunction")
     location: Optional[StrictStr] = Field(default=None, description="Bar location: RECORD_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT")
     iframe_url: Optional[StrictStr] = Field(default=None, description="URL for iframe-based locations (supports {recordUuid}, {object}, {viewId}, {trait}, {companyUuid} placeholders)", alias="iframeUrl")
+    module: Optional[StrictStr] = None
+    module_object: Optional[StrictStr] = Field(default=None, alias="moduleObject")
+    module_property: Optional[StrictStr] = Field(default=None, alias="moduleProperty")
     icon: Optional[StrictStr] = Field(default=None, description="Optional icon name/key for this app bar")
     description: Optional[StrictStr] = Field(default=None, description="Description shown under the dialog title for action-based bars")
     tooltip_label: Optional[StrictStr] = Field(default=None, description="Tooltip label for buttons and sidebar entries", alias="tooltipLabel")
     action_label: Optional[StrictStr] = Field(default=None, description="Primary button label in the action dialog", alias="actionLabel")
     settings_schema: Optional[List[AppSettingFieldSchema]] = Field(default=None, description="JSON array of AppSettingFieldSchema (field definitions for action locations)", alias="settingsSchema")
     webhook: Optional[SubscribeWebhookDTO] = Field(default=None, description="Webhook configuration for action-based locations")
-    __properties: ClassVar[List[str]] = ["navigationPlacement", "requiredUserScopes", "routeAliases", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "capability", "capabilityFunction", "location", "iframeUrl", "icon", "description", "tooltipLabel", "actionLabel", "settingsSchema", "webhook"]
+    __properties: ClassVar[List[str]] = ["navigationPlacement", "requiredUserScopes", "routeAliases", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "capability", "capabilityFunction", "location", "iframeUrl", "module", "moduleObject", "moduleProperty", "icon", "description", "tooltipLabel", "actionLabel", "settingsSchema", "webhook"]
 
     @field_validator('navigation_placement')
     def navigation_placement_validate_enum(cls, value):
@@ -162,6 +165,9 @@ class AppBarDTO(BaseModel):
             "capabilityFunction": obj.get("capabilityFunction"),
             "location": obj.get("location"),
             "iframeUrl": obj.get("iframeUrl"),
+            "module": obj.get("module"),
+            "moduleObject": obj.get("moduleObject"),
+            "moduleProperty": obj.get("moduleProperty"),
             "icon": obj.get("icon"),
             "description": obj.get("description"),
             "tooltipLabel": obj.get("tooltipLabel"),

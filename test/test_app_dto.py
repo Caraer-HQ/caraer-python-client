@@ -312,6 +312,9 @@ class TestAppDTO(unittest.TestCase):
                         capability_function = '', 
                         location = 'RECORD_PREVIEW', 
                         iframe_url = '', 
+                        module = '', 
+                        module_object = '', 
+                        module_property = '', 
                         icon = '', 
                         description = '', 
                         tooltip_label = '', 
@@ -323,6 +326,7 @@ class TestAppDTO(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [
@@ -363,6 +367,7 @@ class TestAppDTO(unittest.TestCase):
                                         type = '', 
                                         required = True, 
                                         help_text = '', 
+                                        related_display = '', 
                                         text = '', 
                                         paragraph = '', 
                                         options = [
@@ -466,6 +471,7 @@ class TestAppDTO(unittest.TestCase):
                                         type = '', 
                                         required = True, 
                                         help_text = '', 
+                                        related_display = '', 
                                         text = '', 
                                         paragraph = '', 
                                         options = [
@@ -816,6 +822,7 @@ class TestAppDTO(unittest.TestCase):
                         type = '', 
                         required = True, 
                         help_text = '', 
+                        related_display = '', 
                         text = '', 
                         paragraph = '', 
                         options = [
@@ -856,6 +863,7 @@ class TestAppDTO(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [
@@ -959,6 +967,7 @@ class TestAppDTO(unittest.TestCase):
                                 type = '', 
                                 required = True, 
                                 help_text = '', 
+                                related_display = '', 
                                 text = '', 
                                 paragraph = '', 
                                 options = [

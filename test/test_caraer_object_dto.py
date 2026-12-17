@@ -354,6 +354,7 @@ class TestCaraerObjectDTO(unittest.TestCase):
                             widgets = [
                                 caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                     id = '', 
+                                    dashboard_module = '', 
                                     title = '', 
                                     chart_type = '', 
                                     main_object = '', 
@@ -626,6 +627,7 @@ class TestCaraerObjectDTO(unittest.TestCase):
                                             widgets = [
                                                 caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                     id = '', 
+                                                    dashboard_module = '', 
                                                     title = '', 
                                                     chart_type = '', 
                                                     main_object = '', 
@@ -904,6 +906,7 @@ class TestCaraerObjectDTO(unittest.TestCase):
                                                     widgets = [
                                                         caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                             id = '', 
+                                                            dashboard_module = '', 
                                                             title = '', 
                                                             chart_type = '', 
                                                             main_object = '', 
@@ -1196,6 +1199,7 @@ class TestCaraerObjectDTO(unittest.TestCase):
                                     widgets = [
                                         caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                             id = '', 
+                                            dashboard_module = '', 
                                             title = '', 
                                             chart_type = '', 
                                             main_object = '', 
@@ -1468,6 +1472,7 @@ class TestCaraerObjectDTO(unittest.TestCase):
                                                     widgets = [
                                                         caraer_client.models.analytics_widget_config.AnalyticsWidgetConfig(
                                                             id = '', 
+                                                            dashboard_module = '', 
                                                             title = '', 
                                                             chart_type = '', 
                                                             main_object = '', 
