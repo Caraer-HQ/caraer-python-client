@@ -47,6 +47,13 @@ class TestCMSV2PublicApi(unittest.TestCase):
         """
         pass
 
+    def test_build_package(self) -> None:
+        """Test case for build_package
+
+        Download a pinned module archive for the authenticated website build
+        """
+        pass
+
     def test_history_preview(self) -> None:
         """Test case for history_preview
 

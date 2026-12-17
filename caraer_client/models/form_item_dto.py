@@ -30,7 +30,7 @@ class FormItemDTO(BaseModel):
     aiprompt: Optional[StrictStr] = None
     title: Optional[StrictStr] = Field(default=None, description="The title or heading of this form section")
     description: Optional[StrictStr] = Field(default=None, description="Additional descriptive text explaining the purpose or instructions for this section")
-    type: Optional[StrictStr] = Field(default=None, description="The type of form section (e.g., 'grid', 'section', etc.)")
+    type: Optional[StrictStr] = Field(default=None, description="Normal forms save their grid as 'step'. Wizards use 'step' for fields and 'section' to group steps.")
     ai_prompt: Optional[StrictStr] = Field(default=None, description="The AI prompt for the form section. Only applicable to steps.", alias="AIPrompt")
     grid: Optional[List[List[GridItemDTO]]] = Field(default=None, description="A two-dimensional array representing the layout of form elements. Each inner list represents a row of elements")
     __properties: ClassVar[List[str]] = ["aiprompt", "title", "description", "type", "AIPrompt", "grid"]

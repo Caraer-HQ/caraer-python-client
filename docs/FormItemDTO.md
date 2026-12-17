@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **aiprompt** | **str** |  | [optional] 
 **title** | **str** | The title or heading of this form section | [optional] 
 **description** | **str** | Additional descriptive text explaining the purpose or instructions for this section | [optional] 
-**type** | **str** | The type of form section (e.g., &#39;grid&#39;, &#39;section&#39;, etc.) | [optional] 
+**type** | **str** | Normal forms save their grid as &#39;step&#39;. Wizards use &#39;step&#39; for fields and &#39;section&#39; to group steps. | [optional] 
 **ai_prompt** | **str** | The AI prompt for the form section. Only applicable to steps. | [optional] 
 **grid** | **List[List[GridItemDTO]]** | A two-dimensional array representing the layout of form elements. Each inner list represents a row of elements | [optional] 
 

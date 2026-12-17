@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**app_settings**](CMSV2PublicApi.md#app_settings) | **GET** /api/v2/webpages/v2/public/apps/{appName}/settings | Installed app settings with SECRET fields removed
 [**asset**](CMSV2PublicApi.md#asset) | **GET** /api/v2/webpages/v2/public/asset | Redirect to a company file for the website runtime
 [**build_manifest**](CMSV2PublicApi.md#build_manifest) | **GET** /api/v2/webpages/v2/build/manifest | Installed apps and modules for a company&#39;s website build
+[**build_package**](CMSV2PublicApi.md#build_package) | **GET** /api/v2/webpages/v2/build/package | Download a pinned module archive for the authenticated website build
 [**history_preview**](CMSV2PublicApi.md#history_preview) | **GET** /api/v2/webpages/v2/public/page/{uuid}/history/{snapshotId} | Render a draft snapshot using its signed preview grant
 [**menus**](CMSV2PublicApi.md#menus) | **GET** /api/v2/webpages/v2/public/menus | Navigation menus for the header and footer
 [**page_by_path**](CMSV2PublicApi.md#page_by_path) | **GET** /api/v2/webpages/v2/public/page | A published page by URL path
@@ -274,6 +275,95 @@ Name | Type | Description  | Notes
 
  - **Content-Type**: Not defined
  - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **build_package**
+> bytes build_package(x_caraer_subdomain, app, package, version, x_caraer_vercel_oidc_token=x_caraer_vercel_oidc_token, channel=channel)
+
+Download a pinned module archive for the authenticated website build
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.CMSV2PublicApi(api_client)
+    x_caraer_subdomain = 'x_caraer_subdomain_example' # str | 
+    app = 'app_example' # str | 
+    package = 'package_example' # str | 
+    version = 'version_example' # str | 
+    x_caraer_vercel_oidc_token = 'x_caraer_vercel_oidc_token_example' # str |  (optional)
+    channel = 'channel_example' # str |  (optional)
+
+    try:
+        # Download a pinned module archive for the authenticated website build
+        api_response = api_instance.build_package(x_caraer_subdomain, app, package, version, x_caraer_vercel_oidc_token=x_caraer_vercel_oidc_token, channel=channel)
+        print("The response of CMSV2PublicApi->build_package:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CMSV2PublicApi->build_package: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **x_caraer_subdomain** | **str**|  | 
+ **app** | **str**|  | 
+ **package** | **str**|  | 
+ **version** | **str**|  | 
+ **x_caraer_vercel_oidc_token** | **str**|  | [optional] 
+ **channel** | **str**|  | [optional] 
+
+### Return type
+
+**bytes**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/octet-stream, application/json
 
 ### HTTP response details
 
