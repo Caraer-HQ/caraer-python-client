@@ -5,23 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **str** |  | [optional] 
-**property_uuid** | **str** |  | [optional] 
-**property_name** | **str** |  | [optional] 
-**property_label** | **str** |  | [optional] 
-**format** | **str** |  | [optional] 
-**format_settings** | **object** |  | [optional] 
-**options** | **object** |  | [optional] 
-**previous** | **object** |  | [optional] 
-**current** | **object** |  | [optional] 
-**changed_at** | **int** |  | [optional] 
-**source** | **str** |  | [optional] 
-**actor_label** | **str** |  | [optional] 
-**mcp_tool** | **str** |  | [optional] 
-**restored_to** | **int** |  | [optional] 
-**submission_uuid** | **str** |  | [optional] 
-**form_label** | **str** |  | [optional] 
-**submitted** | **object** |  | [optional] 
+**rule** | [**Rule**](Rule.md) |  | [optional] 
+**owner** | **str** |  | [optional] 
+**manual** | **bool** |  | [optional] 
+**conflict** | **bool** |  | [optional] 
 
 ## Example
 

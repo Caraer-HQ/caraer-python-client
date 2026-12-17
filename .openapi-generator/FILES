@@ -119,6 +119,7 @@ caraer_client/models/calendar_record_dto.py
 caraer_client/models/calendar_team_member_dto.py
 caraer_client/models/caraer_error_type.py
 caraer_client/models/caraer_object_dto.py
+caraer_client/models/change.py
 caraer_client/models/cms_environment_dto.py
 caraer_client/models/cms_form_input.py
 caraer_client/models/cms_module_dto.py
@@ -218,6 +219,7 @@ caraer_client/models/grid_item_settings_dto.py
 caraer_client/models/has_app_dto.py
 caraer_client/models/install_app_request.py
 caraer_client/models/installer_o_auth_credentials.py
+caraer_client/models/inventory.py
 caraer_client/models/item.py
 caraer_client/models/layout.py
 caraer_client/models/leadscore.py
@@ -246,6 +248,7 @@ caraer_client/models/navigation_view_dto.py
 caraer_client/models/not_found_error.py
 caraer_client/models/not_found_error_cause.py
 caraer_client/models/not_found_error_cause_stack_trace_inner.py
+caraer_client/models/notice.py
 caraer_client/models/notification_device_receipt.py
 caraer_client/models/notification_device_registration.py
 caraer_client/models/notification_inbox_dto.py
@@ -321,6 +324,7 @@ caraer_client/models/record_relation_request_dto.py
 caraer_client/models/record_summary.py
 caraer_client/models/record_write_envelope.py
 caraer_client/models/record_write_request.py
+caraer_client/models/redirect.py
 caraer_client/models/reference.py
 caraer_client/models/refresh.py
 caraer_client/models/refresh_token_request.py
@@ -349,6 +353,8 @@ caraer_client/models/restore_response_view_dto.py
 caraer_client/models/restore_result.py
 caraer_client/models/retirement_request.py
 caraer_client/models/review_request.py
+caraer_client/models/routing.py
+caraer_client/models/rule.py
 caraer_client/models/sample_payload_request.py
 caraer_client/models/save_property_dto.py
 caraer_client/models/saved_filter_dto.py
@@ -393,6 +399,7 @@ caraer_client/models/show_response_exchange.py
 caraer_client/models/show_response_feed_dto.py
 caraer_client/models/show_response_form_dto.py
 caraer_client/models/show_response_installer_o_auth_credentials.py
+caraer_client/models/show_response_inventory.py
 caraer_client/models/show_response_item.py
 caraer_client/models/show_response_list_app_connection_status_dto.py
 caraer_client/models/show_response_list_cms_environment_dto.py
@@ -427,6 +434,7 @@ caraer_client/models/show_response_profile.py
 caraer_client/models/show_response_property_dto.py
 caraer_client/models/show_response_public_form_dto.py
 caraer_client/models/show_response_record_preview_sample.py
+caraer_client/models/show_response_redirect.py
 caraer_client/models/show_response_relation_capabilities.py
 caraer_client/models/show_response_relation_dto.py
 caraer_client/models/show_response_restore_result.py
@@ -456,6 +464,7 @@ caraer_client/models/simple_public_company_dto.py
 caraer_client/models/single_checkbox.py
 caraer_client/models/single_line.py
 caraer_client/models/single_select.py
+caraer_client/models/slug_change.py
 caraer_client/models/smart_content_context.py
 caraer_client/models/smart_content_resolve_request.py
 caraer_client/models/smart_content_resolve_response.py
@@ -467,6 +476,7 @@ caraer_client/models/structure.py
 caraer_client/models/style_set_dto.py
 caraer_client/models/subscribe_webhook_dto.py
 caraer_client/models/success_response_aggregate_response.py
+caraer_client/models/success_response_boolean.py
 caraer_client/models/success_response_calendar_bootstrap_dto.py
 caraer_client/models/success_response_collection_relation.py
 caraer_client/models/success_response_company_dto.py
@@ -508,6 +518,7 @@ caraer_client/models/suggestion.py
 caraer_client/models/summary.py
 caraer_client/models/sync_dto.py
 caraer_client/models/tag.py
+caraer_client/models/target.py
 caraer_client/models/target_status.py
 caraer_client/models/team.py
 caraer_client/models/team_dto.py
@@ -520,6 +531,7 @@ caraer_client/models/timeline.py
 caraer_client/models/tracking_event_request.py
 caraer_client/models/tracking_session_upsert_request.py
 caraer_client/models/tuple2_long_long.py
+caraer_client/models/unpublish.py
 caraer_client/models/update.py
 caraer_client/models/update_lifecycle_properties_dto.py
 caraer_client/models/update_response.py
@@ -642,6 +654,7 @@ docs/CalendarTeamMemberDTO.md
 docs/CalendarsApi.md
 docs/CaraerErrorType.md
 docs/CaraerObjectDTO.md
+docs/Change.md
 docs/CmsEnvironmentDTO.md
 docs/CmsFormInput.md
 docs/CmsModuleDTO.md
@@ -747,6 +760,7 @@ docs/GridItemSettingsDTO.md
 docs/HasAppDTO.md
 docs/InstallAppRequest.md
 docs/InstallerOAuthCredentials.md
+docs/Inventory.md
 docs/Item.md
 docs/Layout.md
 docs/Leadscore.md
@@ -777,6 +791,7 @@ docs/NavigationViewDTO.md
 docs/NotFoundError.md
 docs/NotFoundErrorCause.md
 docs/NotFoundErrorCauseStackTraceInner.md
+docs/Notice.md
 docs/NotificationDeviceReceipt.md
 docs/NotificationDeviceRegistration.md
 docs/NotificationInboxDTO.md
@@ -857,6 +872,7 @@ docs/RecordSummary.md
 docs/RecordWriteEnvelope.md
 docs/RecordWriteRequest.md
 docs/RecordsApi.md
+docs/Redirect.md
 docs/Reference.md
 docs/Refresh.md
 docs/RefreshTokenRequest.md
@@ -886,6 +902,8 @@ docs/RestoreResponseViewDTO.md
 docs/RestoreResult.md
 docs/RetirementRequest.md
 docs/ReviewRequest.md
+docs/Routing.md
+docs/Rule.md
 docs/SamplePayloadRequest.md
 docs/SavePropertyDTO.md
 docs/SavedFilterDTO.md
@@ -931,6 +949,7 @@ docs/ShowResponseExchange.md
 docs/ShowResponseFeedDTO.md
 docs/ShowResponseFormDTO.md
 docs/ShowResponseInstallerOAuthCredentials.md
+docs/ShowResponseInventory.md
 docs/ShowResponseItem.md
 docs/ShowResponseListAppConnectionStatusDTO.md
 docs/ShowResponseListCmsEnvironmentDTO.md
@@ -965,6 +984,7 @@ docs/ShowResponseProfile.md
 docs/ShowResponsePropertyDTO.md
 docs/ShowResponsePublicFormDTO.md
 docs/ShowResponseRecordPreviewSample.md
+docs/ShowResponseRedirect.md
 docs/ShowResponseRelationCapabilities.md
 docs/ShowResponseRelationDTO.md
 docs/ShowResponseRestoreResult.md
@@ -994,6 +1014,7 @@ docs/SimplePublicCompanyDTO.md
 docs/SingleCheckbox.md
 docs/SingleLine.md
 docs/SingleSelect.md
+docs/SlugChange.md
 docs/SmartContentContext.md
 docs/SmartContentResolveRequest.md
 docs/SmartContentResolveResponse.md
@@ -1005,6 +1026,7 @@ docs/Structure.md
 docs/StyleSetDTO.md
 docs/SubscribeWebhookDTO.md
 docs/SuccessResponseAggregateResponse.md
+docs/SuccessResponseBoolean.md
 docs/SuccessResponseCalendarBootstrapDTO.md
 docs/SuccessResponseCollectionRelation.md
 docs/SuccessResponseCompanyDTO.md
@@ -1047,6 +1069,7 @@ docs/Summary.md
 docs/SyncApi.md
 docs/SyncDTO.md
 docs/Tag.md
+docs/Target.md
 docs/TargetStatus.md
 docs/Team.md
 docs/TeamDTO.md
@@ -1060,6 +1083,7 @@ docs/TrackingEventRequest.md
 docs/TrackingSessionUpsertRequest.md
 docs/TraitsApi.md
 docs/Tuple2LongLong.md
+docs/Unpublish.md
 docs/Update.md
 docs/UpdateLifecyclePropertiesDTO.md
 docs/UpdateResponse.md
@@ -1184,6 +1208,7 @@ test/test_calendar_team_member_dto.py
 test/test_calendars_api.py
 test/test_caraer_error_type.py
 test/test_caraer_object_dto.py
+test/test_change.py
 test/test_cms_environment_dto.py
 test/test_cms_form_input.py
 test/test_cms_module_dto.py
@@ -1296,6 +1321,7 @@ test/test_grid_item_settings_dto.py
 test/test_has_app_dto.py
 test/test_install_app_request.py
 test/test_installer_o_auth_credentials.py
+test/test_inventory.py
 test/test_item.py
 test/test_layout.py
 test/test_leadscore.py
@@ -1326,6 +1352,7 @@ test/test_navigation_view_dto.py
 test/test_not_found_error.py
 test/test_not_found_error_cause.py
 test/test_not_found_error_cause_stack_trace_inner.py
+test/test_notice.py
 test/test_notification_device_receipt.py
 test/test_notification_device_registration.py
 test/test_notification_inbox_dto.py
@@ -1406,6 +1433,7 @@ test/test_record_summary.py
 test/test_record_write_envelope.py
 test/test_record_write_request.py
 test/test_records_api.py
+test/test_redirect.py
 test/test_reference.py
 test/test_refresh.py
 test/test_refresh_token_request.py
@@ -1435,6 +1463,8 @@ test/test_restore_response_view_dto.py
 test/test_restore_result.py
 test/test_retirement_request.py
 test/test_review_request.py
+test/test_routing.py
+test/test_rule.py
 test/test_sample_payload_request.py
 test/test_save_property_dto.py
 test/test_saved_filter_dto.py
@@ -1480,6 +1510,7 @@ test/test_show_response_exchange.py
 test/test_show_response_feed_dto.py
 test/test_show_response_form_dto.py
 test/test_show_response_installer_o_auth_credentials.py
+test/test_show_response_inventory.py
 test/test_show_response_item.py
 test/test_show_response_list_app_connection_status_dto.py
 test/test_show_response_list_cms_environment_dto.py
@@ -1514,6 +1545,7 @@ test/test_show_response_profile.py
 test/test_show_response_property_dto.py
 test/test_show_response_public_form_dto.py
 test/test_show_response_record_preview_sample.py
+test/test_show_response_redirect.py
 test/test_show_response_relation_capabilities.py
 test/test_show_response_relation_dto.py
 test/test_show_response_restore_result.py
@@ -1543,6 +1575,7 @@ test/test_simple_public_company_dto.py
 test/test_single_checkbox.py
 test/test_single_line.py
 test/test_single_select.py
+test/test_slug_change.py
 test/test_smart_content_context.py
 test/test_smart_content_resolve_request.py
 test/test_smart_content_resolve_response.py
@@ -1554,6 +1587,7 @@ test/test_structure.py
 test/test_style_set_dto.py
 test/test_subscribe_webhook_dto.py
 test/test_success_response_aggregate_response.py
+test/test_success_response_boolean.py
 test/test_success_response_calendar_bootstrap_dto.py
 test/test_success_response_collection_relation.py
 test/test_success_response_company_dto.py
@@ -1596,6 +1630,7 @@ test/test_summary.py
 test/test_sync_api.py
 test/test_sync_dto.py
 test/test_tag.py
+test/test_target.py
 test/test_target_status.py
 test/test_team.py
 test/test_team_dto.py
@@ -1609,6 +1644,7 @@ test/test_tracking_event_request.py
 test/test_tracking_session_upsert_request.py
 test/test_traits_api.py
 test/test_tuple2_long_long.py
+test/test_unpublish.py
 test/test_update.py
 test/test_update_lifecycle_properties_dto.py
 test/test_update_response.py

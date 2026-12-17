@@ -7,6 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **object** | **str** |  | [optional] 
 **uuid** | **str** |  | [optional] 
+**title** | **str** |  | [optional] 
+**slug** | **str** |  | [optional] 
+**page** | **bool** |  | [optional] 
+**draft** | **bool** |  | [optional] 
+**published** | **bool** |  | [optional] 
 
 ## Example
 

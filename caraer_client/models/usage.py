@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,12 @@ class Usage(BaseModel):
     """ # noqa: E501
     object: Optional[StrictStr] = None
     uuid: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["object", "uuid"]
+    title: Optional[StrictStr] = None
+    slug: Optional[StrictStr] = None
+    page: Optional[StrictBool] = None
+    draft: Optional[StrictBool] = None
+    published: Optional[StrictBool] = None
+    __properties: ClassVar[List[str]] = ["object", "uuid", "title", "slug", "page", "draft", "published"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,7 +88,12 @@ class Usage(BaseModel):
 
         _obj = cls.model_validate({
             "object": obj.get("object"),
-            "uuid": obj.get("uuid")
+            "uuid": obj.get("uuid"),
+            "title": obj.get("title"),
+            "slug": obj.get("slug"),
+            "page": obj.get("page"),
+            "draft": obj.get("draft"),
+            "published": obj.get("published")
         })
         return _obj
 

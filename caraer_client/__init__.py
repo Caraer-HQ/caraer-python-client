@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.903"
+__version__ = "2.0.906"
 
 # Define package exports
 __all__ = [
@@ -136,6 +136,7 @@ __all__ = [
     "CalendarTeamMemberDTO",
     "CaraerErrorType",
     "CaraerObjectDTO",
+    "Change",
     "CmsEnvironmentDTO",
     "CmsFormInput",
     "CmsModuleDTO",
@@ -234,6 +235,7 @@ __all__ = [
     "HasAppDTO",
     "InstallAppRequest",
     "InstallerOAuthCredentials",
+    "Inventory",
     "Item",
     "Layout",
     "Leadscore",
@@ -262,6 +264,7 @@ __all__ = [
     "NotFoundError",
     "NotFoundErrorCause",
     "NotFoundErrorCauseStackTraceInner",
+    "Notice",
     "NotificationDeviceReceipt",
     "NotificationDeviceRegistration",
     "NotificationInboxDTO",
@@ -337,6 +340,7 @@ __all__ = [
     "RecordSummary",
     "RecordWriteEnvelope",
     "RecordWriteRequest",
+    "Redirect",
     "Reference",
     "Refresh",
     "RefreshTokenRequest",
@@ -365,6 +369,8 @@ __all__ = [
     "RestoreResult",
     "RetirementRequest",
     "ReviewRequest",
+    "Routing",
+    "Rule",
     "SamplePayloadRequest",
     "SavePropertyDTO",
     "SavedFilterDTO",
@@ -409,6 +415,7 @@ __all__ = [
     "ShowResponseFeedDTO",
     "ShowResponseFormDTO",
     "ShowResponseInstallerOAuthCredentials",
+    "ShowResponseInventory",
     "ShowResponseItem",
     "ShowResponseListAppConnectionStatusDTO",
     "ShowResponseListCmsEnvironmentDTO",
@@ -443,6 +450,7 @@ __all__ = [
     "ShowResponsePropertyDTO",
     "ShowResponsePublicFormDTO",
     "ShowResponseRecordPreviewSample",
+    "ShowResponseRedirect",
     "ShowResponseRelationCapabilities",
     "ShowResponseRelationDTO",
     "ShowResponseRestoreResult",
@@ -472,6 +480,7 @@ __all__ = [
     "SingleCheckbox",
     "SingleLine",
     "SingleSelect",
+    "SlugChange",
     "SmartContentContext",
     "SmartContentResolveRequest",
     "SmartContentResolveResponse",
@@ -483,6 +492,7 @@ __all__ = [
     "StyleSetDTO",
     "SubscribeWebhookDTO",
     "SuccessResponseAggregateResponse",
+    "SuccessResponseBoolean",
     "SuccessResponseCalendarBootstrapDTO",
     "SuccessResponseCollectionRelation",
     "SuccessResponseCompanyDTO",
@@ -524,6 +534,7 @@ __all__ = [
     "Summary",
     "SyncDTO",
     "Tag",
+    "Target",
     "TargetStatus",
     "Team",
     "TeamDTO",
@@ -536,6 +547,7 @@ __all__ = [
     "TrackingEventRequest",
     "TrackingSessionUpsertRequest",
     "Tuple2LongLong",
+    "Unpublish",
     "Update",
     "UpdateLifecyclePropertiesDTO",
     "UpdateResponse",
@@ -694,6 +706,7 @@ from caraer_client.models.calendar_record_dto import CalendarRecordDTO as Calend
 from caraer_client.models.calendar_team_member_dto import CalendarTeamMemberDTO as CalendarTeamMemberDTO
 from caraer_client.models.caraer_error_type import CaraerErrorType as CaraerErrorType
 from caraer_client.models.caraer_object_dto import CaraerObjectDTO as CaraerObjectDTO
+from caraer_client.models.change import Change as Change
 from caraer_client.models.cms_environment_dto import CmsEnvironmentDTO as CmsEnvironmentDTO
 from caraer_client.models.cms_form_input import CmsFormInput as CmsFormInput
 from caraer_client.models.cms_module_dto import CmsModuleDTO as CmsModuleDTO
@@ -792,6 +805,7 @@ from caraer_client.models.grid_item_settings_dto import GridItemSettingsDTO as G
 from caraer_client.models.has_app_dto import HasAppDTO as HasAppDTO
 from caraer_client.models.install_app_request import InstallAppRequest as InstallAppRequest
 from caraer_client.models.installer_o_auth_credentials import InstallerOAuthCredentials as InstallerOAuthCredentials
+from caraer_client.models.inventory import Inventory as Inventory
 from caraer_client.models.item import Item as Item
 from caraer_client.models.layout import Layout as Layout
 from caraer_client.models.leadscore import Leadscore as Leadscore
@@ -820,6 +834,7 @@ from caraer_client.models.navigation_view_dto import NavigationViewDTO as Naviga
 from caraer_client.models.not_found_error import NotFoundError as NotFoundError
 from caraer_client.models.not_found_error_cause import NotFoundErrorCause as NotFoundErrorCause
 from caraer_client.models.not_found_error_cause_stack_trace_inner import NotFoundErrorCauseStackTraceInner as NotFoundErrorCauseStackTraceInner
+from caraer_client.models.notice import Notice as Notice
 from caraer_client.models.notification_device_receipt import NotificationDeviceReceipt as NotificationDeviceReceipt
 from caraer_client.models.notification_device_registration import NotificationDeviceRegistration as NotificationDeviceRegistration
 from caraer_client.models.notification_inbox_dto import NotificationInboxDTO as NotificationInboxDTO
@@ -895,6 +910,7 @@ from caraer_client.models.record_relation_request_dto import RecordRelationReque
 from caraer_client.models.record_summary import RecordSummary as RecordSummary
 from caraer_client.models.record_write_envelope import RecordWriteEnvelope as RecordWriteEnvelope
 from caraer_client.models.record_write_request import RecordWriteRequest as RecordWriteRequest
+from caraer_client.models.redirect import Redirect as Redirect
 from caraer_client.models.reference import Reference as Reference
 from caraer_client.models.refresh import Refresh as Refresh
 from caraer_client.models.refresh_token_request import RefreshTokenRequest as RefreshTokenRequest
@@ -923,6 +939,8 @@ from caraer_client.models.restore_response_view_dto import RestoreResponseViewDT
 from caraer_client.models.restore_result import RestoreResult as RestoreResult
 from caraer_client.models.retirement_request import RetirementRequest as RetirementRequest
 from caraer_client.models.review_request import ReviewRequest as ReviewRequest
+from caraer_client.models.routing import Routing as Routing
+from caraer_client.models.rule import Rule as Rule
 from caraer_client.models.sample_payload_request import SamplePayloadRequest as SamplePayloadRequest
 from caraer_client.models.save_property_dto import SavePropertyDTO as SavePropertyDTO
 from caraer_client.models.saved_filter_dto import SavedFilterDTO as SavedFilterDTO
@@ -967,6 +985,7 @@ from caraer_client.models.show_response_exchange import ShowResponseExchange as 
 from caraer_client.models.show_response_feed_dto import ShowResponseFeedDTO as ShowResponseFeedDTO
 from caraer_client.models.show_response_form_dto import ShowResponseFormDTO as ShowResponseFormDTO
 from caraer_client.models.show_response_installer_o_auth_credentials import ShowResponseInstallerOAuthCredentials as ShowResponseInstallerOAuthCredentials
+from caraer_client.models.show_response_inventory import ShowResponseInventory as ShowResponseInventory
 from caraer_client.models.show_response_item import ShowResponseItem as ShowResponseItem
 from caraer_client.models.show_response_list_app_connection_status_dto import ShowResponseListAppConnectionStatusDTO as ShowResponseListAppConnectionStatusDTO
 from caraer_client.models.show_response_list_cms_environment_dto import ShowResponseListCmsEnvironmentDTO as ShowResponseListCmsEnvironmentDTO
@@ -1001,6 +1020,7 @@ from caraer_client.models.show_response_profile import ShowResponseProfile as Sh
 from caraer_client.models.show_response_property_dto import ShowResponsePropertyDTO as ShowResponsePropertyDTO
 from caraer_client.models.show_response_public_form_dto import ShowResponsePublicFormDTO as ShowResponsePublicFormDTO
 from caraer_client.models.show_response_record_preview_sample import ShowResponseRecordPreviewSample as ShowResponseRecordPreviewSample
+from caraer_client.models.show_response_redirect import ShowResponseRedirect as ShowResponseRedirect
 from caraer_client.models.show_response_relation_capabilities import ShowResponseRelationCapabilities as ShowResponseRelationCapabilities
 from caraer_client.models.show_response_relation_dto import ShowResponseRelationDTO as ShowResponseRelationDTO
 from caraer_client.models.show_response_restore_result import ShowResponseRestoreResult as ShowResponseRestoreResult
@@ -1030,6 +1050,7 @@ from caraer_client.models.simple_public_company_dto import SimplePublicCompanyDT
 from caraer_client.models.single_checkbox import SingleCheckbox as SingleCheckbox
 from caraer_client.models.single_line import SingleLine as SingleLine
 from caraer_client.models.single_select import SingleSelect as SingleSelect
+from caraer_client.models.slug_change import SlugChange as SlugChange
 from caraer_client.models.smart_content_context import SmartContentContext as SmartContentContext
 from caraer_client.models.smart_content_resolve_request import SmartContentResolveRequest as SmartContentResolveRequest
 from caraer_client.models.smart_content_resolve_response import SmartContentResolveResponse as SmartContentResolveResponse
@@ -1041,6 +1062,7 @@ from caraer_client.models.structure import Structure as Structure
 from caraer_client.models.style_set_dto import StyleSetDTO as StyleSetDTO
 from caraer_client.models.subscribe_webhook_dto import SubscribeWebhookDTO as SubscribeWebhookDTO
 from caraer_client.models.success_response_aggregate_response import SuccessResponseAggregateResponse as SuccessResponseAggregateResponse
+from caraer_client.models.success_response_boolean import SuccessResponseBoolean as SuccessResponseBoolean
 from caraer_client.models.success_response_calendar_bootstrap_dto import SuccessResponseCalendarBootstrapDTO as SuccessResponseCalendarBootstrapDTO
 from caraer_client.models.success_response_collection_relation import SuccessResponseCollectionRelation as SuccessResponseCollectionRelation
 from caraer_client.models.success_response_company_dto import SuccessResponseCompanyDTO as SuccessResponseCompanyDTO
@@ -1082,6 +1104,7 @@ from caraer_client.models.suggestion import Suggestion as Suggestion
 from caraer_client.models.summary import Summary as Summary
 from caraer_client.models.sync_dto import SyncDTO as SyncDTO
 from caraer_client.models.tag import Tag as Tag
+from caraer_client.models.target import Target as Target
 from caraer_client.models.target_status import TargetStatus as TargetStatus
 from caraer_client.models.team import Team as Team
 from caraer_client.models.team_dto import TeamDTO as TeamDTO
@@ -1094,6 +1117,7 @@ from caraer_client.models.timeline import Timeline as Timeline
 from caraer_client.models.tracking_event_request import TrackingEventRequest as TrackingEventRequest
 from caraer_client.models.tracking_session_upsert_request import TrackingSessionUpsertRequest as TrackingSessionUpsertRequest
 from caraer_client.models.tuple2_long_long import Tuple2LongLong as Tuple2LongLong
+from caraer_client.models.unpublish import Unpublish as Unpublish
 from caraer_client.models.update import Update as Update
 from caraer_client.models.update_lifecycle_properties_dto import UpdateLifecyclePropertiesDTO as UpdateLifecyclePropertiesDTO
 from caraer_client.models.update_response import UpdateResponse as UpdateResponse

@@ -1089,7 +1089,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **redirect**
-> ShowResponseMapStringString redirect(x_caraer_subdomain, path, environment=environment)
+> ShowResponseRedirect redirect(x_caraer_subdomain, path, environment=environment)
 
 Resolve a historical CMS v2 path to its latest published route
 
@@ -1101,7 +1101,7 @@ Tenant and environment scoped. Returns 404 for current paths, unknown aliases or
 
 ```python
 import caraer_client
-from caraer_client.models.show_response_map_string_string import ShowResponseMapStringString
+from caraer_client.models.show_response_redirect import ShowResponseRedirect
 from caraer_client.rest import ApiException
 from pprint import pprint
 
@@ -1151,7 +1151,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**ShowResponseMapStringString**](ShowResponseMapStringString.md)
+[**ShowResponseRedirect**](ShowResponseRedirect.md)
 
 ### Authorization
 

@@ -61,6 +61,32 @@ class TestShowResponseCmsPageDTO(unittest.TestCase):
                             }, 
                         title = '', 
                         slug = '', 
+                        routing = caraer_client.models.routing.Routing(
+                            on_slug_change = caraer_client.models.slug_change.SlugChange(
+                                status = 56, ), 
+                            on_unpublish = caraer_client.models.unpublish.Unpublish(
+                                action = '', 
+                                target_page_uuid = '', 
+                                external_url = '', 
+                                status = 56, 
+                                notice = caraer_client.models.notice.Notice(
+                                    presentation = '', 
+                                    message = '', 
+                                    module = caraer_client.models.cms_page_module_instance.CmsPageModuleInstance(
+                                        id = '', 
+                                        fields = {
+                                            'key' : null
+                                            }, 
+                                        hidden = True, ), ), ), ), 
+                        expiry_notice = caraer_client.models.notice.Notice(
+                            presentation = '', 
+                            message = '', 
+                            module = caraer_client.models.cms_page_module_instance.CmsPageModuleInstance(
+                                id = '', 
+                                fields = {
+                                    'key' : null
+                                    }, 
+                                hidden = True, ), ), 
                         excerpt = '', 
                         css = '', 
                         head_js = '', 

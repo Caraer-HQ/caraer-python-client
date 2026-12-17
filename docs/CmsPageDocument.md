@@ -11,6 +11,8 @@ Name | Type | Description | Notes
 **seo** | **Dict[str, Optional[object]]** |  | [optional] 
 **title** | **str** |  | [optional] 
 **slug** | **str** |  | [optional] 
+**routing** | [**Routing**](Routing.md) |  | [optional] 
+**expiry_notice** | [**Notice**](Notice.md) |  | [optional] 
 **excerpt** | **str** |  | [optional] 
 **css** | **str** |  | [optional] 
 **head_js** | **str** |  | [optional] 

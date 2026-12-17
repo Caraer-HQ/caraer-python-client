@@ -35,23 +35,15 @@ class TestEntry(unittest.TestCase):
         model = Entry()
         if include_optional:
             return Entry(
-                id = '',
-                property_uuid = '',
-                property_name = '',
-                property_label = '',
-                format = '',
-                format_settings = None,
-                options = None,
-                previous = None,
-                current = None,
-                changed_at = 56,
-                source = '',
-                actor_label = '',
-                mcp_tool = '',
-                restored_to = 56,
-                submission_uuid = '',
-                form_label = '',
-                submitted = None
+                rule = caraer_client.models.rule.Rule(
+                    source = '', 
+                    target_page_uuid = '', 
+                    external_url = '', 
+                    status = 56, 
+                    enabled = True, ),
+                owner = '',
+                manual = True,
+                conflict = True
             )
         else:
             return Entry(

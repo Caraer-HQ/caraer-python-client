@@ -39,7 +39,12 @@ class TestSuccessResponseListUsage(unittest.TestCase):
                 data = [
                     caraer_client.models.usage.Usage(
                         object = '', 
-                        uuid = '', )
+                        uuid = '', 
+                        title = '', 
+                        slug = '', 
+                        page = True, 
+                        draft = True, 
+                        published = True, )
                     ]
             )
         else:

@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from caraer_client.models.rule import Rule
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -27,24 +28,11 @@ class Entry(BaseModel):
     """
     Entry
     """ # noqa: E501
-    id: Optional[StrictStr] = None
-    property_uuid: Optional[StrictStr] = Field(default=None, alias="propertyUuid")
-    property_name: Optional[StrictStr] = Field(default=None, alias="propertyName")
-    property_label: Optional[StrictStr] = Field(default=None, alias="propertyLabel")
-    format: Optional[StrictStr] = None
-    format_settings: Optional[Any] = Field(default=None, alias="formatSettings")
-    options: Optional[Any] = None
-    previous: Optional[Any] = None
-    current: Optional[Any] = None
-    changed_at: Optional[StrictInt] = Field(default=None, alias="changedAt")
-    source: Optional[StrictStr] = None
-    actor_label: Optional[StrictStr] = Field(default=None, alias="actorLabel")
-    mcp_tool: Optional[StrictStr] = Field(default=None, alias="mcpTool")
-    restored_to: Optional[StrictInt] = Field(default=None, alias="restoredTo")
-    submission_uuid: Optional[StrictStr] = Field(default=None, alias="submissionUuid")
-    form_label: Optional[StrictStr] = Field(default=None, alias="formLabel")
-    submitted: Optional[Any] = None
-    __properties: ClassVar[List[str]] = ["id", "propertyUuid", "propertyName", "propertyLabel", "format", "formatSettings", "options", "previous", "current", "changedAt", "source", "actorLabel", "mcpTool", "restoredTo", "submissionUuid", "formLabel", "submitted"]
+    rule: Optional[Rule] = None
+    owner: Optional[StrictStr] = None
+    manual: Optional[StrictBool] = None
+    conflict: Optional[StrictBool] = None
+    __properties: ClassVar[List[str]] = ["rule", "owner", "manual", "conflict"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,31 +73,9 @@ class Entry(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if format_settings (nullable) is None
-        # and model_fields_set contains the field
-        if self.format_settings is None and "format_settings" in self.model_fields_set:
-            _dict['formatSettings'] = None
-
-        # set to None if options (nullable) is None
-        # and model_fields_set contains the field
-        if self.options is None and "options" in self.model_fields_set:
-            _dict['options'] = None
-
-        # set to None if previous (nullable) is None
-        # and model_fields_set contains the field
-        if self.previous is None and "previous" in self.model_fields_set:
-            _dict['previous'] = None
-
-        # set to None if current (nullable) is None
-        # and model_fields_set contains the field
-        if self.current is None and "current" in self.model_fields_set:
-            _dict['current'] = None
-
-        # set to None if submitted (nullable) is None
-        # and model_fields_set contains the field
-        if self.submitted is None and "submitted" in self.model_fields_set:
-            _dict['submitted'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of rule
+        if self.rule:
+            _dict['rule'] = self.rule.to_dict()
         return _dict
 
     @classmethod
@@ -122,23 +88,10 @@ class Entry(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "id": obj.get("id"),
-            "propertyUuid": obj.get("propertyUuid"),
-            "propertyName": obj.get("propertyName"),
-            "propertyLabel": obj.get("propertyLabel"),
-            "format": obj.get("format"),
-            "formatSettings": obj.get("formatSettings"),
-            "options": obj.get("options"),
-            "previous": obj.get("previous"),
-            "current": obj.get("current"),
-            "changedAt": obj.get("changedAt"),
-            "source": obj.get("source"),
-            "actorLabel": obj.get("actorLabel"),
-            "mcpTool": obj.get("mcpTool"),
-            "restoredTo": obj.get("restoredTo"),
-            "submissionUuid": obj.get("submissionUuid"),
-            "formLabel": obj.get("formLabel"),
-            "submitted": obj.get("submitted")
+            "rule": Rule.from_dict(obj["rule"]) if obj.get("rule") is not None else None,
+            "owner": obj.get("owner"),
+            "manual": obj.get("manual"),
+            "conflict": obj.get("conflict")
         })
         return _obj
 

@@ -20,6 +20,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from caraer_client.models.cms_page_module_instance import CmsPageModuleInstance
+from caraer_client.models.notice import Notice
+from caraer_client.models.routing import Routing
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,12 +36,14 @@ class CmsPageDocument(BaseModel):
     seo: Optional[Dict[str, Any]] = None
     title: Optional[StrictStr] = None
     slug: Optional[StrictStr] = None
+    routing: Optional[Routing] = None
+    expiry_notice: Optional[Notice] = Field(default=None, alias="expiryNotice")
     excerpt: Optional[StrictStr] = None
     css: Optional[StrictStr] = None
     head_js: Optional[StrictStr] = Field(default=None, alias="headJs")
     body_js: Optional[StrictStr] = Field(default=None, alias="bodyJs")
     related_to_template: Optional[StrictBool] = Field(default=None, alias="relatedToTemplate")
-    __properties: ClassVar[List[str]] = ["version", "revision", "modules", "seo", "title", "slug", "excerpt", "css", "headJs", "bodyJs", "relatedToTemplate"]
+    __properties: ClassVar[List[str]] = ["version", "revision", "modules", "seo", "title", "slug", "routing", "expiryNotice", "excerpt", "css", "headJs", "bodyJs", "relatedToTemplate"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -86,6 +90,12 @@ class CmsPageDocument(BaseModel):
             for _item_modules in self.modules:
                 _items.append(_item_modules.to_dict() if _item_modules is not None else None)
             _dict['modules'] = _items
+        # override the default output from pydantic by calling `to_dict()` of routing
+        if self.routing:
+            _dict['routing'] = self.routing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of expiry_notice
+        if self.expiry_notice:
+            _dict['expiryNotice'] = self.expiry_notice.to_dict()
         return _dict
 
     @classmethod
@@ -104,6 +114,8 @@ class CmsPageDocument(BaseModel):
             "seo": obj.get("seo"),
             "title": obj.get("title"),
             "slug": obj.get("slug"),
+            "routing": Routing.from_dict(obj["routing"]) if obj.get("routing") is not None else None,
+            "expiryNotice": Notice.from_dict(obj["expiryNotice"]) if obj.get("expiryNotice") is not None else None,
             "excerpt": obj.get("excerpt"),
             "css": obj.get("css"),
             "headJs": obj.get("headJs"),

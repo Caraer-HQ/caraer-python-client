@@ -36,7 +36,12 @@ class TestUsage(unittest.TestCase):
         if include_optional:
             return Usage(
                 object = '',
-                uuid = ''
+                uuid = '',
+                title = '',
+                slug = '',
+                page = True,
+                draft = True,
+                published = True
             )
         else:
             return Usage(

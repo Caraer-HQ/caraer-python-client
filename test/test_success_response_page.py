@@ -39,23 +39,15 @@ class TestSuccessResponsePage(unittest.TestCase):
                 data = caraer_client.models.page.Page(
                     entries = [
                         caraer_client.models.entry.Entry(
-                            id = '', 
-                            property_uuid = '', 
-                            property_name = '', 
-                            property_label = '', 
-                            format = '', 
-                            format_settings = null, 
-                            options = null, 
-                            previous = null, 
-                            current = null, 
-                            changed_at = 56, 
-                            source = '', 
-                            actor_label = '', 
-                            mcp_tool = '', 
-                            restored_to = 56, 
-                            submission_uuid = '', 
-                            form_label = '', 
-                            submitted = null, )
+                            rule = caraer_client.models.rule.Rule(
+                                source = '', 
+                                target_page_uuid = '', 
+                                external_url = '', 
+                                status = 56, 
+                                enabled = True, ), 
+                            owner = '', 
+                            manual = True, 
+                            conflict = True, )
                         ], 
                     next_cursor = '', 
                     capture_started_at = 56, 

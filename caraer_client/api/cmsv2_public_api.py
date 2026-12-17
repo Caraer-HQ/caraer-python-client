@@ -23,7 +23,7 @@ from caraer_client.models.show_response_exchange import ShowResponseExchange
 from caraer_client.models.show_response_list_cms_public_menu_dto import ShowResponseListCmsPublicMenuDTO
 from caraer_client.models.show_response_list_map_string_object import ShowResponseListMapStringObject
 from caraer_client.models.show_response_map_string_object import ShowResponseMapStringObject
-from caraer_client.models.show_response_map_string_string import ShowResponseMapStringString
+from caraer_client.models.show_response_redirect import ShowResponseRedirect
 from caraer_client.models.success_response_string import SuccessResponseString
 
 from caraer_client.api_client import ApiClient, RequestSerialized
@@ -4211,7 +4211,7 @@ class CMSV2PublicApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ShowResponseMapStringString:
+    ) -> ShowResponseRedirect:
         """Resolve a historical CMS v2 path to its latest published route
 
         Tenant and environment scoped. Returns 404 for current paths, unknown aliases or ambiguous aliases. No page content or access grant is returned.
@@ -4255,7 +4255,7 @@ class CMSV2PublicApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ShowResponseMapStringString",
+            '200': "ShowResponseRedirect",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -4290,7 +4290,7 @@ class CMSV2PublicApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[ShowResponseMapStringString]:
+    ) -> ApiResponse[ShowResponseRedirect]:
         """Resolve a historical CMS v2 path to its latest published route
 
         Tenant and environment scoped. Returns 404 for current paths, unknown aliases or ambiguous aliases. No page content or access grant is returned.
@@ -4334,7 +4334,7 @@ class CMSV2PublicApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ShowResponseMapStringString",
+            '200': "ShowResponseRedirect",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
@@ -4413,7 +4413,7 @@ class CMSV2PublicApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "ShowResponseMapStringString",
+            '200': "ShowResponseRedirect",
             '401': "ErrorResponse",
             '403': "ErrorResponse",
             '404': "ErrorResponse",
