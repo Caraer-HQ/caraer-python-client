@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,6 +28,7 @@ class CrossObjectRecordSearchRequest(BaseModel):
     Request DTO for searching records across multiple objects.
     """ # noqa: E501
     query: Optional[StrictStr] = Field(default=None, description="Free-text search query.", json_schema_extra={"examples": ["jane@example.com"]})
+    indexed_only: Optional[StrictBool] = Field(default=False, description="Only suggest prefix matches from online indexes on readable fields. First page only, at most 25 results. Total counts suggestions returned, not all possible matches. Omit or set false for complete substring search.", alias="indexedOnly")
     from_object_uuid: Optional[StrictStr] = Field(default=None, description="Event (or source) object UUID used with relationName to resolve target objects.", alias="fromObjectUuid")
     relation_name: Optional[StrictStr] = Field(default=None, description="Relation name whose connected target objects are searched (e.g. attendees).", alias="relationName")
     object_uuids: Optional[List[StrictStr]] = Field(default=None, description="Object UUIDs to search. Used on their own when relationName is omitted; combined with relationName they narrow the relation's target objects.", alias="objectUuids")
@@ -36,7 +37,7 @@ class CrossObjectRecordSearchRequest(BaseModel):
     page: Optional[StrictInt] = Field(default=None, description="Page number (1-based).", json_schema_extra={"examples": [1]})
     limit: Optional[StrictInt] = Field(default=None, description="Maximum records returned.", json_schema_extra={"examples": [25]})
     exclude_record_uuid: Optional[StrictStr] = Field(default=None, description="Optional record UUID to exclude from results.", alias="excludeRecordUuid")
-    __properties: ClassVar[List[str]] = ["query", "fromObjectUuid", "relationName", "objectUuids", "objectNames", "preview", "page", "limit", "excludeRecordUuid"]
+    __properties: ClassVar[List[str]] = ["query", "indexedOnly", "fromObjectUuid", "relationName", "objectUuids", "objectNames", "preview", "page", "limit", "excludeRecordUuid"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -90,6 +91,7 @@ class CrossObjectRecordSearchRequest(BaseModel):
 
         _obj = cls.model_validate({
             "query": obj.get("query"),
+            "indexedOnly": obj.get("indexedOnly") if obj.get("indexedOnly") is not None else False,
             "fromObjectUuid": obj.get("fromObjectUuid"),
             "relationName": obj.get("relationName"),
             "objectUuids": obj.get("objectUuids"),

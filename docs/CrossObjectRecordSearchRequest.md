@@ -7,6 +7,7 @@ Request DTO for searching records across multiple objects.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **query** | **str** | Free-text search query. | [optional] 
+**indexed_only** | **bool** | Only suggest prefix matches from online indexes on readable fields. First page only, at most 25 results. Total counts suggestions returned, not all possible matches. Omit or set false for complete substring search. | [optional] [default to False]
 **from_object_uuid** | **str** | Event (or source) object UUID used with relationName to resolve target objects. | [optional] 
 **relation_name** | **str** | Relation name whose connected target objects are searched (e.g. attendees). | [optional] 
 **object_uuids** | **List[str]** | Object UUIDs to search. Used on their own when relationName is omitted; combined with relationName they narrow the relation&#39;s target objects. | [optional] 

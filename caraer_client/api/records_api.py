@@ -8103,7 +8103,7 @@ class RecordsApi:
     ) -> PaginationResponsePreviewDTO:
         """Search records across objects
 
-        Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Returns preview-shaped results suitable for relation pickers.
+        Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Set indexedOnly to true for a bounded page of prefix suggestions from online indexes. Returns preview-shaped results suitable for relation pickers.
 
         :param cross_object_record_search_request: (required)
         :type cross_object_record_search_request: CrossObjectRecordSearchRequest
@@ -8183,7 +8183,7 @@ class RecordsApi:
     ) -> ApiResponse[PaginationResponsePreviewDTO]:
         """Search records across objects
 
-        Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Returns preview-shaped results suitable for relation pickers.
+        Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Set indexedOnly to true for a bounded page of prefix suggestions from online indexes. Returns preview-shaped results suitable for relation pickers.
 
         :param cross_object_record_search_request: (required)
         :type cross_object_record_search_request: CrossObjectRecordSearchRequest
@@ -8263,7 +8263,7 @@ class RecordsApi:
     ) -> RESTResponseType:
         """Search records across objects
 
-        Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Returns preview-shaped results suitable for relation pickers.
+        Searches records across multiple object types in one request. Use fromObjectUuid + relationName to limit to relation target objects (e.g. event attendees), or objectUuids for an explicit list, or omit both to search all company objects (capped). Set indexedOnly to true for a bounded page of prefix suggestions from online indexes. Returns preview-shaped results suitable for relation pickers.
 
         :param cross_object_record_search_request: (required)
         :type cross_object_record_search_request: CrossObjectRecordSearchRequest

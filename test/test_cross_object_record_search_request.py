@@ -36,6 +36,7 @@ class TestCrossObjectRecordSearchRequest(unittest.TestCase):
         if include_optional:
             return CrossObjectRecordSearchRequest(
                 query = 'jane@example.com',
+                indexed_only = True,
                 from_object_uuid = '',
                 relation_name = '',
                 object_uuids = [

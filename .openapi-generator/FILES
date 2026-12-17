@@ -180,6 +180,7 @@ caraer_client/models/digital_identity_dto.py
 caraer_client/models/download.py
 caraer_client/models/draft.py
 caraer_client/models/duration.py
+caraer_client/models/edit.py
 caraer_client/models/effective_appearance_dto.py
 caraer_client/models/email.py
 caraer_client/models/email_change.py
@@ -490,11 +491,13 @@ caraer_client/models/success_response_list_project_deploy_dto.py
 caraer_client/models/success_response_list_property_dto.py
 caraer_client/models/success_response_list_string.py
 caraer_client/models/success_response_list_summary.py
+caraer_client/models/success_response_list_usage.py
 caraer_client/models/success_response_map_string_boolean.py
 caraer_client/models/success_response_map_string_integer.py
 caraer_client/models/success_response_map_string_object.py
 caraer_client/models/success_response_navigation_dto.py
 caraer_client/models/success_response_object.py
+caraer_client/models/success_response_page.py
 caraer_client/models/success_response_portal_appearance_dto.py
 caraer_client/models/success_response_string.py
 caraer_client/models/success_response_suggest_analytics_widgets_response.py
@@ -524,6 +527,7 @@ caraer_client/models/update_response_feed_dto.py
 caraer_client/models/update_response_object.py
 caraer_client/models/update_response_property_option.py
 caraer_client/models/url.py
+caraer_client/models/usage.py
 caraer_client/models/used_in_result.py
 caraer_client/models/user_dto.py
 caraer_client/models/user_record_response_dto.py
@@ -701,6 +705,7 @@ docs/DigitalIdentityDTO.md
 docs/Download.md
 docs/Draft.md
 docs/Duration.md
+docs/Edit.md
 docs/EffectiveAppearanceDTO.md
 docs/Email.md
 docs/EmailChange.md
@@ -1024,11 +1029,13 @@ docs/SuccessResponseListProjectDeployDTO.md
 docs/SuccessResponseListPropertyDTO.md
 docs/SuccessResponseListString.md
 docs/SuccessResponseListSummary.md
+docs/SuccessResponseListUsage.md
 docs/SuccessResponseMapStringBoolean.md
 docs/SuccessResponseMapStringInteger.md
 docs/SuccessResponseMapStringObject.md
 docs/SuccessResponseNavigationDTO.md
 docs/SuccessResponseObject.md
+docs/SuccessResponsePage.md
 docs/SuccessResponsePortalAppearanceDTO.md
 docs/SuccessResponseString.md
 docs/SuccessResponseSuggestAnalyticsWidgetsResponse.md
@@ -1060,6 +1067,7 @@ docs/UpdateResponseFeedDTO.md
 docs/UpdateResponseObject.md
 docs/UpdateResponsePropertyOption.md
 docs/Url.md
+docs/Usage.md
 docs/UsedInResult.md
 docs/UserDTO.md
 docs/UserRecordResponseDTO.md
@@ -1246,6 +1254,7 @@ test/test_digital_identity_dto.py
 test/test_download.py
 test/test_draft.py
 test/test_duration.py
+test/test_edit.py
 test/test_effective_appearance_dto.py
 test/test_email.py
 test/test_email_change.py
@@ -1569,11 +1578,13 @@ test/test_success_response_list_project_deploy_dto.py
 test/test_success_response_list_property_dto.py
 test/test_success_response_list_string.py
 test/test_success_response_list_summary.py
+test/test_success_response_list_usage.py
 test/test_success_response_map_string_boolean.py
 test/test_success_response_map_string_integer.py
 test/test_success_response_map_string_object.py
 test/test_success_response_navigation_dto.py
 test/test_success_response_object.py
+test/test_success_response_page.py
 test/test_success_response_portal_appearance_dto.py
 test/test_success_response_string.py
 test/test_success_response_suggest_analytics_widgets_response.py
@@ -1605,6 +1616,7 @@ test/test_update_response_feed_dto.py
 test/test_update_response_object.py
 test/test_update_response_property_option.py
 test/test_url.py
+test/test_usage.py
 test/test_used_in_result.py
 test/test_user_dto.py
 test/test_user_record_response_dto.py
