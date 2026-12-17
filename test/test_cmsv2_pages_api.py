@@ -26,24 +26,10 @@ class TestCMSV2PagesApi(unittest.TestCase):
     def tearDown(self) -> None:
         pass
 
-    def test_ai_rewrite(self) -> None:
-        """Test case for ai_rewrite
-
-        Rewrite a page or a module from a prompt
-        """
-        pass
-
     def test_create_translation(self) -> None:
         """Test case for create_translation
 
         Create a translated sibling page for an environment
-        """
-        pass
-
-    def test_discard_module_fork(self) -> None:
-        """Test case for discard_module_fork
-
-        Discard a Modify-this-module playground session
         """
         pass
 
@@ -138,13 +124,6 @@ class TestCMSV2PagesApi(unittest.TestCase):
         """
         pass
 
-    def test_prompt_module_fork(self) -> None:
-        """Test case for prompt_module_fork
-
-        Rewrite forked module source from a prompt
-        """
-        pass
-
     def test_publish(self) -> None:
         """Test case for publish
 
@@ -187,13 +166,6 @@ class TestCMSV2PagesApi(unittest.TestCase):
         """
         pass
 
-    def test_save_module_fork(self) -> None:
-        """Test case for save_module_fork
-
-        Publish the forked module into a private app
-        """
-        pass
-
     def test_save_seo(self) -> None:
         """Test case for save_seo
 
@@ -208,13 +180,6 @@ class TestCMSV2PagesApi(unittest.TestCase):
         """
         pass
 
-    def test_start_module_fork(self) -> None:
-        """Test case for start_module_fork
-
-        Start a Modify-this-module playground session
-        """
-        pass
-
     def test_unpublish(self) -> None:
         """Test case for unpublish
 
@@ -226,13 +191,6 @@ class TestCMSV2PagesApi(unittest.TestCase):
         """Test case for unselect_environment
 
         Remove an environment from this page only
-        """
-        pass
-
-    def test_update_module_fork_fields(self) -> None:
-        """Test case for update_module_fork_fields
-
-        Preview field values on the forked module
         """
         pass
 
