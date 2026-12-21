@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from caraer_client.models.css_length import CssLength
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +32,7 @@ class StyleSetDTO(BaseModel):
     custom_id: Optional[StrictStr] = Field(default=None, alias="customID")
     custom_class: Optional[StrictStr] = Field(default=None, alias="customClass")
     custom_anchor: Optional[StrictStr] = Field(default=None, alias="customAnchor")
-    spacing: Optional[Any] = None
+    spacing: Optional[CssLength] = None
     direction_ltr: Optional[StrictBool] = Field(default=None, alias="directionLTR")
     align_content: Optional[StrictStr] = Field(default=None, alias="alignContent")
     align_items: Optional[StrictStr] = Field(default=None, alias="alignItems")
@@ -40,32 +41,32 @@ class StyleSetDTO(BaseModel):
     flex_wrap: Optional[StrictStr] = Field(default=None, alias="flexWrap")
     flex_direction: Optional[StrictStr] = Field(default=None, alias="flexDirection")
     overflow: Optional[StrictStr] = None
-    transform_x: Optional[Any] = Field(default=None, alias="transformX")
-    transform_y: Optional[Any] = Field(default=None, alias="transformY")
-    top_margin: Optional[Any] = Field(default=None, alias="topMargin")
-    bottom_margin: Optional[Any] = Field(default=None, alias="bottomMargin")
-    left_margin: Optional[Any] = Field(default=None, alias="leftMargin")
-    right_margin: Optional[Any] = Field(default=None, alias="rightMargin")
-    top_padding: Optional[Any] = Field(default=None, alias="topPadding")
-    bottom_padding: Optional[Any] = Field(default=None, alias="bottomPadding")
-    left_padding: Optional[Any] = Field(default=None, alias="leftPadding")
-    right_padding: Optional[Any] = Field(default=None, alias="rightPadding")
+    transform_x: Optional[CssLength] = Field(default=None, alias="transformX")
+    transform_y: Optional[CssLength] = Field(default=None, alias="transformY")
+    top_margin: Optional[CssLength] = Field(default=None, alias="topMargin")
+    bottom_margin: Optional[CssLength] = Field(default=None, alias="bottomMargin")
+    left_margin: Optional[CssLength] = Field(default=None, alias="leftMargin")
+    right_margin: Optional[CssLength] = Field(default=None, alias="rightMargin")
+    top_padding: Optional[CssLength] = Field(default=None, alias="topPadding")
+    bottom_padding: Optional[CssLength] = Field(default=None, alias="bottomPadding")
+    left_padding: Optional[CssLength] = Field(default=None, alias="leftPadding")
+    right_padding: Optional[CssLength] = Field(default=None, alias="rightPadding")
     full_width_enabled: Optional[StrictBool] = Field(default=None, alias="fullWidthEnabled")
-    max_width: Optional[Any] = Field(default=None, alias="maxWidth")
-    min_width: Optional[Any] = Field(default=None, alias="minWidth")
-    width: Optional[Any] = None
+    max_width: Optional[CssLength] = Field(default=None, alias="maxWidth")
+    min_width: Optional[CssLength] = Field(default=None, alias="minWidth")
+    width: Optional[CssLength] = None
     flex: Optional[StrictInt] = None
-    min_height: Optional[Any] = Field(default=None, alias="minHeight")
-    max_height: Optional[Any] = Field(default=None, alias="maxHeight")
-    height: Optional[Any] = None
-    border_radius_top_left: Optional[Any] = Field(default=None, alias="borderRadiusTopLeft")
-    border_radius_top_right: Optional[Any] = Field(default=None, alias="borderRadiusTopRight")
-    border_radius_bottom_left: Optional[Any] = Field(default=None, alias="borderRadiusBottomLeft")
-    border_radius_bottom_right: Optional[Any] = Field(default=None, alias="borderRadiusBottomRight")
-    border_width_top: Optional[Any] = Field(default=None, alias="borderWidthTop")
-    border_width_bottom: Optional[Any] = Field(default=None, alias="borderWidthBottom")
-    border_width_left: Optional[Any] = Field(default=None, alias="borderWidthLeft")
-    border_width_right: Optional[Any] = Field(default=None, alias="borderWidthRight")
+    min_height: Optional[CssLength] = Field(default=None, alias="minHeight")
+    max_height: Optional[CssLength] = Field(default=None, alias="maxHeight")
+    height: Optional[CssLength] = None
+    border_radius_top_left: Optional[CssLength] = Field(default=None, alias="borderRadiusTopLeft")
+    border_radius_top_right: Optional[CssLength] = Field(default=None, alias="borderRadiusTopRight")
+    border_radius_bottom_left: Optional[CssLength] = Field(default=None, alias="borderRadiusBottomLeft")
+    border_radius_bottom_right: Optional[CssLength] = Field(default=None, alias="borderRadiusBottomRight")
+    border_width_top: Optional[CssLength] = Field(default=None, alias="borderWidthTop")
+    border_width_bottom: Optional[CssLength] = Field(default=None, alias="borderWidthBottom")
+    border_width_left: Optional[CssLength] = Field(default=None, alias="borderWidthLeft")
+    border_width_right: Optional[CssLength] = Field(default=None, alias="borderWidthRight")
     border_color_top: Optional[StrictStr] = Field(default=None, alias="borderColorTop")
     border_color_bottom: Optional[StrictStr] = Field(default=None, alias="borderColorBottom")
     border_color_left: Optional[StrictStr] = Field(default=None, alias="borderColorLeft")
@@ -78,8 +79,8 @@ class StyleSetDTO(BaseModel):
     background_image: Optional[StrictStr] = Field(default=None, alias="backgroundImage")
     background_media_repeat: Optional[StrictStr] = Field(default=None, alias="backgroundMediaRepeat")
     background_media_fit: Optional[StrictStr] = Field(default=None, alias="backgroundMediaFit")
-    background_media_size_width: Optional[Any] = Field(default=None, alias="backgroundMediaSizeWidth")
-    background_media_size_height: Optional[Any] = Field(default=None, alias="backgroundMediaSizeHeight")
+    background_media_size_width: Optional[CssLength] = Field(default=None, alias="backgroundMediaSizeWidth")
+    background_media_size_height: Optional[CssLength] = Field(default=None, alias="backgroundMediaSizeHeight")
     background_media_position: Optional[StrictStr] = Field(default=None, alias="backgroundMediaPosition")
     background_media_scroll: Optional[StrictStr] = Field(default=None, alias="backgroundMediaScroll")
     background_media_parallax: Optional[StrictBool] = Field(default=None, alias="backgroundMediaParallax")
@@ -92,10 +93,10 @@ class StyleSetDTO(BaseModel):
     background_gradient_overlay_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="backgroundGradientOverlayOpacity")
     background_gradient_overlay_direction: Optional[StrictStr] = Field(default=None, alias="backgroundGradientOverlayDirection")
     background_color: Optional[StrictStr] = Field(default=None, alias="backgroundColor")
-    background_color_offset_bottom: Optional[Any] = Field(default=None, alias="backgroundColorOffsetBottom")
-    background_color_offset_left: Optional[Any] = Field(default=None, alias="backgroundColorOffsetLeft")
-    background_color_offset_right: Optional[Any] = Field(default=None, alias="backgroundColorOffsetRight")
-    background_color_offset_top: Optional[Any] = Field(default=None, alias="backgroundColorOffsetTop")
+    background_color_offset_bottom: Optional[CssLength] = Field(default=None, alias="backgroundColorOffsetBottom")
+    background_color_offset_left: Optional[CssLength] = Field(default=None, alias="backgroundColorOffsetLeft")
+    background_color_offset_right: Optional[CssLength] = Field(default=None, alias="backgroundColorOffsetRight")
+    background_color_offset_top: Optional[CssLength] = Field(default=None, alias="backgroundColorOffsetTop")
     background_gradient_colors: Optional[List[StrictStr]] = Field(default=None, alias="backgroundGradientColors")
     background_gradient_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="backgroundGradientOpacity")
     background_gradient_direction: Optional[StrictStr] = Field(default=None, alias="backgroundGradientDirection")
@@ -111,14 +112,14 @@ class StyleSetDTO(BaseModel):
     media_alignment: Optional[StrictStr] = Field(default=None, alias="mediaAlignment")
     media_fit: Optional[StrictStr] = Field(default=None, alias="mediaFit")
     media_position: Optional[StrictStr] = Field(default=None, alias="mediaPosition")
-    enlarge_on_click_border_radius_top_left: Optional[Any] = Field(default=None, alias="enlargeOnClickBorderRadiusTopLeft")
-    enlarge_on_click_border_radius_top_right: Optional[Any] = Field(default=None, alias="enlargeOnClickBorderRadiusTopRight")
-    enlarge_on_click_border_radius_bottom_left: Optional[Any] = Field(default=None, alias="enlargeOnClickBorderRadiusBottomLeft")
-    enlarge_on_click_border_radius_bottom_right: Optional[Any] = Field(default=None, alias="enlargeOnClickBorderRadiusBottomRight")
-    enlarge_on_click_border_width_top: Optional[Any] = Field(default=None, alias="enlargeOnClickBorderWidthTop")
-    enlarge_on_click_border_width_bottom: Optional[Any] = Field(default=None, alias="enlargeOnClickBorderWidthBottom")
-    enlarge_on_click_border_width_left: Optional[Any] = Field(default=None, alias="enlargeOnClickBorderWidthLeft")
-    enlarge_on_click_border_width_right: Optional[Any] = Field(default=None, alias="enlargeOnClickBorderWidthRight")
+    enlarge_on_click_border_radius_top_left: Optional[CssLength] = Field(default=None, alias="enlargeOnClickBorderRadiusTopLeft")
+    enlarge_on_click_border_radius_top_right: Optional[CssLength] = Field(default=None, alias="enlargeOnClickBorderRadiusTopRight")
+    enlarge_on_click_border_radius_bottom_left: Optional[CssLength] = Field(default=None, alias="enlargeOnClickBorderRadiusBottomLeft")
+    enlarge_on_click_border_radius_bottom_right: Optional[CssLength] = Field(default=None, alias="enlargeOnClickBorderRadiusBottomRight")
+    enlarge_on_click_border_width_top: Optional[CssLength] = Field(default=None, alias="enlargeOnClickBorderWidthTop")
+    enlarge_on_click_border_width_bottom: Optional[CssLength] = Field(default=None, alias="enlargeOnClickBorderWidthBottom")
+    enlarge_on_click_border_width_left: Optional[CssLength] = Field(default=None, alias="enlargeOnClickBorderWidthLeft")
+    enlarge_on_click_border_width_right: Optional[CssLength] = Field(default=None, alias="enlargeOnClickBorderWidthRight")
     enlarge_on_click_border_color_top: Optional[StrictStr] = Field(default=None, alias="enlargeOnClickBorderColorTop")
     enlarge_on_click_border_color_bottom: Optional[StrictStr] = Field(default=None, alias="enlargeOnClickBorderColorBottom")
     enlarge_on_click_border_color_left: Optional[StrictStr] = Field(default=None, alias="enlargeOnClickBorderColorLeft")
@@ -127,23 +128,23 @@ class StyleSetDTO(BaseModel):
     enlarge_on_click_border_style_bottom: Optional[StrictStr] = Field(default=None, alias="enlargeOnClickBorderStyleBottom")
     enlarge_on_click_border_style_left: Optional[StrictStr] = Field(default=None, alias="enlargeOnClickBorderStyleLeft")
     enlarge_on_click_border_style_right: Optional[StrictStr] = Field(default=None, alias="enlargeOnClickBorderStyleRight")
-    enlarge_on_click_shadow_offset_x: Optional[Any] = Field(default=None, alias="enlargeOnClickShadowOffsetX")
-    enlarge_on_click_shadow_offset_y: Optional[Any] = Field(default=None, alias="enlargeOnClickShadowOffsetY")
-    enlarge_on_click_shadow_blur: Optional[Any] = Field(default=None, alias="enlargeOnClickShadowBlur")
+    enlarge_on_click_shadow_offset_x: Optional[CssLength] = Field(default=None, alias="enlargeOnClickShadowOffsetX")
+    enlarge_on_click_shadow_offset_y: Optional[CssLength] = Field(default=None, alias="enlargeOnClickShadowOffsetY")
+    enlarge_on_click_shadow_blur: Optional[CssLength] = Field(default=None, alias="enlargeOnClickShadowBlur")
     enlarge_on_click_shadow_color: Optional[StrictStr] = Field(default=None, alias="enlargeOnClickShadowColor")
-    enlarge_on_click_shadow_spread: Optional[Any] = Field(default=None, alias="enlargeOnClickShadowSpread")
+    enlarge_on_click_shadow_spread: Optional[CssLength] = Field(default=None, alias="enlargeOnClickShadowSpread")
     enlarge_on_click_shadow_inset: Optional[StrictBool] = Field(default=None, alias="enlargeOnClickShadowInset")
     enlarge_on_click_shadow_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="enlargeOnClickShadowOpacity")
     enlarge_on_click_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="enlargeOnClickScale")
-    shadow_offset_x: Optional[Any] = Field(default=None, alias="shadowOffsetX")
-    shadow_offset_y: Optional[Any] = Field(default=None, alias="shadowOffsetY")
-    shadow_blur: Optional[Any] = Field(default=None, alias="shadowBlur")
-    shadow_border_radius_top_left: Optional[Any] = Field(default=None, alias="shadowBorderRadiusTopLeft")
-    shadow_border_radius_top_right: Optional[Any] = Field(default=None, alias="shadowBorderRadiusTopRight")
-    shadow_border_radius_bottom_left: Optional[Any] = Field(default=None, alias="shadowBorderRadiusBottomLeft")
-    shadow_border_radius_bottom_right: Optional[Any] = Field(default=None, alias="shadowBorderRadiusBottomRight")
+    shadow_offset_x: Optional[CssLength] = Field(default=None, alias="shadowOffsetX")
+    shadow_offset_y: Optional[CssLength] = Field(default=None, alias="shadowOffsetY")
+    shadow_blur: Optional[CssLength] = Field(default=None, alias="shadowBlur")
+    shadow_border_radius_top_left: Optional[CssLength] = Field(default=None, alias="shadowBorderRadiusTopLeft")
+    shadow_border_radius_top_right: Optional[CssLength] = Field(default=None, alias="shadowBorderRadiusTopRight")
+    shadow_border_radius_bottom_left: Optional[CssLength] = Field(default=None, alias="shadowBorderRadiusBottomLeft")
+    shadow_border_radius_bottom_right: Optional[CssLength] = Field(default=None, alias="shadowBorderRadiusBottomRight")
     shadow_color: Optional[StrictStr] = Field(default=None, alias="shadowColor")
-    shadow_spread: Optional[Any] = Field(default=None, alias="shadowSpread")
+    shadow_spread: Optional[CssLength] = Field(default=None, alias="shadowSpread")
     shadow_inset: Optional[StrictBool] = Field(default=None, alias="shadowInset")
     shadow_opacity: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="shadowOpacity")
     text_gradient_overlay_colors: Optional[List[StrictStr]] = Field(default=None, alias="textGradientOverlayColors")
@@ -164,111 +165,111 @@ class StyleSetDTO(BaseModel):
     sidebar_animation_duration: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="sidebarAnimationDuration")
     sidebar_animation_timing_function: Optional[StrictStr] = Field(default=None, alias="sidebarAnimationTimingFunction")
     font_family: Optional[StrictStr] = Field(default=None, alias="fontFamily")
-    font_size: Optional[Any] = Field(default=None, alias="fontSize")
+    font_size: Optional[CssLength] = Field(default=None, alias="fontSize")
     font_weight: Optional[StrictStr] = Field(default=None, alias="fontWeight")
     font_decoration: Optional[StrictStr] = Field(default=None, alias="fontDecoration")
     font_text_transform: Optional[StrictStr] = Field(default=None, alias="fontTextTransform")
-    font_line_height: Optional[Any] = Field(default=None, alias="fontLineHeight")
-    font_letter_spacing: Optional[Any] = Field(default=None, alias="fontLetterSpacing")
+    font_line_height: Optional[CssLength] = Field(default=None, alias="fontLineHeight")
+    font_letter_spacing: Optional[CssLength] = Field(default=None, alias="fontLetterSpacing")
     font_color_light: Optional[StrictStr] = Field(default=None, alias="fontColorLight")
     font_color_dark: Optional[StrictStr] = Field(default=None, alias="fontColorDark")
-    xx_large_font_size: Optional[Any] = Field(default=None, alias="xxLargeFontSize")
-    large_font_size: Optional[Any] = Field(default=None, alias="largeFontSize")
-    medium_font_size: Optional[Any] = Field(default=None, alias="mediumFontSize")
-    small_font_size: Optional[Any] = Field(default=None, alias="smallFontSize")
+    xx_large_font_size: Optional[CssLength] = Field(default=None, alias="xxLargeFontSize")
+    large_font_size: Optional[CssLength] = Field(default=None, alias="largeFontSize")
+    medium_font_size: Optional[CssLength] = Field(default=None, alias="mediumFontSize")
+    small_font_size: Optional[CssLength] = Field(default=None, alias="smallFontSize")
     h1_font_family: Optional[StrictStr] = Field(default=None, alias="h1FontFamily")
-    h1_font_size: Optional[Any] = Field(default=None, alias="h1FontSize")
+    h1_font_size: Optional[CssLength] = Field(default=None, alias="h1FontSize")
     h1_font_weight: Optional[StrictStr] = Field(default=None, alias="h1FontWeight")
     h1_font_decoration: Optional[StrictStr] = Field(default=None, alias="h1FontDecoration")
     h1_text_transform: Optional[StrictStr] = Field(default=None, alias="h1TextTransform")
-    h1_line_height: Optional[Any] = Field(default=None, alias="h1LineHeight")
-    h1_letter_spacing: Optional[Any] = Field(default=None, alias="h1LetterSpacing")
+    h1_line_height: Optional[CssLength] = Field(default=None, alias="h1LineHeight")
+    h1_letter_spacing: Optional[CssLength] = Field(default=None, alias="h1LetterSpacing")
     h1_color_light: Optional[StrictStr] = Field(default=None, alias="h1ColorLight")
     h1_color_dark: Optional[StrictStr] = Field(default=None, alias="h1ColorDark")
     h2_font_family: Optional[StrictStr] = Field(default=None, alias="h2FontFamily")
-    h2_font_size: Optional[Any] = Field(default=None, alias="h2FontSize")
+    h2_font_size: Optional[CssLength] = Field(default=None, alias="h2FontSize")
     h2_font_weight: Optional[StrictStr] = Field(default=None, alias="h2FontWeight")
     h2_font_decoration: Optional[StrictStr] = Field(default=None, alias="h2FontDecoration")
     h2_text_transform: Optional[StrictStr] = Field(default=None, alias="h2TextTransform")
-    h2_line_height: Optional[Any] = Field(default=None, alias="h2LineHeight")
-    h2_letter_spacing: Optional[Any] = Field(default=None, alias="h2LetterSpacing")
+    h2_line_height: Optional[CssLength] = Field(default=None, alias="h2LineHeight")
+    h2_letter_spacing: Optional[CssLength] = Field(default=None, alias="h2LetterSpacing")
     h2_color_light: Optional[StrictStr] = Field(default=None, alias="h2ColorLight")
     h2_color_dark: Optional[StrictStr] = Field(default=None, alias="h2ColorDark")
     h3_font_family: Optional[StrictStr] = Field(default=None, alias="h3FontFamily")
-    h3_font_size: Optional[Any] = Field(default=None, alias="h3FontSize")
+    h3_font_size: Optional[CssLength] = Field(default=None, alias="h3FontSize")
     h3_font_weight: Optional[StrictStr] = Field(default=None, alias="h3FontWeight")
     h3_font_decoration: Optional[StrictStr] = Field(default=None, alias="h3FontDecoration")
     h3_text_transform: Optional[StrictStr] = Field(default=None, alias="h3TextTransform")
-    h3_line_height: Optional[Any] = Field(default=None, alias="h3LineHeight")
-    h3_letter_spacing: Optional[Any] = Field(default=None, alias="h3LetterSpacing")
+    h3_line_height: Optional[CssLength] = Field(default=None, alias="h3LineHeight")
+    h3_letter_spacing: Optional[CssLength] = Field(default=None, alias="h3LetterSpacing")
     h3_color_light: Optional[StrictStr] = Field(default=None, alias="h3ColorLight")
     h3_color_dark: Optional[StrictStr] = Field(default=None, alias="h3ColorDark")
     h4_font_family: Optional[StrictStr] = Field(default=None, alias="h4FontFamily")
-    h4_font_size: Optional[Any] = Field(default=None, alias="h4FontSize")
+    h4_font_size: Optional[CssLength] = Field(default=None, alias="h4FontSize")
     h4_font_weight: Optional[StrictStr] = Field(default=None, alias="h4FontWeight")
     h4_font_decoration: Optional[StrictStr] = Field(default=None, alias="h4FontDecoration")
     h4_text_transform: Optional[StrictStr] = Field(default=None, alias="h4TextTransform")
-    h4_line_height: Optional[Any] = Field(default=None, alias="h4LineHeight")
-    h4_letter_spacing: Optional[Any] = Field(default=None, alias="h4LetterSpacing")
+    h4_line_height: Optional[CssLength] = Field(default=None, alias="h4LineHeight")
+    h4_letter_spacing: Optional[CssLength] = Field(default=None, alias="h4LetterSpacing")
     h4_color_light: Optional[StrictStr] = Field(default=None, alias="h4ColorLight")
     h4_color_dark: Optional[StrictStr] = Field(default=None, alias="h4ColorDark")
     h5_font_family: Optional[StrictStr] = Field(default=None, alias="h5FontFamily")
-    h5_font_size: Optional[Any] = Field(default=None, alias="h5FontSize")
+    h5_font_size: Optional[CssLength] = Field(default=None, alias="h5FontSize")
     h5_font_weight: Optional[StrictStr] = Field(default=None, alias="h5FontWeight")
     h5_font_decoration: Optional[StrictStr] = Field(default=None, alias="h5FontDecoration")
     h5_text_transform: Optional[StrictStr] = Field(default=None, alias="h5TextTransform")
-    h5_line_height: Optional[Any] = Field(default=None, alias="h5LineHeight")
-    h5_letter_spacing: Optional[Any] = Field(default=None, alias="h5LetterSpacing")
+    h5_line_height: Optional[CssLength] = Field(default=None, alias="h5LineHeight")
+    h5_letter_spacing: Optional[CssLength] = Field(default=None, alias="h5LetterSpacing")
     h5_color_light: Optional[StrictStr] = Field(default=None, alias="h5ColorLight")
     h5_color_dark: Optional[StrictStr] = Field(default=None, alias="h5ColorDark")
     h6_font_family: Optional[StrictStr] = Field(default=None, alias="h6FontFamily")
-    h6_font_size: Optional[Any] = Field(default=None, alias="h6FontSize")
+    h6_font_size: Optional[CssLength] = Field(default=None, alias="h6FontSize")
     h6_font_weight: Optional[StrictStr] = Field(default=None, alias="h6FontWeight")
     h6_font_decoration: Optional[StrictStr] = Field(default=None, alias="h6FontDecoration")
     h6_text_transform: Optional[StrictStr] = Field(default=None, alias="h6TextTransform")
-    h6_line_height: Optional[Any] = Field(default=None, alias="h6LineHeight")
-    h6_letter_spacing: Optional[Any] = Field(default=None, alias="h6LetterSpacing")
+    h6_line_height: Optional[CssLength] = Field(default=None, alias="h6LineHeight")
+    h6_letter_spacing: Optional[CssLength] = Field(default=None, alias="h6LetterSpacing")
     h6_color_light: Optional[StrictStr] = Field(default=None, alias="h6ColorLight")
     h6_color_dark: Optional[StrictStr] = Field(default=None, alias="h6ColorDark")
     navigation_font_family: Optional[StrictStr] = Field(default=None, alias="navigationFontFamily")
-    navigation_font_size: Optional[Any] = Field(default=None, alias="navigationFontSize")
+    navigation_font_size: Optional[CssLength] = Field(default=None, alias="navigationFontSize")
     navigation_font_weight: Optional[StrictStr] = Field(default=None, alias="navigationFontWeight")
     navigation_font_decoration: Optional[StrictStr] = Field(default=None, alias="navigationFontDecoration")
     navigation_text_transform: Optional[StrictStr] = Field(default=None, alias="navigationTextTransform")
-    navigation_line_height: Optional[Any] = Field(default=None, alias="navigationLineHeight")
-    navigation_letter_spacing: Optional[Any] = Field(default=None, alias="navigationLetterSpacing")
+    navigation_line_height: Optional[CssLength] = Field(default=None, alias="navigationLineHeight")
+    navigation_letter_spacing: Optional[CssLength] = Field(default=None, alias="navigationLetterSpacing")
     navigation_color_light: Optional[StrictStr] = Field(default=None, alias="navigationColorLight")
     navigation_color_dark: Optional[StrictStr] = Field(default=None, alias="navigationColorDark")
     sub_navigation_font_family: Optional[StrictStr] = Field(default=None, alias="subNavigationFontFamily")
-    sub_navigation_font_size: Optional[Any] = Field(default=None, alias="subNavigationFontSize")
+    sub_navigation_font_size: Optional[CssLength] = Field(default=None, alias="subNavigationFontSize")
     sub_navigation_font_weight: Optional[StrictStr] = Field(default=None, alias="subNavigationFontWeight")
     sub_navigation_font_decoration: Optional[StrictStr] = Field(default=None, alias="subNavigationFontDecoration")
     sub_navigation_text_transform: Optional[StrictStr] = Field(default=None, alias="subNavigationTextTransform")
-    sub_navigation_line_height: Optional[Any] = Field(default=None, alias="subNavigationLineHeight")
-    sub_navigation_letter_spacing: Optional[Any] = Field(default=None, alias="subNavigationLetterSpacing")
+    sub_navigation_line_height: Optional[CssLength] = Field(default=None, alias="subNavigationLineHeight")
+    sub_navigation_letter_spacing: Optional[CssLength] = Field(default=None, alias="subNavigationLetterSpacing")
     sub_navigation_color_light: Optional[StrictStr] = Field(default=None, alias="subNavigationColorLight")
     sub_navigation_color_dark: Optional[StrictStr] = Field(default=None, alias="subNavigationColorDark")
     body_font_family: Optional[StrictStr] = Field(default=None, alias="bodyFontFamily")
-    body_font_size: Optional[Any] = Field(default=None, alias="bodyFontSize")
+    body_font_size: Optional[CssLength] = Field(default=None, alias="bodyFontSize")
     body_font_weight: Optional[StrictStr] = Field(default=None, alias="bodyFontWeight")
     body_font_decoration: Optional[StrictStr] = Field(default=None, alias="bodyFontDecoration")
     body_text_transform: Optional[StrictStr] = Field(default=None, alias="bodyTextTransform")
-    body_line_height: Optional[Any] = Field(default=None, alias="bodyLineHeight")
-    body_letter_spacing: Optional[Any] = Field(default=None, alias="bodyLetterSpacing")
+    body_line_height: Optional[CssLength] = Field(default=None, alias="bodyLineHeight")
+    body_letter_spacing: Optional[CssLength] = Field(default=None, alias="bodyLetterSpacing")
     body_color_light: Optional[StrictStr] = Field(default=None, alias="bodyColorLight")
     body_color_dark: Optional[StrictStr] = Field(default=None, alias="bodyColorDark")
     hyperlink_font_family: Optional[StrictStr] = Field(default=None, alias="hyperlinkFontFamily")
-    hyperlink_font_size: Optional[Any] = Field(default=None, alias="hyperlinkFontSize")
+    hyperlink_font_size: Optional[CssLength] = Field(default=None, alias="hyperlinkFontSize")
     hyperlink_font_weight: Optional[StrictStr] = Field(default=None, alias="hyperlinkFontWeight")
     hyperlink_font_decoration: Optional[StrictStr] = Field(default=None, alias="hyperlinkFontDecoration")
     hyperlink_text_transform: Optional[StrictStr] = Field(default=None, alias="hyperlinkTextTransform")
-    hyperlink_line_height: Optional[Any] = Field(default=None, alias="hyperlinkLineHeight")
-    hyperlink_letter_spacing: Optional[Any] = Field(default=None, alias="hyperlinkLetterSpacing")
+    hyperlink_line_height: Optional[CssLength] = Field(default=None, alias="hyperlinkLineHeight")
+    hyperlink_letter_spacing: Optional[CssLength] = Field(default=None, alias="hyperlinkLetterSpacing")
     hyperlink_color_light: Optional[StrictStr] = Field(default=None, alias="hyperlinkColorLight")
     hyperlink_color_dark: Optional[StrictStr] = Field(default=None, alias="hyperlinkColorDark")
     zindex: Optional[StrictInt] = None
-    x_large_font_size: Optional[Any] = Field(default=None, alias="xLargeFontSize")
-    x_small_font_size: Optional[Any] = Field(default=None, alias="xSmallFontSize")
+    x_large_font_size: Optional[CssLength] = Field(default=None, alias="xLargeFontSize")
+    x_small_font_size: Optional[CssLength] = Field(default=None, alias="xSmallFontSize")
     __properties: ClassVar[List[str]] = ["hide", "customID", "customClass", "customAnchor", "spacing", "directionLTR", "alignContent", "alignItems", "justifyContent", "alignSelf", "flexWrap", "flexDirection", "overflow", "transformX", "transformY", "topMargin", "bottomMargin", "leftMargin", "rightMargin", "topPadding", "bottomPadding", "leftPadding", "rightPadding", "fullWidthEnabled", "maxWidth", "minWidth", "width", "flex", "minHeight", "maxHeight", "height", "borderRadiusTopLeft", "borderRadiusTopRight", "borderRadiusBottomLeft", "borderRadiusBottomRight", "borderWidthTop", "borderWidthBottom", "borderWidthLeft", "borderWidthRight", "borderColorTop", "borderColorBottom", "borderColorLeft", "borderColorRight", "borderStyleTop", "borderStyleBottom", "borderStyleLeft", "borderStyleRight", "backgroundVideo", "backgroundImage", "backgroundMediaRepeat", "backgroundMediaFit", "backgroundMediaSizeWidth", "backgroundMediaSizeHeight", "backgroundMediaPosition", "backgroundMediaScroll", "backgroundMediaParallax", "backgroundMediaAutoPlay", "backgroundMediaMuted", "backgroundMediaLoop", "backgroundColorOverlayColor", "backgroundColorOverlayOpacity", "backgroundGradientOverlayColors", "backgroundGradientOverlayOpacity", "backgroundGradientOverlayDirection", "backgroundColor", "backgroundColorOffsetBottom", "backgroundColorOffsetLeft", "backgroundColorOffsetRight", "backgroundColorOffsetTop", "backgroundGradientColors", "backgroundGradientOpacity", "backgroundGradientDirection", "animationDelay", "animationDuration", "animationIn", "animationOut", "animationRepeat", "animationDirection", "animationTimingFunction", "animationFillMode", "mediaHover", "mediaAlignment", "mediaFit", "mediaPosition", "enlargeOnClickBorderRadiusTopLeft", "enlargeOnClickBorderRadiusTopRight", "enlargeOnClickBorderRadiusBottomLeft", "enlargeOnClickBorderRadiusBottomRight", "enlargeOnClickBorderWidthTop", "enlargeOnClickBorderWidthBottom", "enlargeOnClickBorderWidthLeft", "enlargeOnClickBorderWidthRight", "enlargeOnClickBorderColorTop", "enlargeOnClickBorderColorBottom", "enlargeOnClickBorderColorLeft", "enlargeOnClickBorderColorRight", "enlargeOnClickBorderStyleTop", "enlargeOnClickBorderStyleBottom", "enlargeOnClickBorderStyleLeft", "enlargeOnClickBorderStyleRight", "enlargeOnClickShadowOffsetX", "enlargeOnClickShadowOffsetY", "enlargeOnClickShadowBlur", "enlargeOnClickShadowColor", "enlargeOnClickShadowSpread", "enlargeOnClickShadowInset", "enlargeOnClickShadowOpacity", "enlargeOnClickScale", "shadowOffsetX", "shadowOffsetY", "shadowBlur", "shadowBorderRadiusTopLeft", "shadowBorderRadiusTopRight", "shadowBorderRadiusBottomLeft", "shadowBorderRadiusBottomRight", "shadowColor", "shadowSpread", "shadowInset", "shadowOpacity", "textGradientOverlayColors", "textGradientOverlayOpacity", "textGradientOverlayDirection", "darkTextEnabled", "textAlign", "transitionScrollSpeed", "autoRotate", "autoRotateInterval", "buttonIcon", "buttonIconPosition", "buttonIconColor", "openInNewWindow", "sidebar", "sidebarPosition", "sidebarAnimation", "sidebarAnimationDuration", "sidebarAnimationTimingFunction", "fontFamily", "fontSize", "fontWeight", "fontDecoration", "fontTextTransform", "fontLineHeight", "fontLetterSpacing", "fontColorLight", "fontColorDark", "xxLargeFontSize", "largeFontSize", "mediumFontSize", "smallFontSize", "h1FontFamily", "h1FontSize", "h1FontWeight", "h1FontDecoration", "h1TextTransform", "h1LineHeight", "h1LetterSpacing", "h1ColorLight", "h1ColorDark", "h2FontFamily", "h2FontSize", "h2FontWeight", "h2FontDecoration", "h2TextTransform", "h2LineHeight", "h2LetterSpacing", "h2ColorLight", "h2ColorDark", "h3FontFamily", "h3FontSize", "h3FontWeight", "h3FontDecoration", "h3TextTransform", "h3LineHeight", "h3LetterSpacing", "h3ColorLight", "h3ColorDark", "h4FontFamily", "h4FontSize", "h4FontWeight", "h4FontDecoration", "h4TextTransform", "h4LineHeight", "h4LetterSpacing", "h4ColorLight", "h4ColorDark", "h5FontFamily", "h5FontSize", "h5FontWeight", "h5FontDecoration", "h5TextTransform", "h5LineHeight", "h5LetterSpacing", "h5ColorLight", "h5ColorDark", "h6FontFamily", "h6FontSize", "h6FontWeight", "h6FontDecoration", "h6TextTransform", "h6LineHeight", "h6LetterSpacing", "h6ColorLight", "h6ColorDark", "navigationFontFamily", "navigationFontSize", "navigationFontWeight", "navigationFontDecoration", "navigationTextTransform", "navigationLineHeight", "navigationLetterSpacing", "navigationColorLight", "navigationColorDark", "subNavigationFontFamily", "subNavigationFontSize", "subNavigationFontWeight", "subNavigationFontDecoration", "subNavigationTextTransform", "subNavigationLineHeight", "subNavigationLetterSpacing", "subNavigationColorLight", "subNavigationColorDark", "bodyFontFamily", "bodyFontSize", "bodyFontWeight", "bodyFontDecoration", "bodyTextTransform", "bodyLineHeight", "bodyLetterSpacing", "bodyColorLight", "bodyColorDark", "hyperlinkFontFamily", "hyperlinkFontSize", "hyperlinkFontWeight", "hyperlinkFontDecoration", "hyperlinkTextTransform", "hyperlinkLineHeight", "hyperlinkLetterSpacing", "hyperlinkColorLight", "hyperlinkColorDark", "zindex", "xLargeFontSize", "xSmallFontSize"]
 
     model_config = ConfigDict(
@@ -310,456 +311,276 @@ class StyleSetDTO(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.spacing is None and "spacing" in self.model_fields_set:
-            _dict['spacing'] = None
-
-        # set to None if transform_x (nullable) is None
-        # and model_fields_set contains the field
-        if self.transform_x is None and "transform_x" in self.model_fields_set:
-            _dict['transformX'] = None
-
-        # set to None if transform_y (nullable) is None
-        # and model_fields_set contains the field
-        if self.transform_y is None and "transform_y" in self.model_fields_set:
-            _dict['transformY'] = None
-
-        # set to None if top_margin (nullable) is None
-        # and model_fields_set contains the field
-        if self.top_margin is None and "top_margin" in self.model_fields_set:
-            _dict['topMargin'] = None
-
-        # set to None if bottom_margin (nullable) is None
-        # and model_fields_set contains the field
-        if self.bottom_margin is None and "bottom_margin" in self.model_fields_set:
-            _dict['bottomMargin'] = None
-
-        # set to None if left_margin (nullable) is None
-        # and model_fields_set contains the field
-        if self.left_margin is None and "left_margin" in self.model_fields_set:
-            _dict['leftMargin'] = None
-
-        # set to None if right_margin (nullable) is None
-        # and model_fields_set contains the field
-        if self.right_margin is None and "right_margin" in self.model_fields_set:
-            _dict['rightMargin'] = None
-
-        # set to None if top_padding (nullable) is None
-        # and model_fields_set contains the field
-        if self.top_padding is None and "top_padding" in self.model_fields_set:
-            _dict['topPadding'] = None
-
-        # set to None if bottom_padding (nullable) is None
-        # and model_fields_set contains the field
-        if self.bottom_padding is None and "bottom_padding" in self.model_fields_set:
-            _dict['bottomPadding'] = None
-
-        # set to None if left_padding (nullable) is None
-        # and model_fields_set contains the field
-        if self.left_padding is None and "left_padding" in self.model_fields_set:
-            _dict['leftPadding'] = None
-
-        # set to None if right_padding (nullable) is None
-        # and model_fields_set contains the field
-        if self.right_padding is None and "right_padding" in self.model_fields_set:
-            _dict['rightPadding'] = None
-
-        # set to None if max_width (nullable) is None
-        # and model_fields_set contains the field
-        if self.max_width is None and "max_width" in self.model_fields_set:
-            _dict['maxWidth'] = None
-
-        # set to None if min_width (nullable) is None
-        # and model_fields_set contains the field
-        if self.min_width is None and "min_width" in self.model_fields_set:
-            _dict['minWidth'] = None
-
-        # set to None if width (nullable) is None
-        # and model_fields_set contains the field
-        if self.width is None and "width" in self.model_fields_set:
-            _dict['width'] = None
-
-        # set to None if min_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.min_height is None and "min_height" in self.model_fields_set:
-            _dict['minHeight'] = None
-
-        # set to None if max_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.max_height is None and "max_height" in self.model_fields_set:
-            _dict['maxHeight'] = None
-
-        # set to None if height (nullable) is None
-        # and model_fields_set contains the field
-        if self.height is None and "height" in self.model_fields_set:
-            _dict['height'] = None
-
-        # set to None if border_radius_top_left (nullable) is None
-        # and model_fields_set contains the field
-        if self.border_radius_top_left is None and "border_radius_top_left" in self.model_fields_set:
-            _dict['borderRadiusTopLeft'] = None
-
-        # set to None if border_radius_top_right (nullable) is None
-        # and model_fields_set contains the field
-        if self.border_radius_top_right is None and "border_radius_top_right" in self.model_fields_set:
-            _dict['borderRadiusTopRight'] = None
-
-        # set to None if border_radius_bottom_left (nullable) is None
-        # and model_fields_set contains the field
-        if self.border_radius_bottom_left is None and "border_radius_bottom_left" in self.model_fields_set:
-            _dict['borderRadiusBottomLeft'] = None
-
-        # set to None if border_radius_bottom_right (nullable) is None
-        # and model_fields_set contains the field
-        if self.border_radius_bottom_right is None and "border_radius_bottom_right" in self.model_fields_set:
-            _dict['borderRadiusBottomRight'] = None
-
-        # set to None if border_width_top (nullable) is None
-        # and model_fields_set contains the field
-        if self.border_width_top is None and "border_width_top" in self.model_fields_set:
-            _dict['borderWidthTop'] = None
-
-        # set to None if border_width_bottom (nullable) is None
-        # and model_fields_set contains the field
-        if self.border_width_bottom is None and "border_width_bottom" in self.model_fields_set:
-            _dict['borderWidthBottom'] = None
-
-        # set to None if border_width_left (nullable) is None
-        # and model_fields_set contains the field
-        if self.border_width_left is None and "border_width_left" in self.model_fields_set:
-            _dict['borderWidthLeft'] = None
-
-        # set to None if border_width_right (nullable) is None
-        # and model_fields_set contains the field
-        if self.border_width_right is None and "border_width_right" in self.model_fields_set:
-            _dict['borderWidthRight'] = None
-
-        # set to None if background_media_size_width (nullable) is None
-        # and model_fields_set contains the field
-        if self.background_media_size_width is None and "background_media_size_width" in self.model_fields_set:
-            _dict['backgroundMediaSizeWidth'] = None
-
-        # set to None if background_media_size_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.background_media_size_height is None and "background_media_size_height" in self.model_fields_set:
-            _dict['backgroundMediaSizeHeight'] = None
-
-        # set to None if background_color_offset_bottom (nullable) is None
-        # and model_fields_set contains the field
-        if self.background_color_offset_bottom is None and "background_color_offset_bottom" in self.model_fields_set:
-            _dict['backgroundColorOffsetBottom'] = None
-
-        # set to None if background_color_offset_left (nullable) is None
-        # and model_fields_set contains the field
-        if self.background_color_offset_left is None and "background_color_offset_left" in self.model_fields_set:
-            _dict['backgroundColorOffsetLeft'] = None
-
-        # set to None if background_color_offset_right (nullable) is None
-        # and model_fields_set contains the field
-        if self.background_color_offset_right is None and "background_color_offset_right" in self.model_fields_set:
-            _dict['backgroundColorOffsetRight'] = None
-
-        # set to None if background_color_offset_top (nullable) is None
-        # and model_fields_set contains the field
-        if self.background_color_offset_top is None and "background_color_offset_top" in self.model_fields_set:
-            _dict['backgroundColorOffsetTop'] = None
-
-        # set to None if enlarge_on_click_border_radius_top_left (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_border_radius_top_left is None and "enlarge_on_click_border_radius_top_left" in self.model_fields_set:
-            _dict['enlargeOnClickBorderRadiusTopLeft'] = None
-
-        # set to None if enlarge_on_click_border_radius_top_right (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_border_radius_top_right is None and "enlarge_on_click_border_radius_top_right" in self.model_fields_set:
-            _dict['enlargeOnClickBorderRadiusTopRight'] = None
-
-        # set to None if enlarge_on_click_border_radius_bottom_left (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_border_radius_bottom_left is None and "enlarge_on_click_border_radius_bottom_left" in self.model_fields_set:
-            _dict['enlargeOnClickBorderRadiusBottomLeft'] = None
-
-        # set to None if enlarge_on_click_border_radius_bottom_right (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_border_radius_bottom_right is None and "enlarge_on_click_border_radius_bottom_right" in self.model_fields_set:
-            _dict['enlargeOnClickBorderRadiusBottomRight'] = None
-
-        # set to None if enlarge_on_click_border_width_top (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_border_width_top is None and "enlarge_on_click_border_width_top" in self.model_fields_set:
-            _dict['enlargeOnClickBorderWidthTop'] = None
-
-        # set to None if enlarge_on_click_border_width_bottom (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_border_width_bottom is None and "enlarge_on_click_border_width_bottom" in self.model_fields_set:
-            _dict['enlargeOnClickBorderWidthBottom'] = None
-
-        # set to None if enlarge_on_click_border_width_left (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_border_width_left is None and "enlarge_on_click_border_width_left" in self.model_fields_set:
-            _dict['enlargeOnClickBorderWidthLeft'] = None
-
-        # set to None if enlarge_on_click_border_width_right (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_border_width_right is None and "enlarge_on_click_border_width_right" in self.model_fields_set:
-            _dict['enlargeOnClickBorderWidthRight'] = None
-
-        # set to None if enlarge_on_click_shadow_offset_x (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_shadow_offset_x is None and "enlarge_on_click_shadow_offset_x" in self.model_fields_set:
-            _dict['enlargeOnClickShadowOffsetX'] = None
-
-        # set to None if enlarge_on_click_shadow_offset_y (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_shadow_offset_y is None and "enlarge_on_click_shadow_offset_y" in self.model_fields_set:
-            _dict['enlargeOnClickShadowOffsetY'] = None
-
-        # set to None if enlarge_on_click_shadow_blur (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_shadow_blur is None and "enlarge_on_click_shadow_blur" in self.model_fields_set:
-            _dict['enlargeOnClickShadowBlur'] = None
-
-        # set to None if enlarge_on_click_shadow_spread (nullable) is None
-        # and model_fields_set contains the field
-        if self.enlarge_on_click_shadow_spread is None and "enlarge_on_click_shadow_spread" in self.model_fields_set:
-            _dict['enlargeOnClickShadowSpread'] = None
-
-        # set to None if shadow_offset_x (nullable) is None
-        # and model_fields_set contains the field
-        if self.shadow_offset_x is None and "shadow_offset_x" in self.model_fields_set:
-            _dict['shadowOffsetX'] = None
-
-        # set to None if shadow_offset_y (nullable) is None
-        # and model_fields_set contains the field
-        if self.shadow_offset_y is None and "shadow_offset_y" in self.model_fields_set:
-            _dict['shadowOffsetY'] = None
-
-        # set to None if shadow_blur (nullable) is None
-        # and model_fields_set contains the field
-        if self.shadow_blur is None and "shadow_blur" in self.model_fields_set:
-            _dict['shadowBlur'] = None
-
-        # set to None if shadow_border_radius_top_left (nullable) is None
-        # and model_fields_set contains the field
-        if self.shadow_border_radius_top_left is None and "shadow_border_radius_top_left" in self.model_fields_set:
-            _dict['shadowBorderRadiusTopLeft'] = None
-
-        # set to None if shadow_border_radius_top_right (nullable) is None
-        # and model_fields_set contains the field
-        if self.shadow_border_radius_top_right is None and "shadow_border_radius_top_right" in self.model_fields_set:
-            _dict['shadowBorderRadiusTopRight'] = None
-
-        # set to None if shadow_border_radius_bottom_left (nullable) is None
-        # and model_fields_set contains the field
-        if self.shadow_border_radius_bottom_left is None and "shadow_border_radius_bottom_left" in self.model_fields_set:
-            _dict['shadowBorderRadiusBottomLeft'] = None
-
-        # set to None if shadow_border_radius_bottom_right (nullable) is None
-        # and model_fields_set contains the field
-        if self.shadow_border_radius_bottom_right is None and "shadow_border_radius_bottom_right" in self.model_fields_set:
-            _dict['shadowBorderRadiusBottomRight'] = None
-
-        # set to None if shadow_spread (nullable) is None
-        # and model_fields_set contains the field
-        if self.shadow_spread is None and "shadow_spread" in self.model_fields_set:
-            _dict['shadowSpread'] = None
-
-        # set to None if font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.font_size is None and "font_size" in self.model_fields_set:
-            _dict['fontSize'] = None
-
-        # set to None if font_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.font_line_height is None and "font_line_height" in self.model_fields_set:
-            _dict['fontLineHeight'] = None
-
-        # set to None if font_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.font_letter_spacing is None and "font_letter_spacing" in self.model_fields_set:
-            _dict['fontLetterSpacing'] = None
-
-        # set to None if xx_large_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.xx_large_font_size is None and "xx_large_font_size" in self.model_fields_set:
-            _dict['xxLargeFontSize'] = None
-
-        # set to None if large_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.large_font_size is None and "large_font_size" in self.model_fields_set:
-            _dict['largeFontSize'] = None
-
-        # set to None if medium_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.medium_font_size is None and "medium_font_size" in self.model_fields_set:
-            _dict['mediumFontSize'] = None
-
-        # set to None if small_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.small_font_size is None and "small_font_size" in self.model_fields_set:
-            _dict['smallFontSize'] = None
-
-        # set to None if h1_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.h1_font_size is None and "h1_font_size" in self.model_fields_set:
-            _dict['h1FontSize'] = None
-
-        # set to None if h1_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.h1_line_height is None and "h1_line_height" in self.model_fields_set:
-            _dict['h1LineHeight'] = None
-
-        # set to None if h1_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.h1_letter_spacing is None and "h1_letter_spacing" in self.model_fields_set:
-            _dict['h1LetterSpacing'] = None
-
-        # set to None if h2_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.h2_font_size is None and "h2_font_size" in self.model_fields_set:
-            _dict['h2FontSize'] = None
-
-        # set to None if h2_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.h2_line_height is None and "h2_line_height" in self.model_fields_set:
-            _dict['h2LineHeight'] = None
-
-        # set to None if h2_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.h2_letter_spacing is None and "h2_letter_spacing" in self.model_fields_set:
-            _dict['h2LetterSpacing'] = None
-
-        # set to None if h3_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.h3_font_size is None and "h3_font_size" in self.model_fields_set:
-            _dict['h3FontSize'] = None
-
-        # set to None if h3_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.h3_line_height is None and "h3_line_height" in self.model_fields_set:
-            _dict['h3LineHeight'] = None
-
-        # set to None if h3_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.h3_letter_spacing is None and "h3_letter_spacing" in self.model_fields_set:
-            _dict['h3LetterSpacing'] = None
-
-        # set to None if h4_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.h4_font_size is None and "h4_font_size" in self.model_fields_set:
-            _dict['h4FontSize'] = None
-
-        # set to None if h4_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.h4_line_height is None and "h4_line_height" in self.model_fields_set:
-            _dict['h4LineHeight'] = None
-
-        # set to None if h4_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.h4_letter_spacing is None and "h4_letter_spacing" in self.model_fields_set:
-            _dict['h4LetterSpacing'] = None
-
-        # set to None if h5_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.h5_font_size is None and "h5_font_size" in self.model_fields_set:
-            _dict['h5FontSize'] = None
-
-        # set to None if h5_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.h5_line_height is None and "h5_line_height" in self.model_fields_set:
-            _dict['h5LineHeight'] = None
-
-        # set to None if h5_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.h5_letter_spacing is None and "h5_letter_spacing" in self.model_fields_set:
-            _dict['h5LetterSpacing'] = None
-
-        # set to None if h6_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.h6_font_size is None and "h6_font_size" in self.model_fields_set:
-            _dict['h6FontSize'] = None
-
-        # set to None if h6_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.h6_line_height is None and "h6_line_height" in self.model_fields_set:
-            _dict['h6LineHeight'] = None
-
-        # set to None if h6_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.h6_letter_spacing is None and "h6_letter_spacing" in self.model_fields_set:
-            _dict['h6LetterSpacing'] = None
-
-        # set to None if navigation_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.navigation_font_size is None and "navigation_font_size" in self.model_fields_set:
-            _dict['navigationFontSize'] = None
-
-        # set to None if navigation_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.navigation_line_height is None and "navigation_line_height" in self.model_fields_set:
-            _dict['navigationLineHeight'] = None
-
-        # set to None if navigation_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.navigation_letter_spacing is None and "navigation_letter_spacing" in self.model_fields_set:
-            _dict['navigationLetterSpacing'] = None
-
-        # set to None if sub_navigation_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.sub_navigation_font_size is None and "sub_navigation_font_size" in self.model_fields_set:
-            _dict['subNavigationFontSize'] = None
-
-        # set to None if sub_navigation_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.sub_navigation_line_height is None and "sub_navigation_line_height" in self.model_fields_set:
-            _dict['subNavigationLineHeight'] = None
-
-        # set to None if sub_navigation_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.sub_navigation_letter_spacing is None and "sub_navigation_letter_spacing" in self.model_fields_set:
-            _dict['subNavigationLetterSpacing'] = None
-
-        # set to None if body_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.body_font_size is None and "body_font_size" in self.model_fields_set:
-            _dict['bodyFontSize'] = None
-
-        # set to None if body_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.body_line_height is None and "body_line_height" in self.model_fields_set:
-            _dict['bodyLineHeight'] = None
-
-        # set to None if body_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.body_letter_spacing is None and "body_letter_spacing" in self.model_fields_set:
-            _dict['bodyLetterSpacing'] = None
-
-        # set to None if hyperlink_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.hyperlink_font_size is None and "hyperlink_font_size" in self.model_fields_set:
-            _dict['hyperlinkFontSize'] = None
-
-        # set to None if hyperlink_line_height (nullable) is None
-        # and model_fields_set contains the field
-        if self.hyperlink_line_height is None and "hyperlink_line_height" in self.model_fields_set:
-            _dict['hyperlinkLineHeight'] = None
-
-        # set to None if hyperlink_letter_spacing (nullable) is None
-        # and model_fields_set contains the field
-        if self.hyperlink_letter_spacing is None and "hyperlink_letter_spacing" in self.model_fields_set:
-            _dict['hyperlinkLetterSpacing'] = None
-
-        # set to None if x_large_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.x_large_font_size is None and "x_large_font_size" in self.model_fields_set:
-            _dict['xLargeFontSize'] = None
-
-        # set to None if x_small_font_size (nullable) is None
-        # and model_fields_set contains the field
-        if self.x_small_font_size is None and "x_small_font_size" in self.model_fields_set:
-            _dict['xSmallFontSize'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of spacing
+        if self.spacing:
+            _dict['spacing'] = self.spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of transform_x
+        if self.transform_x:
+            _dict['transformX'] = self.transform_x.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of transform_y
+        if self.transform_y:
+            _dict['transformY'] = self.transform_y.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of top_margin
+        if self.top_margin:
+            _dict['topMargin'] = self.top_margin.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of bottom_margin
+        if self.bottom_margin:
+            _dict['bottomMargin'] = self.bottom_margin.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of left_margin
+        if self.left_margin:
+            _dict['leftMargin'] = self.left_margin.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of right_margin
+        if self.right_margin:
+            _dict['rightMargin'] = self.right_margin.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of top_padding
+        if self.top_padding:
+            _dict['topPadding'] = self.top_padding.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of bottom_padding
+        if self.bottom_padding:
+            _dict['bottomPadding'] = self.bottom_padding.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of left_padding
+        if self.left_padding:
+            _dict['leftPadding'] = self.left_padding.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of right_padding
+        if self.right_padding:
+            _dict['rightPadding'] = self.right_padding.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of max_width
+        if self.max_width:
+            _dict['maxWidth'] = self.max_width.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of min_width
+        if self.min_width:
+            _dict['minWidth'] = self.min_width.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of width
+        if self.width:
+            _dict['width'] = self.width.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of min_height
+        if self.min_height:
+            _dict['minHeight'] = self.min_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of max_height
+        if self.max_height:
+            _dict['maxHeight'] = self.max_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of height
+        if self.height:
+            _dict['height'] = self.height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of border_radius_top_left
+        if self.border_radius_top_left:
+            _dict['borderRadiusTopLeft'] = self.border_radius_top_left.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of border_radius_top_right
+        if self.border_radius_top_right:
+            _dict['borderRadiusTopRight'] = self.border_radius_top_right.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of border_radius_bottom_left
+        if self.border_radius_bottom_left:
+            _dict['borderRadiusBottomLeft'] = self.border_radius_bottom_left.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of border_radius_bottom_right
+        if self.border_radius_bottom_right:
+            _dict['borderRadiusBottomRight'] = self.border_radius_bottom_right.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of border_width_top
+        if self.border_width_top:
+            _dict['borderWidthTop'] = self.border_width_top.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of border_width_bottom
+        if self.border_width_bottom:
+            _dict['borderWidthBottom'] = self.border_width_bottom.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of border_width_left
+        if self.border_width_left:
+            _dict['borderWidthLeft'] = self.border_width_left.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of border_width_right
+        if self.border_width_right:
+            _dict['borderWidthRight'] = self.border_width_right.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of background_media_size_width
+        if self.background_media_size_width:
+            _dict['backgroundMediaSizeWidth'] = self.background_media_size_width.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of background_media_size_height
+        if self.background_media_size_height:
+            _dict['backgroundMediaSizeHeight'] = self.background_media_size_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of background_color_offset_bottom
+        if self.background_color_offset_bottom:
+            _dict['backgroundColorOffsetBottom'] = self.background_color_offset_bottom.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of background_color_offset_left
+        if self.background_color_offset_left:
+            _dict['backgroundColorOffsetLeft'] = self.background_color_offset_left.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of background_color_offset_right
+        if self.background_color_offset_right:
+            _dict['backgroundColorOffsetRight'] = self.background_color_offset_right.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of background_color_offset_top
+        if self.background_color_offset_top:
+            _dict['backgroundColorOffsetTop'] = self.background_color_offset_top.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_border_radius_top_left
+        if self.enlarge_on_click_border_radius_top_left:
+            _dict['enlargeOnClickBorderRadiusTopLeft'] = self.enlarge_on_click_border_radius_top_left.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_border_radius_top_right
+        if self.enlarge_on_click_border_radius_top_right:
+            _dict['enlargeOnClickBorderRadiusTopRight'] = self.enlarge_on_click_border_radius_top_right.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_border_radius_bottom_left
+        if self.enlarge_on_click_border_radius_bottom_left:
+            _dict['enlargeOnClickBorderRadiusBottomLeft'] = self.enlarge_on_click_border_radius_bottom_left.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_border_radius_bottom_right
+        if self.enlarge_on_click_border_radius_bottom_right:
+            _dict['enlargeOnClickBorderRadiusBottomRight'] = self.enlarge_on_click_border_radius_bottom_right.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_border_width_top
+        if self.enlarge_on_click_border_width_top:
+            _dict['enlargeOnClickBorderWidthTop'] = self.enlarge_on_click_border_width_top.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_border_width_bottom
+        if self.enlarge_on_click_border_width_bottom:
+            _dict['enlargeOnClickBorderWidthBottom'] = self.enlarge_on_click_border_width_bottom.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_border_width_left
+        if self.enlarge_on_click_border_width_left:
+            _dict['enlargeOnClickBorderWidthLeft'] = self.enlarge_on_click_border_width_left.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_border_width_right
+        if self.enlarge_on_click_border_width_right:
+            _dict['enlargeOnClickBorderWidthRight'] = self.enlarge_on_click_border_width_right.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_shadow_offset_x
+        if self.enlarge_on_click_shadow_offset_x:
+            _dict['enlargeOnClickShadowOffsetX'] = self.enlarge_on_click_shadow_offset_x.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_shadow_offset_y
+        if self.enlarge_on_click_shadow_offset_y:
+            _dict['enlargeOnClickShadowOffsetY'] = self.enlarge_on_click_shadow_offset_y.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_shadow_blur
+        if self.enlarge_on_click_shadow_blur:
+            _dict['enlargeOnClickShadowBlur'] = self.enlarge_on_click_shadow_blur.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of enlarge_on_click_shadow_spread
+        if self.enlarge_on_click_shadow_spread:
+            _dict['enlargeOnClickShadowSpread'] = self.enlarge_on_click_shadow_spread.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shadow_offset_x
+        if self.shadow_offset_x:
+            _dict['shadowOffsetX'] = self.shadow_offset_x.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shadow_offset_y
+        if self.shadow_offset_y:
+            _dict['shadowOffsetY'] = self.shadow_offset_y.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shadow_blur
+        if self.shadow_blur:
+            _dict['shadowBlur'] = self.shadow_blur.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shadow_border_radius_top_left
+        if self.shadow_border_radius_top_left:
+            _dict['shadowBorderRadiusTopLeft'] = self.shadow_border_radius_top_left.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shadow_border_radius_top_right
+        if self.shadow_border_radius_top_right:
+            _dict['shadowBorderRadiusTopRight'] = self.shadow_border_radius_top_right.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shadow_border_radius_bottom_left
+        if self.shadow_border_radius_bottom_left:
+            _dict['shadowBorderRadiusBottomLeft'] = self.shadow_border_radius_bottom_left.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shadow_border_radius_bottom_right
+        if self.shadow_border_radius_bottom_right:
+            _dict['shadowBorderRadiusBottomRight'] = self.shadow_border_radius_bottom_right.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of shadow_spread
+        if self.shadow_spread:
+            _dict['shadowSpread'] = self.shadow_spread.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of font_size
+        if self.font_size:
+            _dict['fontSize'] = self.font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of font_line_height
+        if self.font_line_height:
+            _dict['fontLineHeight'] = self.font_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of font_letter_spacing
+        if self.font_letter_spacing:
+            _dict['fontLetterSpacing'] = self.font_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of xx_large_font_size
+        if self.xx_large_font_size:
+            _dict['xxLargeFontSize'] = self.xx_large_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of large_font_size
+        if self.large_font_size:
+            _dict['largeFontSize'] = self.large_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of medium_font_size
+        if self.medium_font_size:
+            _dict['mediumFontSize'] = self.medium_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of small_font_size
+        if self.small_font_size:
+            _dict['smallFontSize'] = self.small_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h1_font_size
+        if self.h1_font_size:
+            _dict['h1FontSize'] = self.h1_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h1_line_height
+        if self.h1_line_height:
+            _dict['h1LineHeight'] = self.h1_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h1_letter_spacing
+        if self.h1_letter_spacing:
+            _dict['h1LetterSpacing'] = self.h1_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h2_font_size
+        if self.h2_font_size:
+            _dict['h2FontSize'] = self.h2_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h2_line_height
+        if self.h2_line_height:
+            _dict['h2LineHeight'] = self.h2_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h2_letter_spacing
+        if self.h2_letter_spacing:
+            _dict['h2LetterSpacing'] = self.h2_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h3_font_size
+        if self.h3_font_size:
+            _dict['h3FontSize'] = self.h3_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h3_line_height
+        if self.h3_line_height:
+            _dict['h3LineHeight'] = self.h3_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h3_letter_spacing
+        if self.h3_letter_spacing:
+            _dict['h3LetterSpacing'] = self.h3_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h4_font_size
+        if self.h4_font_size:
+            _dict['h4FontSize'] = self.h4_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h4_line_height
+        if self.h4_line_height:
+            _dict['h4LineHeight'] = self.h4_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h4_letter_spacing
+        if self.h4_letter_spacing:
+            _dict['h4LetterSpacing'] = self.h4_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h5_font_size
+        if self.h5_font_size:
+            _dict['h5FontSize'] = self.h5_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h5_line_height
+        if self.h5_line_height:
+            _dict['h5LineHeight'] = self.h5_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h5_letter_spacing
+        if self.h5_letter_spacing:
+            _dict['h5LetterSpacing'] = self.h5_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h6_font_size
+        if self.h6_font_size:
+            _dict['h6FontSize'] = self.h6_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h6_line_height
+        if self.h6_line_height:
+            _dict['h6LineHeight'] = self.h6_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of h6_letter_spacing
+        if self.h6_letter_spacing:
+            _dict['h6LetterSpacing'] = self.h6_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of navigation_font_size
+        if self.navigation_font_size:
+            _dict['navigationFontSize'] = self.navigation_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of navigation_line_height
+        if self.navigation_line_height:
+            _dict['navigationLineHeight'] = self.navigation_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of navigation_letter_spacing
+        if self.navigation_letter_spacing:
+            _dict['navigationLetterSpacing'] = self.navigation_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sub_navigation_font_size
+        if self.sub_navigation_font_size:
+            _dict['subNavigationFontSize'] = self.sub_navigation_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sub_navigation_line_height
+        if self.sub_navigation_line_height:
+            _dict['subNavigationLineHeight'] = self.sub_navigation_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sub_navigation_letter_spacing
+        if self.sub_navigation_letter_spacing:
+            _dict['subNavigationLetterSpacing'] = self.sub_navigation_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of body_font_size
+        if self.body_font_size:
+            _dict['bodyFontSize'] = self.body_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of body_line_height
+        if self.body_line_height:
+            _dict['bodyLineHeight'] = self.body_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of body_letter_spacing
+        if self.body_letter_spacing:
+            _dict['bodyLetterSpacing'] = self.body_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of hyperlink_font_size
+        if self.hyperlink_font_size:
+            _dict['hyperlinkFontSize'] = self.hyperlink_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of hyperlink_line_height
+        if self.hyperlink_line_height:
+            _dict['hyperlinkLineHeight'] = self.hyperlink_line_height.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of hyperlink_letter_spacing
+        if self.hyperlink_letter_spacing:
+            _dict['hyperlinkLetterSpacing'] = self.hyperlink_letter_spacing.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of x_large_font_size
+        if self.x_large_font_size:
+            _dict['xLargeFontSize'] = self.x_large_font_size.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of x_small_font_size
+        if self.x_small_font_size:
+            _dict['xSmallFontSize'] = self.x_small_font_size.to_dict()
         return _dict
 
     @classmethod
@@ -776,7 +597,7 @@ class StyleSetDTO(BaseModel):
             "customID": obj.get("customID"),
             "customClass": obj.get("customClass"),
             "customAnchor": obj.get("customAnchor"),
-            "spacing": obj.get("spacing"),
+            "spacing": CssLength.from_dict(obj["spacing"]) if obj.get("spacing") is not None else None,
             "directionLTR": obj.get("directionLTR"),
             "alignContent": obj.get("alignContent"),
             "alignItems": obj.get("alignItems"),
@@ -785,32 +606,32 @@ class StyleSetDTO(BaseModel):
             "flexWrap": obj.get("flexWrap"),
             "flexDirection": obj.get("flexDirection"),
             "overflow": obj.get("overflow"),
-            "transformX": obj.get("transformX"),
-            "transformY": obj.get("transformY"),
-            "topMargin": obj.get("topMargin"),
-            "bottomMargin": obj.get("bottomMargin"),
-            "leftMargin": obj.get("leftMargin"),
-            "rightMargin": obj.get("rightMargin"),
-            "topPadding": obj.get("topPadding"),
-            "bottomPadding": obj.get("bottomPadding"),
-            "leftPadding": obj.get("leftPadding"),
-            "rightPadding": obj.get("rightPadding"),
+            "transformX": CssLength.from_dict(obj["transformX"]) if obj.get("transformX") is not None else None,
+            "transformY": CssLength.from_dict(obj["transformY"]) if obj.get("transformY") is not None else None,
+            "topMargin": CssLength.from_dict(obj["topMargin"]) if obj.get("topMargin") is not None else None,
+            "bottomMargin": CssLength.from_dict(obj["bottomMargin"]) if obj.get("bottomMargin") is not None else None,
+            "leftMargin": CssLength.from_dict(obj["leftMargin"]) if obj.get("leftMargin") is not None else None,
+            "rightMargin": CssLength.from_dict(obj["rightMargin"]) if obj.get("rightMargin") is not None else None,
+            "topPadding": CssLength.from_dict(obj["topPadding"]) if obj.get("topPadding") is not None else None,
+            "bottomPadding": CssLength.from_dict(obj["bottomPadding"]) if obj.get("bottomPadding") is not None else None,
+            "leftPadding": CssLength.from_dict(obj["leftPadding"]) if obj.get("leftPadding") is not None else None,
+            "rightPadding": CssLength.from_dict(obj["rightPadding"]) if obj.get("rightPadding") is not None else None,
             "fullWidthEnabled": obj.get("fullWidthEnabled"),
-            "maxWidth": obj.get("maxWidth"),
-            "minWidth": obj.get("minWidth"),
-            "width": obj.get("width"),
+            "maxWidth": CssLength.from_dict(obj["maxWidth"]) if obj.get("maxWidth") is not None else None,
+            "minWidth": CssLength.from_dict(obj["minWidth"]) if obj.get("minWidth") is not None else None,
+            "width": CssLength.from_dict(obj["width"]) if obj.get("width") is not None else None,
             "flex": obj.get("flex"),
-            "minHeight": obj.get("minHeight"),
-            "maxHeight": obj.get("maxHeight"),
-            "height": obj.get("height"),
-            "borderRadiusTopLeft": obj.get("borderRadiusTopLeft"),
-            "borderRadiusTopRight": obj.get("borderRadiusTopRight"),
-            "borderRadiusBottomLeft": obj.get("borderRadiusBottomLeft"),
-            "borderRadiusBottomRight": obj.get("borderRadiusBottomRight"),
-            "borderWidthTop": obj.get("borderWidthTop"),
-            "borderWidthBottom": obj.get("borderWidthBottom"),
-            "borderWidthLeft": obj.get("borderWidthLeft"),
-            "borderWidthRight": obj.get("borderWidthRight"),
+            "minHeight": CssLength.from_dict(obj["minHeight"]) if obj.get("minHeight") is not None else None,
+            "maxHeight": CssLength.from_dict(obj["maxHeight"]) if obj.get("maxHeight") is not None else None,
+            "height": CssLength.from_dict(obj["height"]) if obj.get("height") is not None else None,
+            "borderRadiusTopLeft": CssLength.from_dict(obj["borderRadiusTopLeft"]) if obj.get("borderRadiusTopLeft") is not None else None,
+            "borderRadiusTopRight": CssLength.from_dict(obj["borderRadiusTopRight"]) if obj.get("borderRadiusTopRight") is not None else None,
+            "borderRadiusBottomLeft": CssLength.from_dict(obj["borderRadiusBottomLeft"]) if obj.get("borderRadiusBottomLeft") is not None else None,
+            "borderRadiusBottomRight": CssLength.from_dict(obj["borderRadiusBottomRight"]) if obj.get("borderRadiusBottomRight") is not None else None,
+            "borderWidthTop": CssLength.from_dict(obj["borderWidthTop"]) if obj.get("borderWidthTop") is not None else None,
+            "borderWidthBottom": CssLength.from_dict(obj["borderWidthBottom"]) if obj.get("borderWidthBottom") is not None else None,
+            "borderWidthLeft": CssLength.from_dict(obj["borderWidthLeft"]) if obj.get("borderWidthLeft") is not None else None,
+            "borderWidthRight": CssLength.from_dict(obj["borderWidthRight"]) if obj.get("borderWidthRight") is not None else None,
             "borderColorTop": obj.get("borderColorTop"),
             "borderColorBottom": obj.get("borderColorBottom"),
             "borderColorLeft": obj.get("borderColorLeft"),
@@ -823,8 +644,8 @@ class StyleSetDTO(BaseModel):
             "backgroundImage": obj.get("backgroundImage"),
             "backgroundMediaRepeat": obj.get("backgroundMediaRepeat"),
             "backgroundMediaFit": obj.get("backgroundMediaFit"),
-            "backgroundMediaSizeWidth": obj.get("backgroundMediaSizeWidth"),
-            "backgroundMediaSizeHeight": obj.get("backgroundMediaSizeHeight"),
+            "backgroundMediaSizeWidth": CssLength.from_dict(obj["backgroundMediaSizeWidth"]) if obj.get("backgroundMediaSizeWidth") is not None else None,
+            "backgroundMediaSizeHeight": CssLength.from_dict(obj["backgroundMediaSizeHeight"]) if obj.get("backgroundMediaSizeHeight") is not None else None,
             "backgroundMediaPosition": obj.get("backgroundMediaPosition"),
             "backgroundMediaScroll": obj.get("backgroundMediaScroll"),
             "backgroundMediaParallax": obj.get("backgroundMediaParallax"),
@@ -837,10 +658,10 @@ class StyleSetDTO(BaseModel):
             "backgroundGradientOverlayOpacity": obj.get("backgroundGradientOverlayOpacity"),
             "backgroundGradientOverlayDirection": obj.get("backgroundGradientOverlayDirection"),
             "backgroundColor": obj.get("backgroundColor"),
-            "backgroundColorOffsetBottom": obj.get("backgroundColorOffsetBottom"),
-            "backgroundColorOffsetLeft": obj.get("backgroundColorOffsetLeft"),
-            "backgroundColorOffsetRight": obj.get("backgroundColorOffsetRight"),
-            "backgroundColorOffsetTop": obj.get("backgroundColorOffsetTop"),
+            "backgroundColorOffsetBottom": CssLength.from_dict(obj["backgroundColorOffsetBottom"]) if obj.get("backgroundColorOffsetBottom") is not None else None,
+            "backgroundColorOffsetLeft": CssLength.from_dict(obj["backgroundColorOffsetLeft"]) if obj.get("backgroundColorOffsetLeft") is not None else None,
+            "backgroundColorOffsetRight": CssLength.from_dict(obj["backgroundColorOffsetRight"]) if obj.get("backgroundColorOffsetRight") is not None else None,
+            "backgroundColorOffsetTop": CssLength.from_dict(obj["backgroundColorOffsetTop"]) if obj.get("backgroundColorOffsetTop") is not None else None,
             "backgroundGradientColors": obj.get("backgroundGradientColors"),
             "backgroundGradientOpacity": obj.get("backgroundGradientOpacity"),
             "backgroundGradientDirection": obj.get("backgroundGradientDirection"),
@@ -856,14 +677,14 @@ class StyleSetDTO(BaseModel):
             "mediaAlignment": obj.get("mediaAlignment"),
             "mediaFit": obj.get("mediaFit"),
             "mediaPosition": obj.get("mediaPosition"),
-            "enlargeOnClickBorderRadiusTopLeft": obj.get("enlargeOnClickBorderRadiusTopLeft"),
-            "enlargeOnClickBorderRadiusTopRight": obj.get("enlargeOnClickBorderRadiusTopRight"),
-            "enlargeOnClickBorderRadiusBottomLeft": obj.get("enlargeOnClickBorderRadiusBottomLeft"),
-            "enlargeOnClickBorderRadiusBottomRight": obj.get("enlargeOnClickBorderRadiusBottomRight"),
-            "enlargeOnClickBorderWidthTop": obj.get("enlargeOnClickBorderWidthTop"),
-            "enlargeOnClickBorderWidthBottom": obj.get("enlargeOnClickBorderWidthBottom"),
-            "enlargeOnClickBorderWidthLeft": obj.get("enlargeOnClickBorderWidthLeft"),
-            "enlargeOnClickBorderWidthRight": obj.get("enlargeOnClickBorderWidthRight"),
+            "enlargeOnClickBorderRadiusTopLeft": CssLength.from_dict(obj["enlargeOnClickBorderRadiusTopLeft"]) if obj.get("enlargeOnClickBorderRadiusTopLeft") is not None else None,
+            "enlargeOnClickBorderRadiusTopRight": CssLength.from_dict(obj["enlargeOnClickBorderRadiusTopRight"]) if obj.get("enlargeOnClickBorderRadiusTopRight") is not None else None,
+            "enlargeOnClickBorderRadiusBottomLeft": CssLength.from_dict(obj["enlargeOnClickBorderRadiusBottomLeft"]) if obj.get("enlargeOnClickBorderRadiusBottomLeft") is not None else None,
+            "enlargeOnClickBorderRadiusBottomRight": CssLength.from_dict(obj["enlargeOnClickBorderRadiusBottomRight"]) if obj.get("enlargeOnClickBorderRadiusBottomRight") is not None else None,
+            "enlargeOnClickBorderWidthTop": CssLength.from_dict(obj["enlargeOnClickBorderWidthTop"]) if obj.get("enlargeOnClickBorderWidthTop") is not None else None,
+            "enlargeOnClickBorderWidthBottom": CssLength.from_dict(obj["enlargeOnClickBorderWidthBottom"]) if obj.get("enlargeOnClickBorderWidthBottom") is not None else None,
+            "enlargeOnClickBorderWidthLeft": CssLength.from_dict(obj["enlargeOnClickBorderWidthLeft"]) if obj.get("enlargeOnClickBorderWidthLeft") is not None else None,
+            "enlargeOnClickBorderWidthRight": CssLength.from_dict(obj["enlargeOnClickBorderWidthRight"]) if obj.get("enlargeOnClickBorderWidthRight") is not None else None,
             "enlargeOnClickBorderColorTop": obj.get("enlargeOnClickBorderColorTop"),
             "enlargeOnClickBorderColorBottom": obj.get("enlargeOnClickBorderColorBottom"),
             "enlargeOnClickBorderColorLeft": obj.get("enlargeOnClickBorderColorLeft"),
@@ -872,23 +693,23 @@ class StyleSetDTO(BaseModel):
             "enlargeOnClickBorderStyleBottom": obj.get("enlargeOnClickBorderStyleBottom"),
             "enlargeOnClickBorderStyleLeft": obj.get("enlargeOnClickBorderStyleLeft"),
             "enlargeOnClickBorderStyleRight": obj.get("enlargeOnClickBorderStyleRight"),
-            "enlargeOnClickShadowOffsetX": obj.get("enlargeOnClickShadowOffsetX"),
-            "enlargeOnClickShadowOffsetY": obj.get("enlargeOnClickShadowOffsetY"),
-            "enlargeOnClickShadowBlur": obj.get("enlargeOnClickShadowBlur"),
+            "enlargeOnClickShadowOffsetX": CssLength.from_dict(obj["enlargeOnClickShadowOffsetX"]) if obj.get("enlargeOnClickShadowOffsetX") is not None else None,
+            "enlargeOnClickShadowOffsetY": CssLength.from_dict(obj["enlargeOnClickShadowOffsetY"]) if obj.get("enlargeOnClickShadowOffsetY") is not None else None,
+            "enlargeOnClickShadowBlur": CssLength.from_dict(obj["enlargeOnClickShadowBlur"]) if obj.get("enlargeOnClickShadowBlur") is not None else None,
             "enlargeOnClickShadowColor": obj.get("enlargeOnClickShadowColor"),
-            "enlargeOnClickShadowSpread": obj.get("enlargeOnClickShadowSpread"),
+            "enlargeOnClickShadowSpread": CssLength.from_dict(obj["enlargeOnClickShadowSpread"]) if obj.get("enlargeOnClickShadowSpread") is not None else None,
             "enlargeOnClickShadowInset": obj.get("enlargeOnClickShadowInset"),
             "enlargeOnClickShadowOpacity": obj.get("enlargeOnClickShadowOpacity"),
             "enlargeOnClickScale": obj.get("enlargeOnClickScale"),
-            "shadowOffsetX": obj.get("shadowOffsetX"),
-            "shadowOffsetY": obj.get("shadowOffsetY"),
-            "shadowBlur": obj.get("shadowBlur"),
-            "shadowBorderRadiusTopLeft": obj.get("shadowBorderRadiusTopLeft"),
-            "shadowBorderRadiusTopRight": obj.get("shadowBorderRadiusTopRight"),
-            "shadowBorderRadiusBottomLeft": obj.get("shadowBorderRadiusBottomLeft"),
-            "shadowBorderRadiusBottomRight": obj.get("shadowBorderRadiusBottomRight"),
+            "shadowOffsetX": CssLength.from_dict(obj["shadowOffsetX"]) if obj.get("shadowOffsetX") is not None else None,
+            "shadowOffsetY": CssLength.from_dict(obj["shadowOffsetY"]) if obj.get("shadowOffsetY") is not None else None,
+            "shadowBlur": CssLength.from_dict(obj["shadowBlur"]) if obj.get("shadowBlur") is not None else None,
+            "shadowBorderRadiusTopLeft": CssLength.from_dict(obj["shadowBorderRadiusTopLeft"]) if obj.get("shadowBorderRadiusTopLeft") is not None else None,
+            "shadowBorderRadiusTopRight": CssLength.from_dict(obj["shadowBorderRadiusTopRight"]) if obj.get("shadowBorderRadiusTopRight") is not None else None,
+            "shadowBorderRadiusBottomLeft": CssLength.from_dict(obj["shadowBorderRadiusBottomLeft"]) if obj.get("shadowBorderRadiusBottomLeft") is not None else None,
+            "shadowBorderRadiusBottomRight": CssLength.from_dict(obj["shadowBorderRadiusBottomRight"]) if obj.get("shadowBorderRadiusBottomRight") is not None else None,
             "shadowColor": obj.get("shadowColor"),
-            "shadowSpread": obj.get("shadowSpread"),
+            "shadowSpread": CssLength.from_dict(obj["shadowSpread"]) if obj.get("shadowSpread") is not None else None,
             "shadowInset": obj.get("shadowInset"),
             "shadowOpacity": obj.get("shadowOpacity"),
             "textGradientOverlayColors": obj.get("textGradientOverlayColors"),
@@ -909,111 +730,111 @@ class StyleSetDTO(BaseModel):
             "sidebarAnimationDuration": obj.get("sidebarAnimationDuration"),
             "sidebarAnimationTimingFunction": obj.get("sidebarAnimationTimingFunction"),
             "fontFamily": obj.get("fontFamily"),
-            "fontSize": obj.get("fontSize"),
+            "fontSize": CssLength.from_dict(obj["fontSize"]) if obj.get("fontSize") is not None else None,
             "fontWeight": obj.get("fontWeight"),
             "fontDecoration": obj.get("fontDecoration"),
             "fontTextTransform": obj.get("fontTextTransform"),
-            "fontLineHeight": obj.get("fontLineHeight"),
-            "fontLetterSpacing": obj.get("fontLetterSpacing"),
+            "fontLineHeight": CssLength.from_dict(obj["fontLineHeight"]) if obj.get("fontLineHeight") is not None else None,
+            "fontLetterSpacing": CssLength.from_dict(obj["fontLetterSpacing"]) if obj.get("fontLetterSpacing") is not None else None,
             "fontColorLight": obj.get("fontColorLight"),
             "fontColorDark": obj.get("fontColorDark"),
-            "xxLargeFontSize": obj.get("xxLargeFontSize"),
-            "largeFontSize": obj.get("largeFontSize"),
-            "mediumFontSize": obj.get("mediumFontSize"),
-            "smallFontSize": obj.get("smallFontSize"),
+            "xxLargeFontSize": CssLength.from_dict(obj["xxLargeFontSize"]) if obj.get("xxLargeFontSize") is not None else None,
+            "largeFontSize": CssLength.from_dict(obj["largeFontSize"]) if obj.get("largeFontSize") is not None else None,
+            "mediumFontSize": CssLength.from_dict(obj["mediumFontSize"]) if obj.get("mediumFontSize") is not None else None,
+            "smallFontSize": CssLength.from_dict(obj["smallFontSize"]) if obj.get("smallFontSize") is not None else None,
             "h1FontFamily": obj.get("h1FontFamily"),
-            "h1FontSize": obj.get("h1FontSize"),
+            "h1FontSize": CssLength.from_dict(obj["h1FontSize"]) if obj.get("h1FontSize") is not None else None,
             "h1FontWeight": obj.get("h1FontWeight"),
             "h1FontDecoration": obj.get("h1FontDecoration"),
             "h1TextTransform": obj.get("h1TextTransform"),
-            "h1LineHeight": obj.get("h1LineHeight"),
-            "h1LetterSpacing": obj.get("h1LetterSpacing"),
+            "h1LineHeight": CssLength.from_dict(obj["h1LineHeight"]) if obj.get("h1LineHeight") is not None else None,
+            "h1LetterSpacing": CssLength.from_dict(obj["h1LetterSpacing"]) if obj.get("h1LetterSpacing") is not None else None,
             "h1ColorLight": obj.get("h1ColorLight"),
             "h1ColorDark": obj.get("h1ColorDark"),
             "h2FontFamily": obj.get("h2FontFamily"),
-            "h2FontSize": obj.get("h2FontSize"),
+            "h2FontSize": CssLength.from_dict(obj["h2FontSize"]) if obj.get("h2FontSize") is not None else None,
             "h2FontWeight": obj.get("h2FontWeight"),
             "h2FontDecoration": obj.get("h2FontDecoration"),
             "h2TextTransform": obj.get("h2TextTransform"),
-            "h2LineHeight": obj.get("h2LineHeight"),
-            "h2LetterSpacing": obj.get("h2LetterSpacing"),
+            "h2LineHeight": CssLength.from_dict(obj["h2LineHeight"]) if obj.get("h2LineHeight") is not None else None,
+            "h2LetterSpacing": CssLength.from_dict(obj["h2LetterSpacing"]) if obj.get("h2LetterSpacing") is not None else None,
             "h2ColorLight": obj.get("h2ColorLight"),
             "h2ColorDark": obj.get("h2ColorDark"),
             "h3FontFamily": obj.get("h3FontFamily"),
-            "h3FontSize": obj.get("h3FontSize"),
+            "h3FontSize": CssLength.from_dict(obj["h3FontSize"]) if obj.get("h3FontSize") is not None else None,
             "h3FontWeight": obj.get("h3FontWeight"),
             "h3FontDecoration": obj.get("h3FontDecoration"),
             "h3TextTransform": obj.get("h3TextTransform"),
-            "h3LineHeight": obj.get("h3LineHeight"),
-            "h3LetterSpacing": obj.get("h3LetterSpacing"),
+            "h3LineHeight": CssLength.from_dict(obj["h3LineHeight"]) if obj.get("h3LineHeight") is not None else None,
+            "h3LetterSpacing": CssLength.from_dict(obj["h3LetterSpacing"]) if obj.get("h3LetterSpacing") is not None else None,
             "h3ColorLight": obj.get("h3ColorLight"),
             "h3ColorDark": obj.get("h3ColorDark"),
             "h4FontFamily": obj.get("h4FontFamily"),
-            "h4FontSize": obj.get("h4FontSize"),
+            "h4FontSize": CssLength.from_dict(obj["h4FontSize"]) if obj.get("h4FontSize") is not None else None,
             "h4FontWeight": obj.get("h4FontWeight"),
             "h4FontDecoration": obj.get("h4FontDecoration"),
             "h4TextTransform": obj.get("h4TextTransform"),
-            "h4LineHeight": obj.get("h4LineHeight"),
-            "h4LetterSpacing": obj.get("h4LetterSpacing"),
+            "h4LineHeight": CssLength.from_dict(obj["h4LineHeight"]) if obj.get("h4LineHeight") is not None else None,
+            "h4LetterSpacing": CssLength.from_dict(obj["h4LetterSpacing"]) if obj.get("h4LetterSpacing") is not None else None,
             "h4ColorLight": obj.get("h4ColorLight"),
             "h4ColorDark": obj.get("h4ColorDark"),
             "h5FontFamily": obj.get("h5FontFamily"),
-            "h5FontSize": obj.get("h5FontSize"),
+            "h5FontSize": CssLength.from_dict(obj["h5FontSize"]) if obj.get("h5FontSize") is not None else None,
             "h5FontWeight": obj.get("h5FontWeight"),
             "h5FontDecoration": obj.get("h5FontDecoration"),
             "h5TextTransform": obj.get("h5TextTransform"),
-            "h5LineHeight": obj.get("h5LineHeight"),
-            "h5LetterSpacing": obj.get("h5LetterSpacing"),
+            "h5LineHeight": CssLength.from_dict(obj["h5LineHeight"]) if obj.get("h5LineHeight") is not None else None,
+            "h5LetterSpacing": CssLength.from_dict(obj["h5LetterSpacing"]) if obj.get("h5LetterSpacing") is not None else None,
             "h5ColorLight": obj.get("h5ColorLight"),
             "h5ColorDark": obj.get("h5ColorDark"),
             "h6FontFamily": obj.get("h6FontFamily"),
-            "h6FontSize": obj.get("h6FontSize"),
+            "h6FontSize": CssLength.from_dict(obj["h6FontSize"]) if obj.get("h6FontSize") is not None else None,
             "h6FontWeight": obj.get("h6FontWeight"),
             "h6FontDecoration": obj.get("h6FontDecoration"),
             "h6TextTransform": obj.get("h6TextTransform"),
-            "h6LineHeight": obj.get("h6LineHeight"),
-            "h6LetterSpacing": obj.get("h6LetterSpacing"),
+            "h6LineHeight": CssLength.from_dict(obj["h6LineHeight"]) if obj.get("h6LineHeight") is not None else None,
+            "h6LetterSpacing": CssLength.from_dict(obj["h6LetterSpacing"]) if obj.get("h6LetterSpacing") is not None else None,
             "h6ColorLight": obj.get("h6ColorLight"),
             "h6ColorDark": obj.get("h6ColorDark"),
             "navigationFontFamily": obj.get("navigationFontFamily"),
-            "navigationFontSize": obj.get("navigationFontSize"),
+            "navigationFontSize": CssLength.from_dict(obj["navigationFontSize"]) if obj.get("navigationFontSize") is not None else None,
             "navigationFontWeight": obj.get("navigationFontWeight"),
             "navigationFontDecoration": obj.get("navigationFontDecoration"),
             "navigationTextTransform": obj.get("navigationTextTransform"),
-            "navigationLineHeight": obj.get("navigationLineHeight"),
-            "navigationLetterSpacing": obj.get("navigationLetterSpacing"),
+            "navigationLineHeight": CssLength.from_dict(obj["navigationLineHeight"]) if obj.get("navigationLineHeight") is not None else None,
+            "navigationLetterSpacing": CssLength.from_dict(obj["navigationLetterSpacing"]) if obj.get("navigationLetterSpacing") is not None else None,
             "navigationColorLight": obj.get("navigationColorLight"),
             "navigationColorDark": obj.get("navigationColorDark"),
             "subNavigationFontFamily": obj.get("subNavigationFontFamily"),
-            "subNavigationFontSize": obj.get("subNavigationFontSize"),
+            "subNavigationFontSize": CssLength.from_dict(obj["subNavigationFontSize"]) if obj.get("subNavigationFontSize") is not None else None,
             "subNavigationFontWeight": obj.get("subNavigationFontWeight"),
             "subNavigationFontDecoration": obj.get("subNavigationFontDecoration"),
             "subNavigationTextTransform": obj.get("subNavigationTextTransform"),
-            "subNavigationLineHeight": obj.get("subNavigationLineHeight"),
-            "subNavigationLetterSpacing": obj.get("subNavigationLetterSpacing"),
+            "subNavigationLineHeight": CssLength.from_dict(obj["subNavigationLineHeight"]) if obj.get("subNavigationLineHeight") is not None else None,
+            "subNavigationLetterSpacing": CssLength.from_dict(obj["subNavigationLetterSpacing"]) if obj.get("subNavigationLetterSpacing") is not None else None,
             "subNavigationColorLight": obj.get("subNavigationColorLight"),
             "subNavigationColorDark": obj.get("subNavigationColorDark"),
             "bodyFontFamily": obj.get("bodyFontFamily"),
-            "bodyFontSize": obj.get("bodyFontSize"),
+            "bodyFontSize": CssLength.from_dict(obj["bodyFontSize"]) if obj.get("bodyFontSize") is not None else None,
             "bodyFontWeight": obj.get("bodyFontWeight"),
             "bodyFontDecoration": obj.get("bodyFontDecoration"),
             "bodyTextTransform": obj.get("bodyTextTransform"),
-            "bodyLineHeight": obj.get("bodyLineHeight"),
-            "bodyLetterSpacing": obj.get("bodyLetterSpacing"),
+            "bodyLineHeight": CssLength.from_dict(obj["bodyLineHeight"]) if obj.get("bodyLineHeight") is not None else None,
+            "bodyLetterSpacing": CssLength.from_dict(obj["bodyLetterSpacing"]) if obj.get("bodyLetterSpacing") is not None else None,
             "bodyColorLight": obj.get("bodyColorLight"),
             "bodyColorDark": obj.get("bodyColorDark"),
             "hyperlinkFontFamily": obj.get("hyperlinkFontFamily"),
-            "hyperlinkFontSize": obj.get("hyperlinkFontSize"),
+            "hyperlinkFontSize": CssLength.from_dict(obj["hyperlinkFontSize"]) if obj.get("hyperlinkFontSize") is not None else None,
             "hyperlinkFontWeight": obj.get("hyperlinkFontWeight"),
             "hyperlinkFontDecoration": obj.get("hyperlinkFontDecoration"),
             "hyperlinkTextTransform": obj.get("hyperlinkTextTransform"),
-            "hyperlinkLineHeight": obj.get("hyperlinkLineHeight"),
-            "hyperlinkLetterSpacing": obj.get("hyperlinkLetterSpacing"),
+            "hyperlinkLineHeight": CssLength.from_dict(obj["hyperlinkLineHeight"]) if obj.get("hyperlinkLineHeight") is not None else None,
+            "hyperlinkLetterSpacing": CssLength.from_dict(obj["hyperlinkLetterSpacing"]) if obj.get("hyperlinkLetterSpacing") is not None else None,
             "hyperlinkColorLight": obj.get("hyperlinkColorLight"),
             "hyperlinkColorDark": obj.get("hyperlinkColorDark"),
             "zindex": obj.get("zindex"),
-            "xLargeFontSize": obj.get("xLargeFontSize"),
-            "xSmallFontSize": obj.get("xSmallFontSize")
+            "xLargeFontSize": CssLength.from_dict(obj["xLargeFontSize"]) if obj.get("xLargeFontSize") is not None else None,
+            "xSmallFontSize": CssLength.from_dict(obj["xSmallFontSize"]) if obj.get("xSmallFontSize") is not None else None
         })
         return _obj
 

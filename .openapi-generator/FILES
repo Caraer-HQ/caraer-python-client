@@ -162,6 +162,8 @@ caraer_client/models/criterion_score.py
 caraer_client/models/cross_object_record_search_request.py
 caraer_client/models/crud.py
 caraer_client/models/crud_access_context.py
+caraer_client/models/css_length.py
+caraer_client/models/css_length_one_of.py
 caraer_client/models/currency.py
 caraer_client/models/currency_range.py
 caraer_client/models/cursor_location.py
@@ -711,6 +713,8 @@ docs/CreateSignedUrlRequest.md
 docs/CriterionScore.md
 docs/CrossObjectRecordSearchRequest.md
 docs/CrudAccessContext.md
+docs/CssLength.md
+docs/CssLengthOneOf.md
 docs/Currency.md
 docs/CurrencyRange.md
 docs/CursorLocation.md
@@ -1286,6 +1290,8 @@ test/test_criterion_score.py
 test/test_cross_object_record_search_request.py
 test/test_crud.py
 test/test_crud_access_context.py
+test/test_css_length.py
+test/test_css_length_one_of.py
 test/test_currency.py
 test/test_currency_range.py
 test/test_cursor_location.py

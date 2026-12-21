@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.919"
+__version__ = "2.0.926"
 
 # Define package exports
 __all__ = [
@@ -178,6 +178,8 @@ __all__ = [
     "CriterionScore",
     "CrossObjectRecordSearchRequest",
     "CrudAccessContext",
+    "CssLength",
+    "CssLengthOneOf",
     "Currency",
     "CurrencyRange",
     "CursorLocation",
@@ -762,6 +764,8 @@ from caraer_client.models.create_signed_url_request import CreateSignedUrlReques
 from caraer_client.models.criterion_score import CriterionScore as CriterionScore
 from caraer_client.models.cross_object_record_search_request import CrossObjectRecordSearchRequest as CrossObjectRecordSearchRequest
 from caraer_client.models.crud_access_context import CrudAccessContext as CrudAccessContext
+from caraer_client.models.css_length import CssLength as CssLength
+from caraer_client.models.css_length_one_of import CssLengthOneOf as CssLengthOneOf
 from caraer_client.models.currency import Currency as Currency
 from caraer_client.models.currency_range import CurrencyRange as CurrencyRange
 from caraer_client.models.cursor_location import CursorLocation as CursorLocation
