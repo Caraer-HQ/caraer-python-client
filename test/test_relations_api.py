@@ -33,6 +33,27 @@ class TestRelationsApi(unittest.TestCase):
         """
         pass
 
+    def test_available_fields(self) -> None:
+        """Test case for available_fields
+
+        List available workspace properties for this relation
+        """
+        pass
+
+    def test_change_properties(self) -> None:
+        """Test case for change_properties
+
+        Attach or detach existing property definitions on a relation
+        """
+        pass
+
+    def test_create_field(self) -> None:
+        """Test case for create_field
+
+        Create a property and attach it to this relation
+        """
+        pass
+
     def test_create_relation_or_update(self) -> None:
         """Test case for create_relation_or_update
 
@@ -100,6 +121,13 @@ class TestRelationsApi(unittest.TestCase):
         """Test case for restore_relation
 
         Restore a deleted relation
+        """
+        pass
+
+    def test_update_field(self) -> None:
+        """Test case for update_field
+
+        Update a field definition attached to a relation
         """
         pass
 

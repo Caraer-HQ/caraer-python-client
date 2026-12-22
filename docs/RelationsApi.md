@@ -5,6 +5,9 @@ All URIs are relative to *https://v2.api.caraer.com*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**add_connection**](RelationsApi.md#add_connection) | **PUT** /api/v2/relations/{relationUuid}/connection/{from}/{to} | Add a connection to a relation
+[**available_fields**](RelationsApi.md#available_fields) | **GET** /api/v2/relations/{relationUuid}/properties/available | List available workspace properties for this relation
+[**change_properties**](RelationsApi.md#change_properties) | **PATCH** /api/v2/relations/{relationUuid}/properties | Attach or detach existing property definitions on a relation
+[**create_field**](RelationsApi.md#create_field) | **POST** /api/v2/relations/{relationUuid}/properties | Create a property and attach it to this relation
 [**create_relation_or_update**](RelationsApi.md#create_relation_or_update) | **POST** /api/v2/relations/{objectUuid} | Create or update a relation
 [**delete_connection**](RelationsApi.md#delete_connection) | **DELETE** /api/v2/relations/{relationUuid}/connection/{from}/{to} | Delete a connection from a relation
 [**delete_relation1**](RelationsApi.md#delete_relation1) | **DELETE** /api/v2/relations/{relationUuid} | Delete a relation
@@ -15,6 +18,7 @@ Method | HTTP request | Description
 [**get_relations_by_object**](RelationsApi.md#get_relations_by_object) | **POST** /api/v2/relations/index/{objectUuid} | Fetch relations for a specific object
 [**permanently_delete_archived_relation**](RelationsApi.md#permanently_delete_archived_relation) | **DELETE** /api/v2/relations/{relationUuid}/permanent | Permanently delete archived relation
 [**restore_relation**](RelationsApi.md#restore_relation) | **POST** /api/v2/relations/{relationUuid}/restore | Restore a deleted relation
+[**update_field**](RelationsApi.md#update_field) | **PUT** /api/v2/relations/{relationUuid}/properties/{propertyUuid} | Update a field definition attached to a relation
 [**update_indices**](RelationsApi.md#update_indices) | **PUT** /api/v2/relations/updateIndices | Update relation indices
 
 
@@ -101,6 +105,254 @@ Name | Type | Description  | Notes
 **500** | An internal server error occurred. |  -  |
 **401** | Authentication is required or the token is invalid. |  -  |
 **403** | The caller is missing a required role or scope. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **available_fields**
+> ShowResponseListPropertyDTO available_fields(relation_uuid)
+
+List available workspace properties for this relation
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.show_response_list_property_dto import ShowResponseListPropertyDTO
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.RelationsApi(api_client)
+    relation_uuid = 'relation_uuid_example' # str | 
+
+    try:
+        # List available workspace properties for this relation
+        api_response = api_instance.available_fields(relation_uuid)
+        print("The response of RelationsApi->available_fields:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling RelationsApi->available_fields: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **relation_uuid** | **str**|  | 
+
+### Return type
+
+[**ShowResponseListPropertyDTO**](ShowResponseListPropertyDTO.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: */*, application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **change_properties**
+> SuccessResponseString change_properties(relation_uuid, property_changes)
+
+Attach or detach existing property definitions on a relation
+
+Changes apply to all links of this relation. Detaching keeps stored values.
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.property_changes import PropertyChanges
+from caraer_client.models.success_response_string import SuccessResponseString
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.RelationsApi(api_client)
+    relation_uuid = 'relation_uuid_example' # str | 
+    property_changes = caraer_client.PropertyChanges() # PropertyChanges | 
+
+    try:
+        # Attach or detach existing property definitions on a relation
+        api_response = api_instance.change_properties(relation_uuid, property_changes)
+        print("The response of RelationsApi->change_properties:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling RelationsApi->change_properties: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **relation_uuid** | **str**|  | 
+ **property_changes** | [**PropertyChanges**](PropertyChanges.md)|  | 
+
+### Return type
+
+[**SuccessResponseString**](SuccessResponseString.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **create_field**
+> CreateResponsePropertyDTO create_field(relation_uuid, save_property_dto)
+
+Create a property and attach it to this relation
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.create_response_property_dto import CreateResponsePropertyDTO
+from caraer_client.models.save_property_dto import SavePropertyDTO
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.RelationsApi(api_client)
+    relation_uuid = 'relation_uuid_example' # str | 
+    save_property_dto = caraer_client.SavePropertyDTO() # SavePropertyDTO | 
+
+    try:
+        # Create a property and attach it to this relation
+        api_response = api_instance.create_field(relation_uuid, save_property_dto)
+        print("The response of RelationsApi->create_field:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling RelationsApi->create_field: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **relation_uuid** | **str**|  | 
+ **save_property_dto** | [**SavePropertyDTO**](SavePropertyDTO.md)|  | 
+
+### Return type
+
+[**CreateResponsePropertyDTO**](CreateResponsePropertyDTO.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -943,6 +1195,91 @@ Name | Type | Description  | Notes
 **500** | An internal server error occurred. |  -  |
 **401** | Authentication is required or the token is invalid. |  -  |
 **403** | The caller is missing a required role or scope. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_field**
+> UpdateResponsePropertyDTO update_field(relation_uuid, property_uuid, save_property_dto)
+
+Update a field definition attached to a relation
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.save_property_dto import SavePropertyDTO
+from caraer_client.models.update_response_property_dto import UpdateResponsePropertyDTO
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.RelationsApi(api_client)
+    relation_uuid = 'relation_uuid_example' # str | 
+    property_uuid = 'property_uuid_example' # str | 
+    save_property_dto = caraer_client.SavePropertyDTO() # SavePropertyDTO | 
+
+    try:
+        # Update a field definition attached to a relation
+        api_response = api_instance.update_field(relation_uuid, property_uuid, save_property_dto)
+        print("The response of RelationsApi->update_field:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling RelationsApi->update_field: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **relation_uuid** | **str**|  | 
+ **property_uuid** | **str**|  | 
+ **save_property_dto** | [**SavePropertyDTO**](SavePropertyDTO.md)|  | 
+
+### Return type
+
+[**UpdateResponsePropertyDTO**](UpdateResponsePropertyDTO.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -12,6 +12,7 @@ Method | HTTP request | Description
 [**create_environments**](WebpagesApi.md#create_environments) | **POST** /api/v2/webpages/environments | Create an environment
 [**create_or_update_template_webpage**](WebpagesApi.md#create_or_update_template_webpage) | **POST** /api/v2/webpages/template/{objectName}/{environment} | Create or update template webpage
 [**create_signed_url**](WebpagesApi.md#create_signed_url) | **POST** /api/v2/webpages/{uuid}/protection/signed-url | Generate signed URL for protected webpage
+[**create_staging_preview**](WebpagesApi.md#create_staging_preview) | **POST** /api/v2/webpages/{uuid}/protection/staging-preview | Create a one-hour preview link for a staging webpage
 [**create_webpage**](WebpagesApi.md#create_webpage) | **POST** /api/v2/webpages/ | Create a new webpage
 [**delete_environment**](WebpagesApi.md#delete_environment) | **DELETE** /api/v2/webpages/environments/{environment} | Delete an environment
 [**get_all_slugs**](WebpagesApi.md#get_all_slugs) | **GET** /api/v2/webpages/public/getSlugs | Get all public webpage slugs
@@ -725,6 +726,88 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **create_staging_preview**
+> CreateResponseSignedUrlResultDTO create_staging_preview(uuid, environment)
+
+Create a one-hour preview link for a staging webpage
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.create_response_signed_url_result_dto import CreateResponseSignedUrlResultDTO
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.WebpagesApi(api_client)
+    uuid = 'uuid_example' # str | 
+    environment = 'environment_example' # str | 
+
+    try:
+        # Create a one-hour preview link for a staging webpage
+        api_response = api_instance.create_staging_preview(uuid, environment)
+        print("The response of WebpagesApi->create_staging_preview:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling WebpagesApi->create_staging_preview: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **uuid** | **str**|  | 
+ **environment** | **str**|  | 
+
+### Return type
+
+[**CreateResponseSignedUrlResultDTO**](CreateResponseSignedUrlResultDTO.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **create_webpage**
 > CreateResponse create_webpage(webpage_dto, environment=environment)
 
@@ -1144,7 +1227,7 @@ This endpoint does not need any parameter.
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_menus**
-> PaginationResponseWebMenuDTO get_menus(x_caraer_subdomain, x_caraer_environment=x_caraer_environment, x_caraer_primary_environment=x_caraer_primary_environment)
+> PaginationResponseWebMenuDTO get_menus(x_caraer_subdomain, x_caraer_environment=x_caraer_environment, x_caraer_primary_environment=x_caraer_primary_environment, authorization=authorization, page_uuid=page_uuid, access=access, token=token)
 
 Fetch public web menus
 
@@ -1183,10 +1266,14 @@ with caraer_client.ApiClient(configuration) as api_client:
     x_caraer_subdomain = 'x_caraer_subdomain_example' # str | 
     x_caraer_environment = 'production' # str |  (optional) (default to 'production')
     x_caraer_primary_environment = 'production' # str |  (optional) (default to 'production')
+    authorization = 'authorization_example' # str |  (optional)
+    page_uuid = 'page_uuid_example' # str |  (optional)
+    access = 'access_example' # str |  (optional)
+    token = 'token_example' # str |  (optional)
 
     try:
         # Fetch public web menus
-        api_response = api_instance.get_menus(x_caraer_subdomain, x_caraer_environment=x_caraer_environment, x_caraer_primary_environment=x_caraer_primary_environment)
+        api_response = api_instance.get_menus(x_caraer_subdomain, x_caraer_environment=x_caraer_environment, x_caraer_primary_environment=x_caraer_primary_environment, authorization=authorization, page_uuid=page_uuid, access=access, token=token)
         print("The response of WebpagesApi->get_menus:\n")
         pprint(api_response)
     except Exception as e:
@@ -1203,6 +1290,10 @@ Name | Type | Description  | Notes
  **x_caraer_subdomain** | **str**|  | 
  **x_caraer_environment** | **str**|  | [optional] [default to &#39;production&#39;]
  **x_caraer_primary_environment** | **str**|  | [optional] [default to &#39;production&#39;]
+ **authorization** | **str**|  | [optional] 
+ **page_uuid** | **str**|  | [optional] 
+ **access** | **str**|  | [optional] 
+ **token** | **str**|  | [optional] 
 
 ### Return type
 

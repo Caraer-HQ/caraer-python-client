@@ -40,6 +40,13 @@ class TestObjectsApi(unittest.TestCase):
         """
         pass
 
+    def test_enable_subtasks(self) -> None:
+        """Test case for enable_subtasks
+
+        Enable subtasks and progress on a Task object
+        """
+        pass
+
     def test_get_access_grant_candidates(self) -> None:
         """Test case for get_access_grant_candidates
 

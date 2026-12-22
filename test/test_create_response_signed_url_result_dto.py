@@ -37,6 +37,7 @@ class TestCreateResponseSignedUrlResultDTO(unittest.TestCase):
             return CreateResponseSignedUrlResultDTO(
                 message = 'Success',
                 data = caraer_client.models.signed_url_result_dto.SignedUrlResultDTO(
+                    page_url = '', 
                     grant_uuid = '', 
                     token = '', 
                     expires_at = 56, 

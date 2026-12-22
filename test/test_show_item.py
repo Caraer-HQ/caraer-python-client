@@ -37,7 +37,19 @@ class TestShowItem(unittest.TestCase):
             return ShowItem(
                 relation_sort = caraer_client.models.relation_pill_sort.RelationPillSort(
                     property = 'createdAt', 
+                    relation = '', 
+                    edge_property = True, 
+                    prefer_primary = True, 
                     direction = 'ASC', ),
+                relation_properties = [
+                    caraer_client.models.relation_column.RelationColumn(
+                        property = '', 
+                        width = 56, 
+                        relation = '', 
+                        calculation_function = '', 
+                        calculation_result = null, )
+                    ],
+                relation_rows = True,
                 object = 'User',
                 relation = 'hasProperty',
                 relation_direction = 'outgoing',

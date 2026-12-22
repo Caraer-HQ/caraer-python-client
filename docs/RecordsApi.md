@@ -18,6 +18,7 @@ Method | HTTP request | Description
 [**delete_relation**](RecordsApi.md#delete_relation) | **DELETE** /api/v2/records/relations/{fromUuid}/{relationName}/{toUuid} | Delete a relation between records
 [**ensure**](RecordsApi.md#ensure) | **PUT** /api/v2/records/relations/{fromUuid}/{relationName}/{toUuid} | Ensure a relation without changing an existing edge
 [**extend**](RecordsApi.md#extend) | **POST** /api/v2/records/{uuid}/extend | Extend a record
+[**formula_preview**](RecordsApi.md#formula_preview) | **POST** /api/v2/records/{objectName}/{uuid}/formula-preview | Evaluate an unsaved formula against one visible record
 [**index**](RecordsApi.md#index) | **POST** /api/v2/records/index | Fetch paginated records
 [**index_flow**](RecordsApi.md#index_flow) | **POST** /api/v2/records/index/flow | Fetch records for flow view
 [**index_page**](RecordsApi.md#index_page) | **POST** /api/v2/records/index/page | Fetch records for page view
@@ -636,7 +637,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **create**
-> CreateResponse create(object_name, record_dto, parse=parse, ignore_errors=ignore_errors, record_return_format=record_return_format)
+> RecordCreateResponse create(object_name, record_dto, parse=parse, ignore_errors=ignore_errors, record_return_format=record_return_format)
 
 Create a new record
 
@@ -648,7 +649,7 @@ Creates a new record for the specified object using the provided RecordDTO data.
 
 ```python
 import caraer_client
-from caraer_client.models.create_response import CreateResponse
+from caraer_client.models.record_create_response import RecordCreateResponse
 from caraer_client.models.record_dto import RecordDTO
 from caraer_client.rest import ApiException
 from pprint import pprint
@@ -703,7 +704,7 @@ Name | Type | Description  | Notes
 
 ### Return type
 
-[**CreateResponse**](CreateResponse.md)
+[**RecordCreateResponse**](RecordCreateResponse.md)
 
 ### Authorization
 
@@ -1257,6 +1258,90 @@ Name | Type | Description  | Notes
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
+# **formula_preview**
+> ShowResponseResult formula_preview(object_name, uuid, request_body)
+
+Evaluate an unsaved formula against one visible record
+
+### Example
+
+* Bearer (Opaque) Authentication (bearerAuth):
+
+```python
+import caraer_client
+from caraer_client.models.show_response_result import ShowResponseResult
+from caraer_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://v2.api.caraer.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = caraer_client.Configuration(
+    host = "https://v2.api.caraer.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization (Opaque): bearerAuth
+configuration = caraer_client.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with caraer_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = caraer_client.RecordsApi(api_client)
+    object_name = 'object_name_example' # str | 
+    uuid = 'uuid_example' # str | 
+    request_body = None # Dict[str, Optional[object]] | 
+
+    try:
+        # Evaluate an unsaved formula against one visible record
+        api_response = api_instance.formula_preview(object_name, uuid, request_body)
+        print("The response of RecordsApi->formula_preview:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling RecordsApi->formula_preview: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **object_name** | **str**|  | 
+ **uuid** | **str**|  | 
+ **request_body** | [**Dict[str, Optional[object]]**](object.md)|  | 
+
+### Return type
+
+[**ShowResponseResult**](ShowResponseResult.md)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: */*, application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | OK |  -  |
+**401** | Authentication is required or the token is invalid. |  -  |
+**403** | The caller is missing a required role or scope. |  -  |
+**404** | The requested resource was not found. |  -  |
+**500** | An internal server error occurred. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **index**
 > PaginationResponseObject index(record_pagination_request, parse=parse, archived=archived, related_record_uuid=related_record_uuid, record_return_format=record_return_format)
 
@@ -1438,7 +1523,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **index_page**
-> PaginationResponseObject index_page(record_pagination_request, environment=environment, related_record_uuid=related_record_uuid, fields=fields, published_only=published_only, exclude_template_related=exclude_template_related)
+> PaginationResponseObject index_page(record_pagination_request, environment=environment, related_record_uuid=related_record_uuid, fields=fields, published_only=published_only, fallback_to_draft_title=fallback_to_draft_title, exclude_template_related=exclude_template_related)
 
 Fetch records for page view
 
@@ -1480,11 +1565,12 @@ with caraer_client.ApiClient(configuration) as api_client:
     related_record_uuid = 'related_record_uuid_example' # str | UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record. (optional)
     fields = 'fields_example' # str | Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned. (optional)
     published_only = False # bool | When true, only returns pages published in the selected environment. (optional) (default to False)
+    fallback_to_draft_title = False # bool | Display and search the readable draft title for untitled pages in the editor overview. (optional) (default to False)
     exclude_template_related = False # bool | When true, excludes pages whose options mark them as related to a template. (optional) (default to False)
 
     try:
         # Fetch records for page view
-        api_response = api_instance.index_page(record_pagination_request, environment=environment, related_record_uuid=related_record_uuid, fields=fields, published_only=published_only, exclude_template_related=exclude_template_related)
+        api_response = api_instance.index_page(record_pagination_request, environment=environment, related_record_uuid=related_record_uuid, fields=fields, published_only=published_only, fallback_to_draft_title=fallback_to_draft_title, exclude_template_related=exclude_template_related)
         print("The response of RecordsApi->index_page:\n")
         pprint(api_response)
     except Exception as e:
@@ -1503,6 +1589,7 @@ Name | Type | Description  | Notes
  **related_record_uuid** | **str**| UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record. | [optional] 
  **fields** | **str**| Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned. | [optional] 
  **published_only** | **bool**| When true, only returns pages published in the selected environment. | [optional] [default to False]
+ **fallback_to_draft_title** | **bool**| Display and search the readable draft title for untitled pages in the editor overview. | [optional] [default to False]
  **exclude_template_related** | **bool**| When true, excludes pages whose options mark them as related to a template. | [optional] [default to False]
 
 ### Return type
@@ -2772,7 +2859,7 @@ Name | Type | Description  | Notes
 
 Update relation edge properties
 
-Patches values stored on an existing relation edge. Only keys present in edgeProperties are written; a null value clears a key.
+Patches values stored on an existing relation edge. Only keys present in edgeProperties are written. A null value clears a key. Send primary alone to change the primary flag on an existing link.
 
 ### Example
 

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **preview** | **str** |  | [optional] 
 **widget** | [**AnalyticsWidgetConfig**](AnalyticsWidgetConfig.md) |  | [optional] 
 **record_module** | [**CmsPreviewConfiguration**](CmsPreviewConfiguration.md) |  | [optional] 
+**relation_selection** | **Dict[str, List[str]]** |  | [optional] 
 
 ## Example
 

@@ -26,12 +26,12 @@ from caraer_client.models.bulk_delete_records_request import BulkDeleteRecordsRe
 from caraer_client.models.bulk_delete_records_response import BulkDeleteRecordsResponse
 from caraer_client.models.bulk_edit_records_request import BulkEditRecordsRequest
 from caraer_client.models.bulk_edit_records_response import BulkEditRecordsResponse
-from caraer_client.models.create_response import CreateResponse
 from caraer_client.models.cross_object_record_search_request import CrossObjectRecordSearchRequest
 from caraer_client.models.extend_record_request import ExtendRecordRequest
 from caraer_client.models.flow_pagination_request import FlowPaginationRequest
 from caraer_client.models.pagination_response_object import PaginationResponseObject
 from caraer_client.models.pagination_response_preview_dto import PaginationResponsePreviewDTO
+from caraer_client.models.record_create_response import RecordCreateResponse
 from caraer_client.models.record_dto import RecordDTO
 from caraer_client.models.record_pagination_request import RecordPaginationRequest
 from caraer_client.models.relation_capability_request import RelationCapabilityRequest
@@ -42,6 +42,7 @@ from caraer_client.models.show_response_object import ShowResponseObject
 from caraer_client.models.show_response_page import ShowResponsePage
 from caraer_client.models.show_response_preview_dto import ShowResponsePreviewDTO
 from caraer_client.models.show_response_relation_capabilities import ShowResponseRelationCapabilities
+from caraer_client.models.show_response_result import ShowResponseResult
 from caraer_client.models.success_response_aggregate_response import SuccessResponseAggregateResponse
 from caraer_client.models.success_response_ensure_relation_dto import SuccessResponseEnsureRelationDTO
 from caraer_client.models.success_response_flow import SuccessResponseFlow
@@ -2177,7 +2178,7 @@ class RecordsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> CreateResponse:
+    ) -> RecordCreateResponse:
         """Create a new record
 
         Creates a new record for the specified object using the provided RecordDTO data. Returns a CreateResponse with the newly created record. Validation: Record properties are validated according to the property rules defined for the object. Each property may have validation rules such as required, type constraints, character limits, uniqueness, etc.
@@ -2227,7 +2228,7 @@ class RecordsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateResponse",
+            '201': "RecordCreateResponse",
             '400': "ErrorResponse",
             '500': "ErrorResponse",
             '401': "ErrorResponse",
@@ -2265,7 +2266,7 @@ class RecordsApi:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[CreateResponse]:
+    ) -> ApiResponse[RecordCreateResponse]:
         """Create a new record
 
         Creates a new record for the specified object using the provided RecordDTO data. Returns a CreateResponse with the newly created record. Validation: Record properties are validated according to the property rules defined for the object. Each property may have validation rules such as required, type constraints, character limits, uniqueness, etc.
@@ -2315,7 +2316,7 @@ class RecordsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateResponse",
+            '201': "RecordCreateResponse",
             '400': "ErrorResponse",
             '500': "ErrorResponse",
             '401': "ErrorResponse",
@@ -2403,7 +2404,7 @@ class RecordsApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '201': "CreateResponse",
+            '201': "RecordCreateResponse",
             '400': "ErrorResponse",
             '500': "ErrorResponse",
             '401': "ErrorResponse",
@@ -2583,7 +2584,7 @@ class RecordsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateResponse",
-            '201': "CreateResponse",
+            '201': "RecordCreateResponse",
             '400': "ErrorResponse",
             '500': "ErrorResponse",
             '401': "ErrorResponse",
@@ -2672,7 +2673,7 @@ class RecordsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateResponse",
-            '201': "CreateResponse",
+            '201': "RecordCreateResponse",
             '400': "ErrorResponse",
             '500': "ErrorResponse",
             '401': "ErrorResponse",
@@ -2761,7 +2762,7 @@ class RecordsApi:
 
         _response_types_map: Dict[str, Optional[str]] = {
             '200': "UpdateResponse",
-            '201': "CreateResponse",
+            '201': "RecordCreateResponse",
             '400': "ErrorResponse",
             '500': "ErrorResponse",
             '401': "ErrorResponse",
@@ -4453,6 +4454,320 @@ class RecordsApi:
 
 
     @validate_call
+    def formula_preview(
+        self,
+        object_name: StrictStr,
+        uuid: StrictStr,
+        request_body: Dict[str, Any],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ShowResponseResult:
+        """Evaluate an unsaved formula against one visible record
+
+
+        :param object_name: (required)
+        :type object_name: str
+        :param uuid: (required)
+        :type uuid: str
+        :param request_body: (required)
+        :type request_body: Dict[str, Optional[object]]
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._formula_preview_serialize(
+            object_name=object_name,
+            uuid=uuid,
+            request_body=request_body,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponseResult",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def formula_preview_with_http_info(
+        self,
+        object_name: StrictStr,
+        uuid: StrictStr,
+        request_body: Dict[str, Any],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[ShowResponseResult]:
+        """Evaluate an unsaved formula against one visible record
+
+
+        :param object_name: (required)
+        :type object_name: str
+        :param uuid: (required)
+        :type uuid: str
+        :param request_body: (required)
+        :type request_body: Dict[str, Optional[object]]
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._formula_preview_serialize(
+            object_name=object_name,
+            uuid=uuid,
+            request_body=request_body,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponseResult",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def formula_preview_without_preload_content(
+        self,
+        object_name: StrictStr,
+        uuid: StrictStr,
+        request_body: Dict[str, Any],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Evaluate an unsaved formula against one visible record
+
+
+        :param object_name: (required)
+        :type object_name: str
+        :param uuid: (required)
+        :type uuid: str
+        :param request_body: (required)
+        :type request_body: Dict[str, Optional[object]]
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._formula_preview_serialize(
+            object_name=object_name,
+            uuid=uuid,
+            request_body=request_body,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "ShowResponseResult",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _formula_preview_serialize(
+        self,
+        object_name,
+        uuid,
+        request_body,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if object_name is not None:
+            _path_params['objectName'] = object_name
+        if uuid is not None:
+            _path_params['uuid'] = uuid
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if request_body is not None:
+            _body_params = request_body
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    '*/*', 
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            self.api_client._set_header(_header_params, 'Content-Type', _content_type)
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                self.api_client._set_header(_header_params, 'Content-Type', _default_content_type)
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/v2/records/{objectName}/{uuid}/formula-preview',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def index(
         self,
         record_pagination_request: Annotated[RecordPaginationRequest, Field(description="Pagination request for records")],
@@ -5140,6 +5455,7 @@ class RecordsApi:
         related_record_uuid: Annotated[Optional[StrictStr], Field(description="UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record.")] = None,
         fields: Annotated[Optional[StrictStr], Field(description="Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned.")] = None,
         published_only: Annotated[Optional[StrictBool], Field(description="When true, only returns pages published in the selected environment.")] = None,
+        fallback_to_draft_title: Annotated[Optional[StrictBool], Field(description="Display and search the readable draft title for untitled pages in the editor overview.")] = None,
         exclude_template_related: Annotated[Optional[StrictBool], Field(description="When true, excludes pages whose options mark them as related to a template.")] = None,
         _request_timeout: Union[
             None,
@@ -5168,6 +5484,8 @@ class RecordsApi:
         :type fields: str
         :param published_only: When true, only returns pages published in the selected environment.
         :type published_only: bool
+        :param fallback_to_draft_title: Display and search the readable draft title for untitled pages in the editor overview.
+        :type fallback_to_draft_title: bool
         :param exclude_template_related: When true, excludes pages whose options mark them as related to a template.
         :type exclude_template_related: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -5198,6 +5516,7 @@ class RecordsApi:
             related_record_uuid=related_record_uuid,
             fields=fields,
             published_only=published_only,
+            fallback_to_draft_title=fallback_to_draft_title,
             exclude_template_related=exclude_template_related,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5232,6 +5551,7 @@ class RecordsApi:
         related_record_uuid: Annotated[Optional[StrictStr], Field(description="UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record.")] = None,
         fields: Annotated[Optional[StrictStr], Field(description="Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned.")] = None,
         published_only: Annotated[Optional[StrictBool], Field(description="When true, only returns pages published in the selected environment.")] = None,
+        fallback_to_draft_title: Annotated[Optional[StrictBool], Field(description="Display and search the readable draft title for untitled pages in the editor overview.")] = None,
         exclude_template_related: Annotated[Optional[StrictBool], Field(description="When true, excludes pages whose options mark them as related to a template.")] = None,
         _request_timeout: Union[
             None,
@@ -5260,6 +5580,8 @@ class RecordsApi:
         :type fields: str
         :param published_only: When true, only returns pages published in the selected environment.
         :type published_only: bool
+        :param fallback_to_draft_title: Display and search the readable draft title for untitled pages in the editor overview.
+        :type fallback_to_draft_title: bool
         :param exclude_template_related: When true, excludes pages whose options mark them as related to a template.
         :type exclude_template_related: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -5290,6 +5612,7 @@ class RecordsApi:
             related_record_uuid=related_record_uuid,
             fields=fields,
             published_only=published_only,
+            fallback_to_draft_title=fallback_to_draft_title,
             exclude_template_related=exclude_template_related,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5324,6 +5647,7 @@ class RecordsApi:
         related_record_uuid: Annotated[Optional[StrictStr], Field(description="UUID of a record used for relation-aware filtering. If supplied and the request body contains a filter, that filter will be smartened based on this related record. If no filter is supplied, a default filter will be applied that returns all records related in any way (any relation) to this record.")] = None,
         fields: Annotated[Optional[StrictStr], Field(description="Comma-separated WebpageDTO fields to return (for example: uuid,title). When omitted, the full WebpageDTO is returned.")] = None,
         published_only: Annotated[Optional[StrictBool], Field(description="When true, only returns pages published in the selected environment.")] = None,
+        fallback_to_draft_title: Annotated[Optional[StrictBool], Field(description="Display and search the readable draft title for untitled pages in the editor overview.")] = None,
         exclude_template_related: Annotated[Optional[StrictBool], Field(description="When true, excludes pages whose options mark them as related to a template.")] = None,
         _request_timeout: Union[
             None,
@@ -5352,6 +5676,8 @@ class RecordsApi:
         :type fields: str
         :param published_only: When true, only returns pages published in the selected environment.
         :type published_only: bool
+        :param fallback_to_draft_title: Display and search the readable draft title for untitled pages in the editor overview.
+        :type fallback_to_draft_title: bool
         :param exclude_template_related: When true, excludes pages whose options mark them as related to a template.
         :type exclude_template_related: bool
         :param _request_timeout: timeout setting for this request. If one
@@ -5382,6 +5708,7 @@ class RecordsApi:
             related_record_uuid=related_record_uuid,
             fields=fields,
             published_only=published_only,
+            fallback_to_draft_title=fallback_to_draft_title,
             exclude_template_related=exclude_template_related,
             _request_auth=_request_auth,
             _content_type=_content_type,
@@ -5411,6 +5738,7 @@ class RecordsApi:
         related_record_uuid,
         fields,
         published_only,
+        fallback_to_draft_title,
         exclude_template_related,
         _request_auth,
         _content_type,
@@ -5449,6 +5777,10 @@ class RecordsApi:
         if published_only is not None:
             
             _query_params.append(('publishedOnly', published_only))
+            
+        if fallback_to_draft_title is not None:
+            
+            _query_params.append(('fallbackToDraftTitle', fallback_to_draft_title))
             
         if exclude_template_related is not None:
             
@@ -10120,7 +10452,7 @@ class RecordsApi:
     ) -> SuccessResponseString:
         """Update relation edge properties
 
-        Patches values stored on an existing relation edge. Only keys present in edgeProperties are written; a null value clears a key.
+        Patches values stored on an existing relation edge. Only keys present in edgeProperties are written. A null value clears a key. Send primary alone to change the primary flag on an existing link.
 
         :param from_uuid: (required)
         :type from_uuid: str
@@ -10204,7 +10536,7 @@ class RecordsApi:
     ) -> ApiResponse[SuccessResponseString]:
         """Update relation edge properties
 
-        Patches values stored on an existing relation edge. Only keys present in edgeProperties are written; a null value clears a key.
+        Patches values stored on an existing relation edge. Only keys present in edgeProperties are written. A null value clears a key. Send primary alone to change the primary flag on an existing link.
 
         :param from_uuid: (required)
         :type from_uuid: str
@@ -10288,7 +10620,7 @@ class RecordsApi:
     ) -> RESTResponseType:
         """Update relation edge properties
 
-        Patches values stored on an existing relation edge. Only keys present in edgeProperties are written; a null value clears a key.
+        Patches values stored on an existing relation edge. Only keys present in edgeProperties are written. A null value clears a key. Send primary alone to change the primary flag on an existing link.
 
         :param from_uuid: (required)
         :type from_uuid: str

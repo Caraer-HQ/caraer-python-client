@@ -1,13 +1,13 @@
 # ShowResponseListPropertyDTO
 
-Success response (ShowResponseListPropertyDTO).
+Represents the response for viewing or showing a specific resource.
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**message** | **str** |  | [optional] 
-**data** | **List[object]** |  | [optional] 
+**message** | **str** | A message detailing the result of the operation. | [optional] 
+**data** | [**List[PropertyDTO]**](PropertyDTO.md) | The data payload of the response, if any. | [optional] 
 
 ## Example
 

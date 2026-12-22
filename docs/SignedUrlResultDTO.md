@@ -6,6 +6,7 @@ Generated signed URL for a protected webpage
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**page_url** | **str** |  | [optional] 
 **grant_uuid** | **str** |  | [optional] 
 **token** | **str** |  | [optional] 
 **expires_at** | **int** |  | [optional] 

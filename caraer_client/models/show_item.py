@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from caraer_client.models.relation_column import RelationColumn
 from caraer_client.models.relation_pill_sort import RelationPillSort
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,6 +30,8 @@ class ShowItem(BaseModel):
     DTO representing an item with properties defined for displaying and handling in UI related operations.
     """ # noqa: E501
     relation_sort: Optional[RelationPillSort] = Field(default=None, description="Ordering of related-record pills within this column; does not sort the result rows.", alias="relationSort")
+    relation_properties: Optional[List[RelationColumn]] = Field(default=None, description="Ordered edge properties. Each property on an All column must name its relation.", alias="relationProperties")
+    relation_rows: Optional[StrictBool] = Field(default=None, description="Render one full row per visible link on this column, preserving parent pagination.", alias="relationRows")
     object: Optional[StrictStr] = Field(default=None, description="The name of the object to which this pagination item belongs.", json_schema_extra={"examples": ["User"]})
     relation: Optional[StrictStr] = Field(default=None, description="The relationship between objects.", json_schema_extra={"examples": ["hasProperty"]})
     relation_direction: Optional[StrictStr] = Field(default=None, description="Optional relation direction: outgoing (related→main), incoming (main→related), or omit for undirected.", alias="relationDirection", json_schema_extra={"examples": ["outgoing"]})
@@ -38,7 +41,7 @@ class ShowItem(BaseModel):
     width: Optional[StrictInt] = Field(default=None, description="Width of the item in pixels.", json_schema_extra={"examples": [100]})
     calculation_function: Optional[StrictStr] = Field(default=None, description="Calculation function used to calculate the value of the item.", alias="calculationFunction", json_schema_extra={"examples": ["max"]})
     calculation_result: Optional[Any] = Field(default=None, description="Result of the calculation.", alias="calculationResult", json_schema_extra={"examples": [100]})
-    __properties: ClassVar[List[str]] = ["relationSort", "object", "relation", "relationDirection", "property", "separator", "sticky", "width", "calculationFunction", "calculationResult"]
+    __properties: ClassVar[List[str]] = ["relationSort", "relationProperties", "relationRows", "object", "relation", "relationDirection", "property", "separator", "sticky", "width", "calculationFunction", "calculationResult"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,6 +85,12 @@ class ShowItem(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of relation_sort
         if self.relation_sort:
             _dict['relationSort'] = self.relation_sort.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in relation_properties (list)
+        _items = []
+        if self.relation_properties:
+            for _item_relation_properties in self.relation_properties:
+                _items.append(_item_relation_properties.to_dict() if _item_relation_properties is not None else None)
+            _dict['relationProperties'] = _items
         # set to None if calculation_result (nullable) is None
         # and model_fields_set contains the field
         if self.calculation_result is None and "calculation_result" in self.model_fields_set:
@@ -100,6 +109,8 @@ class ShowItem(BaseModel):
 
         _obj = cls.model_validate({
             "relationSort": RelationPillSort.from_dict(obj["relationSort"]) if obj.get("relationSort") is not None else None,
+            "relationProperties": [RelationColumn.from_dict(_item) for _item in obj["relationProperties"]] if obj.get("relationProperties") is not None else None,
+            "relationRows": obj.get("relationRows"),
             "object": obj.get("object"),
             "relation": obj.get("relation"),
             "relationDirection": obj.get("relationDirection"),

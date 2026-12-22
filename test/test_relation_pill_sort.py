@@ -36,6 +36,9 @@ class TestRelationPillSort(unittest.TestCase):
         if include_optional:
             return RelationPillSort(
                 var_property = 'createdAt',
+                relation = '',
+                edge_property = True,
+                prefer_primary = True,
                 direction = 'ASC'
             )
         else:

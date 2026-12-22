@@ -157,7 +157,12 @@ class TestUpdate(unittest.TestCase):
                                 fields = {
                                     'key' : null
                                     }, 
-                                environment = '', ), )
+                                environment = '', ), 
+                            relation_selection = {
+                                'key' : [
+                                    ''
+                                    ]
+                                }, )
                         }, )
             )
         else:

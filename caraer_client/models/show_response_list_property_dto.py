@@ -19,16 +19,17 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from caraer_client.models.property_dto import PropertyDTO
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
 class ShowResponseListPropertyDTO(BaseModel):
     """
-    Success response (ShowResponseListPropertyDTO).
+    Represents the response for viewing or showing a specific resource.
     """ # noqa: E501
-    message: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["Success"]})
-    data: Optional[List[Dict[str, Any]]] = None
+    message: Optional[StrictStr] = Field(default=None, description="A message detailing the result of the operation.", json_schema_extra={"examples": ["Success"]})
+    data: Optional[List[PropertyDTO]] = Field(default=None, description="The data payload of the response, if any.")
     __properties: ClassVar[List[str]] = ["message", "data"]
 
     model_config = ConfigDict(
@@ -70,6 +71,12 @@ class ShowResponseListPropertyDTO(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in data (list)
+        _items = []
+        if self.data:
+            for _item_data in self.data:
+                _items.append(_item_data.to_dict() if _item_data is not None else None)
+            _dict['data'] = _items
         return _dict
 
     @classmethod
@@ -83,7 +90,7 @@ class ShowResponseListPropertyDTO(BaseModel):
 
         _obj = cls.model_validate({
             "message": obj.get("message"),
-            "data": obj.get("data")
+            "data": [PropertyDTO.from_dict(_item) for _item in obj["data"]] if obj.get("data") is not None else None
         })
         return _obj
 

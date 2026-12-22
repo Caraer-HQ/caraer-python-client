@@ -31,8 +31,19 @@ class SortItem(BaseModel):
     relation: Optional[StrictStr] = Field(default=None, description="The relationship between objects.", json_schema_extra={"examples": ["hasProperty"]})
     relation_direction: Optional[StrictStr] = Field(default=None, description="Optional relation direction: outgoing (related→main), incoming (main→related), or omit for undirected.", alias="relationDirection", json_schema_extra={"examples": ["outgoing"]})
     var_property: Optional[StrictStr] = Field(default=None, description="The name of the property within the object.", alias="property", json_schema_extra={"examples": ["email"]})
+    relation_aggregate: Optional[StrictStr] = Field(default=None, alias="relationAggregate")
     direction: Optional[StrictStr] = Field(default=None, description="The direction for sorting. Can be ASC (ascending) or DESC (descending).", json_schema_extra={"examples": ["ASC"]})
-    __properties: ClassVar[List[str]] = ["object", "relation", "relationDirection", "property", "direction"]
+    __properties: ClassVar[List[str]] = ["object", "relation", "relationDirection", "property", "relationAggregate", "direction"]
+
+    @field_validator('relation_aggregate')
+    def relation_aggregate_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['MIN', 'MAX', 'AVG', 'SUM']):
+            raise ValueError("must be one of enum values ('MIN', 'MAX', 'AVG', 'SUM')")
+        return value
 
     @field_validator('direction')
     def direction_validate_enum(cls, value):
@@ -99,6 +110,7 @@ class SortItem(BaseModel):
             "relation": obj.get("relation"),
             "relationDirection": obj.get("relationDirection"),
             "property": obj.get("property"),
+            "relationAggregate": obj.get("relationAggregate"),
             "direction": obj.get("direction")
         })
         return _obj

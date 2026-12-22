@@ -48,6 +48,32 @@ class TestPreviewItemSettingsDTO(unittest.TestCase):
                     w = 56, 
                     h = 56, ),
                 related_preview = '',
+                relation_fields = {
+                    'key' : [
+                        ''
+                        ]
+                    },
+                relation_selection = {
+                    'key' : [
+                        ''
+                        ]
+                    },
+                relation_property = caraer_client.models.relation_binding.RelationBinding(
+                    relation_uuid = '', 
+                    object_uuid = '', 
+                    property_uuid = '', 
+                    prefer_primary = True, 
+                    sort_property = '', 
+                    sort_direction = '', 
+                    sort_on_relation = True, ),
+                related_record = caraer_client.models.relation_binding.RelationBinding(
+                    relation_uuid = '', 
+                    object_uuid = '', 
+                    property_uuid = '', 
+                    prefer_primary = True, 
+                    sort_property = '', 
+                    sort_direction = '', 
+                    sort_on_relation = True, ),
                 related_display = 'list',
                 additional_related_objects = [
                     caraer_client.models.related_target.RelatedTarget(

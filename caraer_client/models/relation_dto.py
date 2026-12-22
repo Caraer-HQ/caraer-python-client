@@ -20,6 +20,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from caraer_client.models.direction_change import DirectionChange
+from caraer_client.models.property_dto import PropertyDTO
 from caraer_client.models.record import Record
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,6 +32,8 @@ class RelationDTO(BaseModel):
     Data transfer object representing a relation between Caraer objects
     """ # noqa: E501
     record_link_directions: Optional[Dict[str, StrictStr]] = Field(default=None, description="Filter direction by related object name, relative to the related object", alias="recordLinkDirections")
+    direction_changes: Optional[List[DirectionChange]] = Field(default=None, alias="directionChanges")
+    edge_property_definitions: Optional[List[PropertyDTO]] = Field(default=None, description="Ordered fields stored on each link, independent of either record.", alias="edgePropertyDefinitions")
     show_in_record_relations: Optional[StrictBool] = Field(default=None, description="Explicitly show this system relation in record details for its connected objects", alias="showInRecordRelations")
     uuid: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Unique identifier for the entity")
     name: Optional[StrictStr] = Field(default=None, description="Unique identifier name for the relation")
@@ -45,7 +49,7 @@ class RelationDTO(BaseModel):
     objects: Optional[List[CaraerObjectDTO]] = Field(default=None, description="Set of Caraer objects that are part of this relation")
     immutable: Optional[StrictBool] = Field(default=None, description="Whether the relation is immutable")
     editable: Optional[StrictBool] = Field(default=None, description="Whether the relation is editable")
-    __properties: ClassVar[List[str]] = ["recordLinkDirections", "showInRecordRelations", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "description", "objects", "immutable", "editable"]
+    __properties: ClassVar[List[str]] = ["recordLinkDirections", "directionChanges", "edgePropertyDefinitions", "showInRecordRelations", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "description", "objects", "immutable", "editable"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,8 +81,10 @@ class RelationDTO(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "edge_property_definitions",
         ])
 
         _dict = self.model_dump(
@@ -86,6 +92,18 @@ class RelationDTO(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of each item in direction_changes (list)
+        _items = []
+        if self.direction_changes:
+            for _item_direction_changes in self.direction_changes:
+                _items.append(_item_direction_changes.to_dict() if _item_direction_changes is not None else None)
+            _dict['directionChanges'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in edge_property_definitions (list)
+        _items = []
+        if self.edge_property_definitions:
+            for _item_edge_property_definitions in self.edge_property_definitions:
+                _items.append(_item_edge_property_definitions.to_dict() if _item_edge_property_definitions is not None else None)
+            _dict['edgePropertyDefinitions'] = _items
         # override the default output from pydantic by calling `to_dict()` of created_by
         if self.created_by:
             _dict['createdBy'] = self.created_by.to_dict()
@@ -114,6 +132,8 @@ class RelationDTO(BaseModel):
 
         _obj = cls.model_validate({
             "recordLinkDirections": obj.get("recordLinkDirections"),
+            "directionChanges": [DirectionChange.from_dict(_item) for _item in obj["directionChanges"]] if obj.get("directionChanges") is not None else None,
+            "edgePropertyDefinitions": [PropertyDTO.from_dict(_item) for _item in obj["edgePropertyDefinitions"]] if obj.get("edgePropertyDefinitions") is not None else None,
             "showInRecordRelations": obj.get("showInRecordRelations"),
             "uuid": obj.get("uuid"),
             "name": obj.get("name"),

@@ -39,6 +39,7 @@ class TestSortItem(unittest.TestCase):
                 relation = 'hasProperty',
                 relation_direction = 'outgoing',
                 var_property = 'email',
+                relation_aggregate = 'MIN',
                 direction = 'ASC'
             )
         else:

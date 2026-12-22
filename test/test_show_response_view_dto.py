@@ -65,6 +65,15 @@ class TestShowResponseViewDTO(unittest.TestCase):
                     shows = [
                         caraer_client.models.show_item.ShowItem(
                             relation_sort = null, 
+                            relation_properties = [
+                                caraer_client.models.relation_column.RelationColumn(
+                                    property = '', 
+                                    width = 56, 
+                                    relation = '', 
+                                    calculation_function = '', 
+                                    calculation_result = null, )
+                                ], 
+                            relation_rows = True, 
                             object = 'User', 
                             relation = 'hasProperty', 
                             relation_direction = 'outgoing', 
@@ -81,6 +90,7 @@ class TestShowResponseViewDTO(unittest.TestCase):
                             relation = 'hasProperty', 
                             relation_direction = 'outgoing', 
                             property = 'email', 
+                            relation_aggregate = 'MIN', 
                             direction = 'ASC', )
                         ], 
                     limit = 56, 

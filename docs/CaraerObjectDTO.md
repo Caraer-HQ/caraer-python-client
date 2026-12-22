@@ -22,6 +22,7 @@ Name | Type | Description | Notes
 **icon** | **str** | Icon identifier for visual representation of the object | [optional] 
 **default_trait** | **str** | Name of the default trait applied to this object | [optional] 
 **traits** | **List[str]** | List of trait names associated with this object | [optional] 
+**task_status_property** | **str** |  | [optional] 
 **views** | [**List[ViewDTO]**](ViewDTO.md) | List of view configurations for displaying this object | [optional] 
 **properties** | [**List[PropertyDTO]**](PropertyDTO.md) | List of properties defined for this object | [optional] 
 **relations** | [**List[RelationDTO]**](RelationDTO.md) | List of relations this object has with other objects | [optional] 

@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,8 +28,11 @@ class RelationPillSort(BaseModel):
     RelationPillSort
     """ # noqa: E501
     var_property: Optional[StrictStr] = Field(default=None, description="Property of the related object used to order its pills.", alias="property", json_schema_extra={"examples": ["createdAt"]})
+    relation: Optional[StrictStr] = Field(default=None, description="Relation owning the sort field when the column includes all relations.")
+    edge_property: Optional[StrictBool] = Field(default=None, alias="edgeProperty")
+    prefer_primary: Optional[StrictBool] = Field(default=None, alias="preferPrimary")
     direction: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["property", "direction"]
+    __properties: ClassVar[List[str]] = ["property", "relation", "edgeProperty", "preferPrimary", "direction"]
 
     @field_validator('direction')
     def direction_validate_enum(cls, value):
@@ -93,6 +96,9 @@ class RelationPillSort(BaseModel):
 
         _obj = cls.model_validate({
             "property": obj.get("property"),
+            "relation": obj.get("relation"),
+            "edgeProperty": obj.get("edgeProperty"),
+            "preferPrimary": obj.get("preferPrimary"),
             "direction": obj.get("direction")
         })
         return _obj

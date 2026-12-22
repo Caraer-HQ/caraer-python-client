@@ -106,6 +106,18 @@ class TestPreviewItemDTO(unittest.TestCase):
                     divider_rows = 56, 
                     grid_tile = null, 
                     related_preview = '', 
+                    relation_fields = {
+                        'key' : [
+                            ''
+                            ]
+                        }, 
+                    relation_selection = {
+                        'key' : [
+                            ''
+                            ]
+                        }, 
+                    relation_property = null, 
+                    related_record = null, 
                     related_display = 'list', 
                     additional_related_objects = [
                         caraer_client.models.related_target.RelatedTarget(

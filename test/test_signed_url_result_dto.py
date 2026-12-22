@@ -35,6 +35,7 @@ class TestSignedUrlResultDTO(unittest.TestCase):
         model = SignedUrlResultDTO()
         if include_optional:
             return SignedUrlResultDTO(
+                page_url = '',
                 grant_uuid = '',
                 token = '',
                 expires_at = 56,

@@ -46,7 +46,7 @@ class AppBarDTO(BaseModel):
     index: Optional[StrictInt] = Field(default=None, description="Index number for ordering entities")
     capability: Optional[StrictStr] = None
     capability_function: Optional[StrictStr] = Field(default=None, alias="capabilityFunction")
-    location: Optional[StrictStr] = Field(default=None, description="Bar location: RECORD_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT")
+    location: Optional[StrictStr] = Field(default=None, description="Bar location: RECORD_PREVIEW, RECORD_DETAIL_PREVIEW, RECORD_OVERVIEW, RECORD_DETAIL, TOOL_BAR, TRAIT_BAR, RECORD_TRAIT")
     iframe_url: Optional[StrictStr] = Field(default=None, description="URL for iframe-based locations (supports {recordUuid}, {object}, {viewId}, {trait}, {companyUuid} placeholders)", alias="iframeUrl")
     module: Optional[StrictStr] = None
     module_object: Optional[StrictStr] = Field(default=None, alias="moduleObject")
@@ -75,8 +75,8 @@ class AppBarDTO(BaseModel):
         if value is None:
             return value
 
-        if value not in set(['RECORD_PREVIEW', 'RECORD_OVERVIEW', 'RECORD_DETAIL', 'TOOL_BAR', 'TRAIT_BAR', 'RECORD_TRAIT']):
-            raise ValueError("must be one of enum values ('RECORD_PREVIEW', 'RECORD_OVERVIEW', 'RECORD_DETAIL', 'TOOL_BAR', 'TRAIT_BAR', 'RECORD_TRAIT')")
+        if value not in set(['RECORD_PREVIEW', 'RECORD_DETAIL_PREVIEW', 'RECORD_OVERVIEW', 'RECORD_DETAIL', 'TOOL_BAR', 'TRAIT_BAR', 'RECORD_TRAIT']):
+            raise ValueError("must be one of enum values ('RECORD_PREVIEW', 'RECORD_DETAIL_PREVIEW', 'RECORD_OVERVIEW', 'RECORD_DETAIL', 'TOOL_BAR', 'TRAIT_BAR', 'RECORD_TRAIT')")
         return value
 
     model_config = ConfigDict(

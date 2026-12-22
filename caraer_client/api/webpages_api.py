@@ -2459,6 +2459,293 @@ class WebpagesApi:
 
 
     @validate_call
+    def create_staging_preview(
+        self,
+        uuid: StrictStr,
+        environment: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> CreateResponseSignedUrlResultDTO:
+        """Create a one-hour preview link for a staging webpage
+
+
+        :param uuid: (required)
+        :type uuid: str
+        :param environment: (required)
+        :type environment: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_staging_preview_serialize(
+            uuid=uuid,
+            environment=environment,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CreateResponseSignedUrlResultDTO",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def create_staging_preview_with_http_info(
+        self,
+        uuid: StrictStr,
+        environment: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[CreateResponseSignedUrlResultDTO]:
+        """Create a one-hour preview link for a staging webpage
+
+
+        :param uuid: (required)
+        :type uuid: str
+        :param environment: (required)
+        :type environment: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_staging_preview_serialize(
+            uuid=uuid,
+            environment=environment,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CreateResponseSignedUrlResultDTO",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def create_staging_preview_without_preload_content(
+        self,
+        uuid: StrictStr,
+        environment: StrictStr,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Create a one-hour preview link for a staging webpage
+
+
+        :param uuid: (required)
+        :type uuid: str
+        :param environment: (required)
+        :type environment: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_staging_preview_serialize(
+            uuid=uuid,
+            environment=environment,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "CreateResponseSignedUrlResultDTO",
+            '401': "ErrorResponse",
+            '403': "ErrorResponse",
+            '404': "ErrorResponse",
+            '500': "ErrorResponse",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_staging_preview_serialize(
+        self,
+        uuid,
+        environment,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Any] = self.api_client._merge_headers(_headers)
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if uuid is not None:
+            _path_params['uuid'] = uuid
+        # process the query parameters
+        if environment is not None:
+            
+            _query_params.append(('environment', environment))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if not any(key.lower() == 'accept' for key in _header_params):
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'bearerAuth'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/api/v2/webpages/{uuid}/protection/staging-preview',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def create_webpage(
         self,
         webpage_dto: Annotated[WebpageDTO, Field(description="Webpage details")],
@@ -3907,6 +4194,10 @@ class WebpagesApi:
         x_caraer_subdomain: StrictStr,
         x_caraer_environment: Optional[StrictStr] = None,
         x_caraer_primary_environment: Optional[StrictStr] = None,
+        authorization: Optional[StrictStr] = None,
+        page_uuid: Optional[StrictStr] = None,
+        access: Optional[StrictStr] = None,
+        token: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3930,6 +4221,14 @@ class WebpagesApi:
         :type x_caraer_environment: str
         :param x_caraer_primary_environment:
         :type x_caraer_primary_environment: str
+        :param authorization:
+        :type authorization: str
+        :param page_uuid:
+        :type page_uuid: str
+        :param access:
+        :type access: str
+        :param token:
+        :type token: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3956,6 +4255,10 @@ class WebpagesApi:
             x_caraer_subdomain=x_caraer_subdomain,
             x_caraer_environment=x_caraer_environment,
             x_caraer_primary_environment=x_caraer_primary_environment,
+            authorization=authorization,
+            page_uuid=page_uuid,
+            access=access,
+            token=token,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3986,6 +4289,10 @@ class WebpagesApi:
         x_caraer_subdomain: StrictStr,
         x_caraer_environment: Optional[StrictStr] = None,
         x_caraer_primary_environment: Optional[StrictStr] = None,
+        authorization: Optional[StrictStr] = None,
+        page_uuid: Optional[StrictStr] = None,
+        access: Optional[StrictStr] = None,
+        token: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4009,6 +4316,14 @@ class WebpagesApi:
         :type x_caraer_environment: str
         :param x_caraer_primary_environment:
         :type x_caraer_primary_environment: str
+        :param authorization:
+        :type authorization: str
+        :param page_uuid:
+        :type page_uuid: str
+        :param access:
+        :type access: str
+        :param token:
+        :type token: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4035,6 +4350,10 @@ class WebpagesApi:
             x_caraer_subdomain=x_caraer_subdomain,
             x_caraer_environment=x_caraer_environment,
             x_caraer_primary_environment=x_caraer_primary_environment,
+            authorization=authorization,
+            page_uuid=page_uuid,
+            access=access,
+            token=token,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4065,6 +4384,10 @@ class WebpagesApi:
         x_caraer_subdomain: StrictStr,
         x_caraer_environment: Optional[StrictStr] = None,
         x_caraer_primary_environment: Optional[StrictStr] = None,
+        authorization: Optional[StrictStr] = None,
+        page_uuid: Optional[StrictStr] = None,
+        access: Optional[StrictStr] = None,
+        token: Optional[StrictStr] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4088,6 +4411,14 @@ class WebpagesApi:
         :type x_caraer_environment: str
         :param x_caraer_primary_environment:
         :type x_caraer_primary_environment: str
+        :param authorization:
+        :type authorization: str
+        :param page_uuid:
+        :type page_uuid: str
+        :param access:
+        :type access: str
+        :param token:
+        :type token: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4114,6 +4445,10 @@ class WebpagesApi:
             x_caraer_subdomain=x_caraer_subdomain,
             x_caraer_environment=x_caraer_environment,
             x_caraer_primary_environment=x_caraer_primary_environment,
+            authorization=authorization,
+            page_uuid=page_uuid,
+            access=access,
+            token=token,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4139,6 +4474,10 @@ class WebpagesApi:
         x_caraer_subdomain,
         x_caraer_environment,
         x_caraer_primary_environment,
+        authorization,
+        page_uuid,
+        access,
+        token,
         _request_auth,
         _content_type,
         _headers,
@@ -4161,6 +4500,18 @@ class WebpagesApi:
 
         # process the path parameters
         # process the query parameters
+        if page_uuid is not None:
+            
+            _query_params.append(('pageUuid', page_uuid))
+            
+        if access is not None:
+            
+            _query_params.append(('access', access))
+            
+        if token is not None:
+            
+            _query_params.append(('token', token))
+            
         # process the header parameters
         if x_caraer_subdomain is not None:
             self.api_client._set_header(_header_params, 'X-Caraer-Subdomain', x_caraer_subdomain)
@@ -4168,6 +4519,8 @@ class WebpagesApi:
             self.api_client._set_header(_header_params, 'X-Caraer-Environment', x_caraer_environment)
         if x_caraer_primary_environment is not None:
             self.api_client._set_header(_header_params, 'X-Caraer-Primary-Environment', x_caraer_primary_environment)
+        if authorization is not None:
+            self.api_client._set_header(_header_params, 'Authorization', authorization)
         # process the form parameters
         # process the body parameter
 

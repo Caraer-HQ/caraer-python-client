@@ -280,6 +280,7 @@ class TestMappingItemDTO(unittest.TestCase):
                     traits = [
                         ''
                         ], 
+                    task_status_property = '', 
                     views = [
                         caraer_client.models.view_dto.ViewDTO(
                             creation_request_id = '', 
@@ -310,6 +311,15 @@ class TestMappingItemDTO(unittest.TestCase):
                             shows = [
                                 caraer_client.models.show_item.ShowItem(
                                     relation_sort = null, 
+                                    relation_properties = [
+                                        caraer_client.models.relation_column.RelationColumn(
+                                            property = '', 
+                                            width = 56, 
+                                            relation = '', 
+                                            calculation_function = '', 
+                                            calculation_result = null, )
+                                        ], 
+                                    relation_rows = True, 
                                     object = 'User', 
                                     relation = 'hasProperty', 
                                     relation_direction = 'outgoing', 
@@ -326,6 +336,7 @@ class TestMappingItemDTO(unittest.TestCase):
                                     relation = 'hasProperty', 
                                     relation_direction = 'outgoing', 
                                     property = 'email', 
+                                    relation_aggregate = 'MIN', 
                                     direction = 'ASC', )
                                 ], 
                             limit = 56, 
@@ -519,6 +530,64 @@ class TestMappingItemDTO(unittest.TestCase):
                             record_link_directions = {
                                 'key' : ''
                                 }, 
+                            direction_changes = [
+                                caraer_client.models.direction_change.DirectionChange(
+                                    object_uuid = '', 
+                                    expected = 'incoming', 
+                                    direction = 'incoming', )
+                                ], 
+                            edge_property_definitions = [
+                                caraer_client.models.property_dto.PropertyDTO(
+                                    property_history_available = True, 
+                                    uuid = '0', 
+                                    name = '', 
+                                    label = '', 
+                                    created_at = 56, 
+                                    created_by = null, 
+                                    updated_at = 56, 
+                                    updated_by = null, 
+                                    deleted_at = 56, 
+                                    deleted_by = null, 
+                                    index = 56, 
+                                    description = '', 
+                                    type = '', 
+                                    options = [
+                                        caraer_client.models.property_option.PropertyOption(
+                                            name = '', 
+                                            label = '', 
+                                            icon = '', 
+                                            color = '', 
+                                            disabled = True, 
+                                            completed = True, 
+                                            used_in = caraer_client.models.used_in_result.UsedInResult(
+                                                record_uuids = [
+                                                    ''
+                                                    ], 
+                                                count = 56, ), )
+                                        ], 
+                                    group = '', 
+                                    format = null, 
+                                    rules = [
+                                        ''
+                                        ], 
+                                    immutable = True, 
+                                    hidden = True, 
+                                    lifecycle_active = True, 
+                                    required_filter = null, 
+                                    non_public = True, 
+                                    indexed = True, 
+                                    editable = True, 
+                                    format_settings = {
+                                        'key' : null
+                                        }, 
+                                    used_in = null, 
+                                    icon = '', 
+                                    webpage_public = True, 
+                                    embeddable = True, 
+                                    sensitive = True, 
+                                    min_and_max_value = null, 
+                                    pinned = True, )
+                                ], 
                             show_in_record_relations = True, 
                             uuid = '0', 
                             name = '', 
@@ -553,6 +622,7 @@ class TestMappingItemDTO(unittest.TestCase):
                                     traits = [
                                         ''
                                         ], 
+                                    task_status_property = '', 
                                     views = [
                                         caraer_client.models.view_dto.ViewDTO(
                                             creation_request_id = '', 
@@ -583,6 +653,15 @@ class TestMappingItemDTO(unittest.TestCase):
                                             shows = [
                                                 caraer_client.models.show_item.ShowItem(
                                                     relation_sort = null, 
+                                                    relation_properties = [
+                                                        caraer_client.models.relation_column.RelationColumn(
+                                                            property = '', 
+                                                            width = 56, 
+                                                            relation = '', 
+                                                            calculation_function = '', 
+                                                            calculation_result = null, )
+                                                        ], 
+                                                    relation_rows = True, 
                                                     object = 'User', 
                                                     relation = 'hasProperty', 
                                                     relation_direction = 'outgoing', 
@@ -599,6 +678,7 @@ class TestMappingItemDTO(unittest.TestCase):
                                                     relation = 'hasProperty', 
                                                     relation_direction = 'outgoing', 
                                                     property = 'email', 
+                                                    relation_aggregate = 'MIN', 
                                                     direction = 'ASC', )
                                                 ], 
                                             limit = 56, 
@@ -825,6 +905,7 @@ class TestMappingItemDTO(unittest.TestCase):
                             traits = [
                                 ''
                                 ], 
+                            task_status_property = '', 
                             views = [
                                 caraer_client.models.view_dto.ViewDTO(
                                     creation_request_id = '', 
@@ -855,6 +936,15 @@ class TestMappingItemDTO(unittest.TestCase):
                                     shows = [
                                         caraer_client.models.show_item.ShowItem(
                                             relation_sort = null, 
+                                            relation_properties = [
+                                                caraer_client.models.relation_column.RelationColumn(
+                                                    property = '', 
+                                                    width = 56, 
+                                                    relation = '', 
+                                                    calculation_function = '', 
+                                                    calculation_result = null, )
+                                                ], 
+                                            relation_rows = True, 
                                             object = 'User', 
                                             relation = 'hasProperty', 
                                             relation_direction = 'outgoing', 
@@ -871,6 +961,7 @@ class TestMappingItemDTO(unittest.TestCase):
                                             relation = 'hasProperty', 
                                             relation_direction = 'outgoing', 
                                             property = 'email', 
+                                            relation_aggregate = 'MIN', 
                                             direction = 'ASC', )
                                         ], 
                                     limit = 56, 
@@ -1064,6 +1155,64 @@ class TestMappingItemDTO(unittest.TestCase):
                                     record_link_directions = {
                                         'key' : ''
                                         }, 
+                                    direction_changes = [
+                                        caraer_client.models.direction_change.DirectionChange(
+                                            object_uuid = '', 
+                                            expected = 'incoming', 
+                                            direction = 'incoming', )
+                                        ], 
+                                    edge_property_definitions = [
+                                        caraer_client.models.property_dto.PropertyDTO(
+                                            property_history_available = True, 
+                                            uuid = '0', 
+                                            name = '', 
+                                            label = '', 
+                                            created_at = 56, 
+                                            created_by = null, 
+                                            updated_at = 56, 
+                                            updated_by = null, 
+                                            deleted_at = 56, 
+                                            deleted_by = null, 
+                                            index = 56, 
+                                            description = '', 
+                                            type = '', 
+                                            options = [
+                                                caraer_client.models.property_option.PropertyOption(
+                                                    name = '', 
+                                                    label = '', 
+                                                    icon = '', 
+                                                    color = '', 
+                                                    disabled = True, 
+                                                    completed = True, 
+                                                    used_in = caraer_client.models.used_in_result.UsedInResult(
+                                                        record_uuids = [
+                                                            ''
+                                                            ], 
+                                                        count = 56, ), )
+                                                ], 
+                                            group = '', 
+                                            format = null, 
+                                            rules = [
+                                                ''
+                                                ], 
+                                            immutable = True, 
+                                            hidden = True, 
+                                            lifecycle_active = True, 
+                                            required_filter = null, 
+                                            non_public = True, 
+                                            indexed = True, 
+                                            editable = True, 
+                                            format_settings = {
+                                                'key' : null
+                                                }, 
+                                            used_in = null, 
+                                            icon = '', 
+                                            webpage_public = True, 
+                                            embeddable = True, 
+                                            sensitive = True, 
+                                            min_and_max_value = null, 
+                                            pinned = True, )
+                                        ], 
                                     show_in_record_relations = True, 
                                     uuid = '0', 
                                     name = '', 

@@ -82,6 +82,13 @@ class TestWebpagesApi(unittest.TestCase):
         """
         pass
 
+    def test_create_staging_preview(self) -> None:
+        """Test case for create_staging_preview
+
+        Create a one-hour preview link for a staging webpage
+        """
+        pass
+
     def test_create_webpage(self) -> None:
         """Test case for create_webpage
 

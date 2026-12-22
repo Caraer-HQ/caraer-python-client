@@ -124,6 +124,13 @@ class TestRecordsApi(unittest.TestCase):
         """
         pass
 
+    def test_formula_preview(self) -> None:
+        """Test case for formula_preview
+
+        Evaluate an unsaved formula against one visible record
+        """
+        pass
+
     def test_index(self) -> None:
         """Test case for index
 

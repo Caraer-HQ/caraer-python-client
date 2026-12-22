@@ -7,6 +7,8 @@ Data transfer object representing a relation between Caraer objects
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **record_link_directions** | **Dict[str, str]** | Filter direction by related object name, relative to the related object | [optional] 
+**direction_changes** | [**List[DirectionChange]**](DirectionChange.md) |  | [optional] 
+**edge_property_definitions** | [**List[PropertyDTO]**](PropertyDTO.md) | Ordered fields stored on each link, independent of either record. | [optional] [readonly] 
 **show_in_record_relations** | **bool** | Explicitly show this system relation in record details for its connected objects | [optional] 
 **uuid** | **str** | Unique identifier for the entity | 
 **name** | **str** | Unique identifier name for the relation | [optional] 

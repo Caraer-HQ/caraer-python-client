@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from caraer_client.models.grid_tile import GridTile
 from caraer_client.models.related_target import RelatedTarget
+from caraer_client.models.relation_binding import RelationBinding
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -38,6 +39,10 @@ class PreviewItemSettingsDTO(BaseModel):
     divider_rows: Optional[StrictInt] = Field(default=None, description="Rows covered by a vertical divider, including its starting row. Defaults to one.", alias="dividerRows")
     grid_tile: Optional[GridTile] = Field(default=None, description="Optional placement in the 12-column preview grid. Coordinates start at zero. Absent for automatic sizing.", alias="gridTile")
     related_preview: Optional[StrictStr] = Field(default=None, description="Related record preview identifier. V2 defaults to pill.", alias="relatedPreview")
+    relation_fields: Optional[Dict[str, List[StrictStr]]] = Field(default=None, alias="relationFields")
+    relation_selection: Optional[Dict[str, List[StrictStr]]] = Field(default=None, alias="relationSelection")
+    relation_property: Optional[RelationBinding] = Field(default=None, description="Read-only value of one property on a linked record edge.", alias="relationProperty")
+    related_record: Optional[RelationBinding] = Field(default=None, description="One linked record label and a count of other records.", alias="relatedRecord")
     related_display: Optional[StrictStr] = Field(default=None, description="Layout for related records. Defaults to list.", alias="relatedDisplay")
     additional_related_objects: Optional[List[RelatedTarget]] = Field(default=None, description="Subsequent related objects in display order, after relatedObject.", alias="additionalRelatedObjects")
     help_text: Optional[StrictStr] = Field(default=None, description="The help text of the preview item.", alias="helpText")
@@ -46,7 +51,7 @@ class PreviewItemSettingsDTO(BaseModel):
     show_border: Optional[StrictBool] = Field(default=None, description="Whether the preview item should show the border around the select option.", alias="showBorder")
     button_type: Optional[StrictStr] = Field(default=None, description="What type the button should be (primary, secondary or tertiary)", alias="buttonType")
     show_favicon: Optional[StrictBool] = Field(default=None, description="Whether to show the favicon of the button URL.", alias="showFavicon")
-    __properties: ClassVar[List[str]] = ["showIcon", "iconPadding", "iconColor", "iconSize", "defaultValue", "editable", "dividerRows", "gridTile", "relatedPreview", "relatedDisplay", "additionalRelatedObjects", "helpText", "paragraph", "showColor", "showBorder", "buttonType", "showFavicon"]
+    __properties: ClassVar[List[str]] = ["showIcon", "iconPadding", "iconColor", "iconSize", "defaultValue", "editable", "dividerRows", "gridTile", "relatedPreview", "relationFields", "relationSelection", "relationProperty", "relatedRecord", "relatedDisplay", "additionalRelatedObjects", "helpText", "paragraph", "showColor", "showBorder", "buttonType", "showFavicon"]
 
     @field_validator('related_display')
     def related_display_validate_enum(cls, value):
@@ -100,6 +105,12 @@ class PreviewItemSettingsDTO(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of grid_tile
         if self.grid_tile:
             _dict['gridTile'] = self.grid_tile.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of relation_property
+        if self.relation_property:
+            _dict['relationProperty'] = self.relation_property.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of related_record
+        if self.related_record:
+            _dict['relatedRecord'] = self.related_record.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in additional_related_objects (list)
         _items = []
         if self.additional_related_objects:
@@ -127,6 +138,10 @@ class PreviewItemSettingsDTO(BaseModel):
             "dividerRows": obj.get("dividerRows"),
             "gridTile": GridTile.from_dict(obj["gridTile"]) if obj.get("gridTile") is not None else None,
             "relatedPreview": obj.get("relatedPreview"),
+            "relationFields": obj.get("relationFields"),
+            "relationSelection": obj.get("relationSelection"),
+            "relationProperty": RelationBinding.from_dict(obj["relationProperty"]) if obj.get("relationProperty") is not None else None,
+            "relatedRecord": RelationBinding.from_dict(obj["relatedRecord"]) if obj.get("relatedRecord") is not None else None,
             "relatedDisplay": obj.get("relatedDisplay"),
             "additionalRelatedObjects": [RelatedTarget.from_dict(_item) for _item in obj["additionalRelatedObjects"]] if obj.get("additionalRelatedObjects") is not None else None,
             "helpText": obj.get("helpText"),

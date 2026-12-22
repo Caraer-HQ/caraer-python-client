@@ -27,11 +27,12 @@ class SignedUrlResultDTO(BaseModel):
     """
     Generated signed URL for a protected webpage
     """ # noqa: E501
+    page_url: Optional[StrictStr] = Field(default=None, alias="pageUrl")
     grant_uuid: Optional[StrictStr] = Field(default=None, alias="grantUuid")
     token: Optional[StrictStr] = None
     expires_at: Optional[StrictInt] = Field(default=None, alias="expiresAt")
     var_query_params: Optional[StrictStr] = Field(default=None, alias="queryParams")
-    __properties: ClassVar[List[str]] = ["grantUuid", "token", "expiresAt", "queryParams"]
+    __properties: ClassVar[List[str]] = ["pageUrl", "grantUuid", "token", "expiresAt", "queryParams"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -84,6 +85,7 @@ class SignedUrlResultDTO(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "pageUrl": obj.get("pageUrl"),
             "grantUuid": obj.get("grantUuid"),
             "token": obj.get("token"),
             "expiresAt": obj.get("expiresAt"),

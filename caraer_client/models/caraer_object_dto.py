@@ -47,6 +47,7 @@ class CaraerObjectDTO(BaseModel):
     icon: Optional[StrictStr] = Field(default=None, description="Icon identifier for visual representation of the object")
     default_trait: Optional[StrictStr] = Field(default=None, description="Name of the default trait applied to this object", alias="defaultTrait")
     traits: Optional[List[StrictStr]] = Field(default=None, description="List of trait names associated with this object")
+    task_status_property: Optional[StrictStr] = Field(default=None, alias="taskStatusProperty")
     views: Optional[List[ViewDTO]] = Field(default=None, description="List of view configurations for displaying this object")
     properties: Optional[List[PropertyDTO]] = Field(default=None, description="List of properties defined for this object")
     relations: Optional[List[RelationDTO]] = Field(default=None, description="List of relations this object has with other objects")
@@ -55,7 +56,7 @@ class CaraerObjectDTO(BaseModel):
     editable: Optional[StrictBool] = Field(default=None, description="When false, the object schema cannot be updated or deleted via the API")
     number_id_enabled: Optional[StrictBool] = Field(default=None, description="Permanently enable company-wide Number ID generation for this object and its descendants", alias="numberIdEnabled")
     number_id_backfill_status: Optional[StrictStr] = Field(default=None, description="Existing-record numbering status: PENDING, COMPLETE, or FAILED", alias="numberIdBackfillStatus")
-    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "plural", "description", "groups", "icon", "defaultTrait", "traits", "views", "properties", "relations", "suites", "extendsTo", "editable", "numberIdEnabled", "numberIdBackfillStatus"]
+    __properties: ClassVar[List[str]] = ["uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "plural", "description", "groups", "icon", "defaultTrait", "traits", "taskStatusProperty", "views", "properties", "relations", "suites", "extendsTo", "editable", "numberIdEnabled", "numberIdBackfillStatus"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -159,6 +160,7 @@ class CaraerObjectDTO(BaseModel):
             "icon": obj.get("icon"),
             "defaultTrait": obj.get("defaultTrait"),
             "traits": obj.get("traits"),
+            "taskStatusProperty": obj.get("taskStatusProperty"),
             "views": [ViewDTO.from_dict(_item) for _item in obj["views"]] if obj.get("views") is not None else None,
             "properties": [PropertyDTO.from_dict(_item) for _item in obj["properties"]] if obj.get("properties") is not None else None,
             "relations": [RelationDTO.from_dict(_item) for _item in obj["relations"]] if obj.get("relations") is not None else None,

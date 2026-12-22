@@ -6,6 +6,9 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **var_property** | **str** | Property of the related object used to order its pills. | [optional] 
+**relation** | **str** | Relation owning the sort field when the column includes all relations. | [optional] 
+**edge_property** | **bool** |  | [optional] 
+**prefer_primary** | **bool** |  | [optional] 
 **direction** | **str** |  | [optional] 
 
 ## Example

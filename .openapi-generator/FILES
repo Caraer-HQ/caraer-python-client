@@ -141,6 +141,7 @@ caraer_client/models/company_details_dto.py
 caraer_client/models/company_dto.py
 caraer_client/models/conflicting_record.py
 caraer_client/models/connection_state.py
+caraer_client/models/contribution.py
 caraer_client/models/copy_properties_to_object_request.py
 caraer_client/models/copy_property_to_environments_request.py
 caraer_client/models/create_company_request.py
@@ -156,6 +157,7 @@ caraer_client/models/create_response_app_schedule_dto.py
 caraer_client/models/create_response_calendar_record_dto.py
 caraer_client/models/create_response_feed_dto.py
 caraer_client/models/create_response_map_string_string.py
+caraer_client/models/create_response_property_dto.py
 caraer_client/models/create_response_signed_url_result_dto.py
 caraer_client/models/create_signed_url_request.py
 caraer_client/models/criterion_score.py
@@ -183,6 +185,7 @@ caraer_client/models/developer_sandbox_dto.py
 caraer_client/models/device_approve_request.py
 caraer_client/models/device_poll_request.py
 caraer_client/models/digital_identity_dto.py
+caraer_client/models/direction_change.py
 caraer_client/models/download.py
 caraer_client/models/draft.py
 caraer_client/models/duration.py
@@ -217,6 +220,7 @@ caraer_client/models/form_dto.py
 caraer_client/models/form_item_dto.py
 caraer_client/models/form_relation_dto.py
 caraer_client/models/form_with_ai_prompt_dto.py
+caraer_client/models/formula.py
 caraer_client/models/graph_path_evidence.py
 caraer_client/models/graph_traversal_spec.py
 caraer_client/models/grid_item_dto.py
@@ -309,6 +313,7 @@ caraer_client/models/progress.py
 caraer_client/models/project_build_dto.py
 caraer_client/models/project_deploy_dto.py
 caraer_client/models/prompt.py
+caraer_client/models/property_changes.py
 caraer_client/models/property_dto.py
 caraer_client/models/property_dto_format.py
 caraer_client/models/property_format.py
@@ -322,6 +327,7 @@ caraer_client/models/react_examples_request.py
 caraer_client/models/receipt.py
 caraer_client/models/receipt_envelope.py
 caraer_client/models/record.py
+caraer_client/models/record_create_response.py
 caraer_client/models/record_dto.py
 caraer_client/models/record_pagination_request.py
 caraer_client/models/record_preview_sample.py
@@ -336,6 +342,7 @@ caraer_client/models/refresh.py
 caraer_client/models/refresh_token_request.py
 caraer_client/models/register_request.py
 caraer_client/models/related_target.py
+caraer_client/models/relation_binding.py
 caraer_client/models/relation_capabilities.py
 caraer_client/models/relation_capability_edge.py
 caraer_client/models/relation_capability_edges.py
@@ -344,6 +351,7 @@ caraer_client/models/relation_capability_pair.py
 caraer_client/models/relation_capability_pair_capability.py
 caraer_client/models/relation_capability_primary.py
 caraer_client/models/relation_capability_request.py
+caraer_client/models/relation_column.py
 caraer_client/models/relation_dto.py
 caraer_client/models/relation_edge_request_dto.py
 caraer_client/models/relation_pill_sort.py
@@ -358,6 +366,7 @@ caraer_client/models/restore_response_saved_filter_dto.py
 caraer_client/models/restore_response_team_dto.py
 caraer_client/models/restore_response_view_dto.py
 caraer_client/models/restore_result.py
+caraer_client/models/result.py
 caraer_client/models/results.py
 caraer_client/models/retirement_request.py
 caraer_client/models/review_request.py
@@ -449,6 +458,7 @@ caraer_client/models/show_response_redirect.py
 caraer_client/models/show_response_relation_capabilities.py
 caraer_client/models/show_response_relation_dto.py
 caraer_client/models/show_response_restore_result.py
+caraer_client/models/show_response_result.py
 caraer_client/models/show_response_results.py
 caraer_client/models/show_response_saved_filter_dto.py
 caraer_client/models/show_response_serverless_function_dto.py
@@ -519,6 +529,7 @@ caraer_client/models/success_response_list_usage.py
 caraer_client/models/success_response_map_string_boolean.py
 caraer_client/models/success_response_map_string_integer.py
 caraer_client/models/success_response_map_string_object.py
+caraer_client/models/success_response_map_string_string.py
 caraer_client/models/success_response_navigation_dto.py
 caraer_client/models/success_response_object.py
 caraer_client/models/success_response_page.py
@@ -553,6 +564,7 @@ caraer_client/models/update_lifecycle_properties_dto.py
 caraer_client/models/update_response.py
 caraer_client/models/update_response_feed_dto.py
 caraer_client/models/update_response_object.py
+caraer_client/models/update_response_property_dto.py
 caraer_client/models/update_response_property_option.py
 caraer_client/models/url.py
 caraer_client/models/usage.py
@@ -693,6 +705,7 @@ docs/CompanyDTO.md
 docs/CompanyDetailsDTO.md
 docs/ConflictingRecord.md
 docs/ConnectionState.md
+docs/Contribution.md
 docs/CopyPropertiesToObjectRequest.md
 docs/CopyPropertyToEnvironmentsRequest.md
 docs/CreateCompanyRequest.md
@@ -708,6 +721,7 @@ docs/CreateResponseAppScheduleDTO.md
 docs/CreateResponseCalendarRecordDTO.md
 docs/CreateResponseFeedDTO.md
 docs/CreateResponseMapStringString.md
+docs/CreateResponsePropertyDTO.md
 docs/CreateResponseSignedUrlResultDTO.md
 docs/CreateSignedUrlRequest.md
 docs/CriterionScore.md
@@ -736,6 +750,7 @@ docs/DeveloperSandboxesApi.md
 docs/DeviceApproveRequest.md
 docs/DevicePollRequest.md
 docs/DigitalIdentityDTO.md
+docs/DirectionChange.md
 docs/Download.md
 docs/Draft.md
 docs/Duration.md
@@ -774,6 +789,7 @@ docs/FormItemDTO.md
 docs/FormRelationDTO.md
 docs/FormWithAiPromptDTO.md
 docs/FormsApi.md
+docs/Formula.md
 docs/GraphPathEvidence.md
 docs/GraphTraversalSpec.md
 docs/GridItemDTO.md
@@ -872,6 +888,7 @@ docs/ProjectBuildDTO.md
 docs/ProjectDeployDTO.md
 docs/Prompt.md
 docs/PropertyApi.md
+docs/PropertyChanges.md
 docs/PropertyDTO.md
 docs/PropertyDTOFormat.md
 docs/PropertyFormat.md
@@ -885,6 +902,7 @@ docs/ReactExamplesRequest.md
 docs/Receipt.md
 docs/ReceiptEnvelope.md
 docs/Record.md
+docs/RecordCreateResponse.md
 docs/RecordDTO.md
 docs/RecordPaginationRequest.md
 docs/RecordPreviewSample.md
@@ -900,6 +918,7 @@ docs/Refresh.md
 docs/RefreshTokenRequest.md
 docs/RegisterRequest.md
 docs/RelatedTarget.md
+docs/RelationBinding.md
 docs/RelationCapabilities.md
 docs/RelationCapabilityEdge.md
 docs/RelationCapabilityEdges.md
@@ -908,6 +927,7 @@ docs/RelationCapabilityPair.md
 docs/RelationCapabilityPairCapability.md
 docs/RelationCapabilityPrimary.md
 docs/RelationCapabilityRequest.md
+docs/RelationColumn.md
 docs/RelationDTO.md
 docs/RelationEdgeRequestDTO.md
 docs/RelationPillSort.md
@@ -923,6 +943,7 @@ docs/RestoreResponseSavedFilterDTO.md
 docs/RestoreResponseTeamDTO.md
 docs/RestoreResponseViewDTO.md
 docs/RestoreResult.md
+docs/Result.md
 docs/Results.md
 docs/RetirementRequest.md
 docs/ReviewRequest.md
@@ -1015,6 +1036,7 @@ docs/ShowResponseRedirect.md
 docs/ShowResponseRelationCapabilities.md
 docs/ShowResponseRelationDTO.md
 docs/ShowResponseRestoreResult.md
+docs/ShowResponseResult.md
 docs/ShowResponseResults.md
 docs/ShowResponseSavedFilterDTO.md
 docs/ShowResponseServerlessFunctionDTO.md
@@ -1085,6 +1107,7 @@ docs/SuccessResponseListUsage.md
 docs/SuccessResponseMapStringBoolean.md
 docs/SuccessResponseMapStringInteger.md
 docs/SuccessResponseMapStringObject.md
+docs/SuccessResponseMapStringString.md
 docs/SuccessResponseNavigationDTO.md
 docs/SuccessResponseObject.md
 docs/SuccessResponsePage.md
@@ -1121,6 +1144,7 @@ docs/UpdateLifecyclePropertiesDTO.md
 docs/UpdateResponse.md
 docs/UpdateResponseFeedDTO.md
 docs/UpdateResponseObject.md
+docs/UpdateResponsePropertyDTO.md
 docs/UpdateResponsePropertyOption.md
 docs/Url.md
 docs/Usage.md
@@ -1269,6 +1293,7 @@ test/test_company_details_dto.py
 test/test_company_dto.py
 test/test_conflicting_record.py
 test/test_connection_state.py
+test/test_contribution.py
 test/test_copy_properties_to_object_request.py
 test/test_copy_property_to_environments_request.py
 test/test_create_company_request.py
@@ -1284,6 +1309,7 @@ test/test_create_response_app_schedule_dto.py
 test/test_create_response_calendar_record_dto.py
 test/test_create_response_feed_dto.py
 test/test_create_response_map_string_string.py
+test/test_create_response_property_dto.py
 test/test_create_response_signed_url_result_dto.py
 test/test_create_signed_url_request.py
 test/test_criterion_score.py
@@ -1313,6 +1339,7 @@ test/test_developer_sandboxes_api.py
 test/test_device_approve_request.py
 test/test_device_poll_request.py
 test/test_digital_identity_dto.py
+test/test_direction_change.py
 test/test_download.py
 test/test_draft.py
 test/test_duration.py
@@ -1351,6 +1378,7 @@ test/test_form_item_dto.py
 test/test_form_relation_dto.py
 test/test_form_with_ai_prompt_dto.py
 test/test_forms_api.py
+test/test_formula.py
 test/test_graph_path_evidence.py
 test/test_graph_traversal_spec.py
 test/test_grid_item_dto.py
@@ -1449,6 +1477,7 @@ test/test_project_build_dto.py
 test/test_project_deploy_dto.py
 test/test_prompt.py
 test/test_property_api.py
+test/test_property_changes.py
 test/test_property_dto.py
 test/test_property_dto_format.py
 test/test_property_format.py
@@ -1462,6 +1491,7 @@ test/test_react_examples_request.py
 test/test_receipt.py
 test/test_receipt_envelope.py
 test/test_record.py
+test/test_record_create_response.py
 test/test_record_dto.py
 test/test_record_pagination_request.py
 test/test_record_preview_sample.py
@@ -1477,6 +1507,7 @@ test/test_refresh.py
 test/test_refresh_token_request.py
 test/test_register_request.py
 test/test_related_target.py
+test/test_relation_binding.py
 test/test_relation_capabilities.py
 test/test_relation_capability_edge.py
 test/test_relation_capability_edges.py
@@ -1485,6 +1516,7 @@ test/test_relation_capability_pair.py
 test/test_relation_capability_pair_capability.py
 test/test_relation_capability_primary.py
 test/test_relation_capability_request.py
+test/test_relation_column.py
 test/test_relation_dto.py
 test/test_relation_edge_request_dto.py
 test/test_relation_pill_sort.py
@@ -1500,6 +1532,7 @@ test/test_restore_response_saved_filter_dto.py
 test/test_restore_response_team_dto.py
 test/test_restore_response_view_dto.py
 test/test_restore_result.py
+test/test_result.py
 test/test_results.py
 test/test_retirement_request.py
 test/test_review_request.py
@@ -1592,6 +1625,7 @@ test/test_show_response_redirect.py
 test/test_show_response_relation_capabilities.py
 test/test_show_response_relation_dto.py
 test/test_show_response_restore_result.py
+test/test_show_response_result.py
 test/test_show_response_results.py
 test/test_show_response_saved_filter_dto.py
 test/test_show_response_serverless_function_dto.py
@@ -1662,6 +1696,7 @@ test/test_success_response_list_usage.py
 test/test_success_response_map_string_boolean.py
 test/test_success_response_map_string_integer.py
 test/test_success_response_map_string_object.py
+test/test_success_response_map_string_string.py
 test/test_success_response_navigation_dto.py
 test/test_success_response_object.py
 test/test_success_response_page.py
@@ -1698,6 +1733,7 @@ test/test_update_lifecycle_properties_dto.py
 test/test_update_response.py
 test/test_update_response_feed_dto.py
 test/test_update_response_object.py
+test/test_update_response_property_dto.py
 test/test_update_response_property_option.py
 test/test_url.py
 test/test_usage.py

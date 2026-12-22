@@ -36,7 +36,8 @@ class Tile(BaseModel):
     preview: Optional[StrictStr] = None
     widget: Optional[AnalyticsWidgetConfig] = None
     record_module: Optional[CmsPreviewConfiguration] = Field(default=None, alias="recordModule")
-    __properties: ClassVar[List[str]] = ["x", "y", "w", "h", "preview", "widget", "recordModule"]
+    relation_selection: Optional[Dict[str, List[StrictStr]]] = Field(default=None, alias="relationSelection")
+    __properties: ClassVar[List[str]] = ["x", "y", "w", "h", "preview", "widget", "recordModule", "relationSelection"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -101,7 +102,8 @@ class Tile(BaseModel):
             "h": obj.get("h"),
             "preview": obj.get("preview"),
             "widget": AnalyticsWidgetConfig.from_dict(obj["widget"]) if obj.get("widget") is not None else None,
-            "recordModule": CmsPreviewConfiguration.from_dict(obj["recordModule"]) if obj.get("recordModule") is not None else None
+            "recordModule": CmsPreviewConfiguration.from_dict(obj["recordModule"]) if obj.get("recordModule") is not None else None,
+            "relationSelection": obj.get("relationSelection")
         })
         return _obj
 

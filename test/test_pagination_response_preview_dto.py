@@ -42,7 +42,16 @@ class TestPaginationResponsePreviewDTO(unittest.TestCase):
                         object = null, 
                         record_uuid = 'abcdef12-3456-7890-abcd-ef1234567890', 
                         primary = True, 
+                        relation_created_at = 56, 
                         edge_properties = {partstat=ACCEPTED}, 
+                        relation_edges = {
+                            'key' : {
+                                'key' : null
+                                }
+                            }, 
+                        relation_primaries = {
+                            'key' : True
+                            }, 
                         grid = [
                             [
                                 caraer_client.models.preview_item_dto.PreviewItemDTO(

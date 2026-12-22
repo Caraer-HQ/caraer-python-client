@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "2.0.926"
+__version__ = "2.0.938"
 
 # Define package exports
 __all__ = [
@@ -158,6 +158,7 @@ __all__ = [
     "CompanyDetailsDTO",
     "ConflictingRecord",
     "ConnectionState",
+    "Contribution",
     "CopyPropertiesToObjectRequest",
     "CopyPropertyToEnvironmentsRequest",
     "CreateCompanyRequest",
@@ -173,6 +174,7 @@ __all__ = [
     "CreateResponseCalendarRecordDTO",
     "CreateResponseFeedDTO",
     "CreateResponseMapStringString",
+    "CreateResponsePropertyDTO",
     "CreateResponseSignedUrlResultDTO",
     "CreateSignedUrlRequest",
     "CriterionScore",
@@ -199,6 +201,7 @@ __all__ = [
     "DeviceApproveRequest",
     "DevicePollRequest",
     "DigitalIdentityDTO",
+    "DirectionChange",
     "Download",
     "Draft",
     "Duration",
@@ -233,6 +236,7 @@ __all__ = [
     "FormItemDTO",
     "FormRelationDTO",
     "FormWithAiPromptDTO",
+    "Formula",
     "GraphPathEvidence",
     "GraphTraversalSpec",
     "GridItemDTO",
@@ -325,6 +329,7 @@ __all__ = [
     "ProjectBuildDTO",
     "ProjectDeployDTO",
     "Prompt",
+    "PropertyChanges",
     "PropertyDTO",
     "PropertyDTOFormat",
     "PropertyFormat",
@@ -338,6 +343,7 @@ __all__ = [
     "Receipt",
     "ReceiptEnvelope",
     "Record",
+    "RecordCreateResponse",
     "RecordDTO",
     "RecordPaginationRequest",
     "RecordPreviewSample",
@@ -352,6 +358,7 @@ __all__ = [
     "RefreshTokenRequest",
     "RegisterRequest",
     "RelatedTarget",
+    "RelationBinding",
     "RelationCapabilities",
     "RelationCapabilityEdge",
     "RelationCapabilityEdges",
@@ -360,6 +367,7 @@ __all__ = [
     "RelationCapabilityPairCapability",
     "RelationCapabilityPrimary",
     "RelationCapabilityRequest",
+    "RelationColumn",
     "RelationDTO",
     "RelationEdgeRequestDTO",
     "RelationPillSort",
@@ -374,6 +382,7 @@ __all__ = [
     "RestoreResponseTeamDTO",
     "RestoreResponseViewDTO",
     "RestoreResult",
+    "Result",
     "Results",
     "RetirementRequest",
     "ReviewRequest",
@@ -465,6 +474,7 @@ __all__ = [
     "ShowResponseRelationCapabilities",
     "ShowResponseRelationDTO",
     "ShowResponseRestoreResult",
+    "ShowResponseResult",
     "ShowResponseResults",
     "ShowResponseSavedFilterDTO",
     "ShowResponseServerlessFunctionDTO",
@@ -535,6 +545,7 @@ __all__ = [
     "SuccessResponseMapStringBoolean",
     "SuccessResponseMapStringInteger",
     "SuccessResponseMapStringObject",
+    "SuccessResponseMapStringString",
     "SuccessResponseNavigationDTO",
     "SuccessResponseObject",
     "SuccessResponsePage",
@@ -569,6 +580,7 @@ __all__ = [
     "UpdateResponse",
     "UpdateResponseFeedDTO",
     "UpdateResponseObject",
+    "UpdateResponsePropertyDTO",
     "UpdateResponsePropertyOption",
     "Url",
     "Usage",
@@ -744,6 +756,7 @@ from caraer_client.models.company_dto import CompanyDTO as CompanyDTO
 from caraer_client.models.company_details_dto import CompanyDetailsDTO as CompanyDetailsDTO
 from caraer_client.models.conflicting_record import ConflictingRecord as ConflictingRecord
 from caraer_client.models.connection_state import ConnectionState as ConnectionState
+from caraer_client.models.contribution import Contribution as Contribution
 from caraer_client.models.copy_properties_to_object_request import CopyPropertiesToObjectRequest as CopyPropertiesToObjectRequest
 from caraer_client.models.copy_property_to_environments_request import CopyPropertyToEnvironmentsRequest as CopyPropertyToEnvironmentsRequest
 from caraer_client.models.create_company_request import CreateCompanyRequest as CreateCompanyRequest
@@ -759,6 +772,7 @@ from caraer_client.models.create_response_app_schedule_dto import CreateResponse
 from caraer_client.models.create_response_calendar_record_dto import CreateResponseCalendarRecordDTO as CreateResponseCalendarRecordDTO
 from caraer_client.models.create_response_feed_dto import CreateResponseFeedDTO as CreateResponseFeedDTO
 from caraer_client.models.create_response_map_string_string import CreateResponseMapStringString as CreateResponseMapStringString
+from caraer_client.models.create_response_property_dto import CreateResponsePropertyDTO as CreateResponsePropertyDTO
 from caraer_client.models.create_response_signed_url_result_dto import CreateResponseSignedUrlResultDTO as CreateResponseSignedUrlResultDTO
 from caraer_client.models.create_signed_url_request import CreateSignedUrlRequest as CreateSignedUrlRequest
 from caraer_client.models.criterion_score import CriterionScore as CriterionScore
@@ -785,6 +799,7 @@ from caraer_client.models.developer_sandbox_dto import DeveloperSandboxDTO as De
 from caraer_client.models.device_approve_request import DeviceApproveRequest as DeviceApproveRequest
 from caraer_client.models.device_poll_request import DevicePollRequest as DevicePollRequest
 from caraer_client.models.digital_identity_dto import DigitalIdentityDTO as DigitalIdentityDTO
+from caraer_client.models.direction_change import DirectionChange as DirectionChange
 from caraer_client.models.download import Download as Download
 from caraer_client.models.draft import Draft as Draft
 from caraer_client.models.duration import Duration as Duration
@@ -819,6 +834,7 @@ from caraer_client.models.form_dto import FormDTO as FormDTO
 from caraer_client.models.form_item_dto import FormItemDTO as FormItemDTO
 from caraer_client.models.form_relation_dto import FormRelationDTO as FormRelationDTO
 from caraer_client.models.form_with_ai_prompt_dto import FormWithAiPromptDTO as FormWithAiPromptDTO
+from caraer_client.models.formula import Formula as Formula
 from caraer_client.models.graph_path_evidence import GraphPathEvidence as GraphPathEvidence
 from caraer_client.models.graph_traversal_spec import GraphTraversalSpec as GraphTraversalSpec
 from caraer_client.models.grid_item_dto import GridItemDTO as GridItemDTO
@@ -911,6 +927,7 @@ from caraer_client.models.progress import Progress as Progress
 from caraer_client.models.project_build_dto import ProjectBuildDTO as ProjectBuildDTO
 from caraer_client.models.project_deploy_dto import ProjectDeployDTO as ProjectDeployDTO
 from caraer_client.models.prompt import Prompt as Prompt
+from caraer_client.models.property_changes import PropertyChanges as PropertyChanges
 from caraer_client.models.property_dto import PropertyDTO as PropertyDTO
 from caraer_client.models.property_dto_format import PropertyDTOFormat as PropertyDTOFormat
 from caraer_client.models.property_format import PropertyFormat as PropertyFormat
@@ -924,6 +941,7 @@ from caraer_client.models.react_examples_request import ReactExamplesRequest as 
 from caraer_client.models.receipt import Receipt as Receipt
 from caraer_client.models.receipt_envelope import ReceiptEnvelope as ReceiptEnvelope
 from caraer_client.models.record import Record as Record
+from caraer_client.models.record_create_response import RecordCreateResponse as RecordCreateResponse
 from caraer_client.models.record_dto import RecordDTO as RecordDTO
 from caraer_client.models.record_pagination_request import RecordPaginationRequest as RecordPaginationRequest
 from caraer_client.models.record_preview_sample import RecordPreviewSample as RecordPreviewSample
@@ -938,6 +956,7 @@ from caraer_client.models.refresh import Refresh as Refresh
 from caraer_client.models.refresh_token_request import RefreshTokenRequest as RefreshTokenRequest
 from caraer_client.models.register_request import RegisterRequest as RegisterRequest
 from caraer_client.models.related_target import RelatedTarget as RelatedTarget
+from caraer_client.models.relation_binding import RelationBinding as RelationBinding
 from caraer_client.models.relation_capabilities import RelationCapabilities as RelationCapabilities
 from caraer_client.models.relation_capability_edge import RelationCapabilityEdge as RelationCapabilityEdge
 from caraer_client.models.relation_capability_edges import RelationCapabilityEdges as RelationCapabilityEdges
@@ -946,6 +965,7 @@ from caraer_client.models.relation_capability_pair import RelationCapabilityPair
 from caraer_client.models.relation_capability_pair_capability import RelationCapabilityPairCapability as RelationCapabilityPairCapability
 from caraer_client.models.relation_capability_primary import RelationCapabilityPrimary as RelationCapabilityPrimary
 from caraer_client.models.relation_capability_request import RelationCapabilityRequest as RelationCapabilityRequest
+from caraer_client.models.relation_column import RelationColumn as RelationColumn
 from caraer_client.models.relation_dto import RelationDTO as RelationDTO
 from caraer_client.models.relation_edge_request_dto import RelationEdgeRequestDTO as RelationEdgeRequestDTO
 from caraer_client.models.relation_pill_sort import RelationPillSort as RelationPillSort
@@ -960,6 +980,7 @@ from caraer_client.models.restore_response_saved_filter_dto import RestoreRespon
 from caraer_client.models.restore_response_team_dto import RestoreResponseTeamDTO as RestoreResponseTeamDTO
 from caraer_client.models.restore_response_view_dto import RestoreResponseViewDTO as RestoreResponseViewDTO
 from caraer_client.models.restore_result import RestoreResult as RestoreResult
+from caraer_client.models.result import Result as Result
 from caraer_client.models.results import Results as Results
 from caraer_client.models.retirement_request import RetirementRequest as RetirementRequest
 from caraer_client.models.review_request import ReviewRequest as ReviewRequest
@@ -1051,6 +1072,7 @@ from caraer_client.models.show_response_redirect import ShowResponseRedirect as 
 from caraer_client.models.show_response_relation_capabilities import ShowResponseRelationCapabilities as ShowResponseRelationCapabilities
 from caraer_client.models.show_response_relation_dto import ShowResponseRelationDTO as ShowResponseRelationDTO
 from caraer_client.models.show_response_restore_result import ShowResponseRestoreResult as ShowResponseRestoreResult
+from caraer_client.models.show_response_result import ShowResponseResult as ShowResponseResult
 from caraer_client.models.show_response_results import ShowResponseResults as ShowResponseResults
 from caraer_client.models.show_response_saved_filter_dto import ShowResponseSavedFilterDTO as ShowResponseSavedFilterDTO
 from caraer_client.models.show_response_serverless_function_dto import ShowResponseServerlessFunctionDTO as ShowResponseServerlessFunctionDTO
@@ -1121,6 +1143,7 @@ from caraer_client.models.success_response_list_usage import SuccessResponseList
 from caraer_client.models.success_response_map_string_boolean import SuccessResponseMapStringBoolean as SuccessResponseMapStringBoolean
 from caraer_client.models.success_response_map_string_integer import SuccessResponseMapStringInteger as SuccessResponseMapStringInteger
 from caraer_client.models.success_response_map_string_object import SuccessResponseMapStringObject as SuccessResponseMapStringObject
+from caraer_client.models.success_response_map_string_string import SuccessResponseMapStringString as SuccessResponseMapStringString
 from caraer_client.models.success_response_navigation_dto import SuccessResponseNavigationDTO as SuccessResponseNavigationDTO
 from caraer_client.models.success_response_object import SuccessResponseObject as SuccessResponseObject
 from caraer_client.models.success_response_page import SuccessResponsePage as SuccessResponsePage
@@ -1155,6 +1178,7 @@ from caraer_client.models.update_lifecycle_properties_dto import UpdateLifecycle
 from caraer_client.models.update_response import UpdateResponse as UpdateResponse
 from caraer_client.models.update_response_feed_dto import UpdateResponseFeedDTO as UpdateResponseFeedDTO
 from caraer_client.models.update_response_object import UpdateResponseObject as UpdateResponseObject
+from caraer_client.models.update_response_property_dto import UpdateResponsePropertyDTO as UpdateResponsePropertyDTO
 from caraer_client.models.update_response_property_option import UpdateResponsePropertyOption as UpdateResponsePropertyOption
 from caraer_client.models.url import Url as Url
 from caraer_client.models.usage import Usage as Usage

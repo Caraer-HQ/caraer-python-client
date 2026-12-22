@@ -36,8 +36,7 @@ class TestEventRsvpRequest(unittest.TestCase):
         if include_optional:
             return EventRsvpRequest(
                 partstat = 'accepted',
-                scope = 'this',
-                invitation_token = ''
+                scope = 'this'
             )
         else:
             return EventRsvpRequest(
