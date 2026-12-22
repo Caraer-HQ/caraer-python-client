@@ -364,6 +364,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                                     min_and_max_value = null, 
                                     pinned = True, )
                                 ], 
+                            immutable_after_create_required = True, 
                             show_in_record_relations = True, 
                             uuid = '0', 
                             name = '', 
@@ -654,6 +655,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                                     number_id_backfill_status = '', )
                                 ], 
                             immutable = True, 
+                            immutable_after_create = True, 
                             editable = True, )
                         ], 
                     suites = [
@@ -989,6 +991,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                                             min_and_max_value = null, 
                                             pinned = True, )
                                         ], 
+                                    immutable_after_create_required = True, 
                                     show_in_record_relations = True, 
                                     uuid = '0', 
                                     name = '', 
@@ -1005,6 +1008,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                                         
                                         ], 
                                     immutable = True, 
+                                    immutable_after_create = True, 
                                     editable = True, )
                                 ], 
                             suites = [
@@ -1079,6 +1083,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                             min_and_max_value = null, 
                             pinned = True, )
                         ], 
+                    immutable_after_create_required = True, 
                     show_in_record_relations = True, 
                     uuid = '0', 
                     name = '', 
@@ -1421,6 +1426,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                                             min_and_max_value = null, 
                                             pinned = True, )
                                         ], 
+                                    immutable_after_create_required = True, 
                                     show_in_record_relations = True, 
                                     uuid = '0', 
                                     name = '', 
@@ -1434,6 +1440,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                                     index = 56, 
                                     description = '', 
                                     immutable = True, 
+                                    immutable_after_create = True, 
                                     editable = True, )
                                 ], 
                             suites = [
@@ -1769,6 +1776,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                                                     min_and_max_value = null, 
                                                     pinned = True, )
                                                 ], 
+                                            immutable_after_create_required = True, 
                                             show_in_record_relations = True, 
                                             uuid = '0', 
                                             name = '', 
@@ -1782,6 +1790,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                                             index = 56, 
                                             description = '', 
                                             immutable = True, 
+                                            immutable_after_create = True, 
                                             editable = True, )
                                         ], 
                                     suites = [
@@ -1796,6 +1805,7 @@ class TestPreviewRelatedObjectDTO(unittest.TestCase):
                             number_id_backfill_status = '', )
                         ], 
                     immutable = True, 
+                    immutable_after_create = True, 
                     editable = True, )
             )
         else:

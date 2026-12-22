@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **record_link_directions** | **Dict[str, str]** | Filter direction by related object name, relative to the related object | [optional] 
 **direction_changes** | [**List[DirectionChange]**](DirectionChange.md) |  | [optional] 
 **edge_property_definitions** | [**List[PropertyDTO]**](PropertyDTO.md) | Ordered fields stored on each link, independent of either record. | [optional] [readonly] 
+**immutable_after_create_required** | **bool** | The trait requires this creation lock. It cannot be turned off. | [optional] [readonly] 
 **show_in_record_relations** | **bool** | Explicitly show this system relation in record details for its connected objects | [optional] 
 **uuid** | **str** | Unique identifier for the entity | 
 **name** | **str** | Unique identifier name for the relation | [optional] 
@@ -23,6 +24,7 @@ Name | Type | Description | Notes
 **description** | **str** | Detailed description of the relation&#39;s purpose and usage | [optional] 
 **objects** | [**List[CaraerObjectDTO]**](CaraerObjectDTO.md) | Set of Caraer objects that are part of this relation | [optional] 
 **immutable** | **bool** | Whether the relation is immutable | [optional] 
+**immutable_after_create** | **bool** | Allow links only during creation of the source record. Later changes are blocked from both ends. | [optional] 
 **editable** | **bool** | Whether the relation is editable | [optional] 
 
 ## Example

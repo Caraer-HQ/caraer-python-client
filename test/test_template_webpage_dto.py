@@ -49,8 +49,8 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                     updated_by_uuid = '', 
                     deleted_by_uuid = '', 
                     index = 56, 
-                    complete = True, 
                     deleted = True, 
+                    complete = True, 
                     uuid = '0', 
                     properties = [
                         caraer_client.models.filled_property.FilledProperty(
@@ -97,8 +97,8 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                             updated_by_uuid = '', 
                             deleted_by_uuid = '', 
                             index = 56, 
-                            complete = True, 
                             deleted = True, 
+                            complete = True, 
                             uuid = '0', 
                             properties = [
                                 caraer_client.models.filled_property.FilledProperty(
@@ -122,8 +122,8 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                     updated_by_uuid = '', 
                     deleted_by_uuid = '', 
                     index = 56, 
-                    complete = True, 
                     deleted = True, 
+                    complete = True, 
                     uuid = '0', 
                     properties = [
                         caraer_client.models.filled_property.FilledProperty(
@@ -170,8 +170,8 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                             updated_by_uuid = '', 
                             deleted_by_uuid = '', 
                             index = 56, 
-                            complete = True, 
                             deleted = True, 
+                            complete = True, 
                             uuid = '0', 
                             properties = [
                                 caraer_client.models.filled_property.FilledProperty(
@@ -195,8 +195,8 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                     updated_by_uuid = '', 
                     deleted_by_uuid = '', 
                     index = 56, 
-                    complete = True, 
                     deleted = True, 
+                    complete = True, 
                     uuid = '0', 
                     properties = [
                         caraer_client.models.filled_property.FilledProperty(
@@ -243,8 +243,8 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                             updated_by_uuid = '', 
                             deleted_by_uuid = '', 
                             index = 56, 
-                            complete = True, 
                             deleted = True, 
+                            complete = True, 
                             uuid = '0', 
                             properties = [
                                 caraer_client.models.filled_property.FilledProperty(
@@ -486,6 +486,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                             min_and_max_value = null, 
                             pinned = True, )
                         ], 
+                    immutable_after_create_required = True, 
                     show_in_record_relations = True, 
                     uuid = '0', 
                     name = '', 
@@ -828,6 +829,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                             min_and_max_value = null, 
                                             pinned = True, )
                                         ], 
+                                    immutable_after_create_required = True, 
                                     show_in_record_relations = True, 
                                     uuid = '0', 
                                     name = '', 
@@ -841,6 +843,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                     index = 56, 
                                     description = '', 
                                     immutable = True, 
+                                    immutable_after_create = True, 
                                     editable = True, )
                                 ], 
                             suites = [
@@ -1176,6 +1179,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                                     min_and_max_value = null, 
                                                     pinned = True, )
                                                 ], 
+                                            immutable_after_create_required = True, 
                                             show_in_record_relations = True, 
                                             uuid = '0', 
                                             name = '', 
@@ -1189,6 +1193,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                             index = 56, 
                                             description = '', 
                                             immutable = True, 
+                                            immutable_after_create = True, 
                                             editable = True, )
                                         ], 
                                     suites = [
@@ -1203,6 +1208,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                             number_id_backfill_status = '', )
                         ], 
                     immutable = True, 
+                    immutable_after_create = True, 
                     editable = True, ),
                 sidebar_object = caraer_client.models.caraer_object_dto.CaraerObjectDTO(
                     uuid = '0', 
@@ -1533,6 +1539,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                     min_and_max_value = null, 
                                     pinned = True, )
                                 ], 
+                            immutable_after_create_required = True, 
                             show_in_record_relations = True, 
                             uuid = '0', 
                             name = '', 
@@ -1823,6 +1830,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                     number_id_backfill_status = '', )
                                 ], 
                             immutable = True, 
+                            immutable_after_create = True, 
                             editable = True, )
                         ], 
                     suites = [
@@ -2158,6 +2166,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                             min_and_max_value = null, 
                                             pinned = True, )
                                         ], 
+                                    immutable_after_create_required = True, 
                                     show_in_record_relations = True, 
                                     uuid = '0', 
                                     name = '', 
@@ -2174,6 +2183,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                         
                                         ], 
                                     immutable = True, 
+                                    immutable_after_create = True, 
                                     editable = True, )
                                 ], 
                             suites = [
@@ -2529,6 +2539,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                     min_and_max_value = null, 
                                     pinned = True, )
                                 ], 
+                            immutable_after_create_required = True, 
                             show_in_record_relations = True, 
                             uuid = '0', 
                             name = '', 
@@ -2819,6 +2830,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                     number_id_backfill_status = '', )
                                 ], 
                             immutable = True, 
+                            immutable_after_create = True, 
                             editable = True, )
                         ], 
                     suites = [
@@ -3154,6 +3166,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                             min_and_max_value = null, 
                                             pinned = True, )
                                         ], 
+                                    immutable_after_create_required = True, 
                                     show_in_record_relations = True, 
                                     uuid = '0', 
                                     name = '', 
@@ -3170,6 +3183,7 @@ class TestTemplateWebpageDTO(unittest.TestCase):
                                         
                                         ], 
                                     immutable = True, 
+                                    immutable_after_create = True, 
                                     editable = True, )
                                 ], 
                             suites = [

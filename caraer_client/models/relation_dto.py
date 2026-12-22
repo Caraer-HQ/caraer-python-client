@@ -34,6 +34,7 @@ class RelationDTO(BaseModel):
     record_link_directions: Optional[Dict[str, StrictStr]] = Field(default=None, description="Filter direction by related object name, relative to the related object", alias="recordLinkDirections")
     direction_changes: Optional[List[DirectionChange]] = Field(default=None, alias="directionChanges")
     edge_property_definitions: Optional[List[PropertyDTO]] = Field(default=None, description="Ordered fields stored on each link, independent of either record.", alias="edgePropertyDefinitions")
+    immutable_after_create_required: Optional[StrictBool] = Field(default=None, description="The trait requires this creation lock. It cannot be turned off.", alias="immutableAfterCreateRequired")
     show_in_record_relations: Optional[StrictBool] = Field(default=None, description="Explicitly show this system relation in record details for its connected objects", alias="showInRecordRelations")
     uuid: Annotated[str, Field(min_length=1, strict=True)] = Field(description="Unique identifier for the entity")
     name: Optional[StrictStr] = Field(default=None, description="Unique identifier name for the relation")
@@ -48,8 +49,9 @@ class RelationDTO(BaseModel):
     description: Optional[StrictStr] = Field(default=None, description="Detailed description of the relation's purpose and usage")
     objects: Optional[List[CaraerObjectDTO]] = Field(default=None, description="Set of Caraer objects that are part of this relation")
     immutable: Optional[StrictBool] = Field(default=None, description="Whether the relation is immutable")
+    immutable_after_create: Optional[StrictBool] = Field(default=None, description="Allow links only during creation of the source record. Later changes are blocked from both ends.", alias="immutableAfterCreate")
     editable: Optional[StrictBool] = Field(default=None, description="Whether the relation is editable")
-    __properties: ClassVar[List[str]] = ["recordLinkDirections", "directionChanges", "edgePropertyDefinitions", "showInRecordRelations", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "description", "objects", "immutable", "editable"]
+    __properties: ClassVar[List[str]] = ["recordLinkDirections", "directionChanges", "edgePropertyDefinitions", "immutableAfterCreateRequired", "showInRecordRelations", "uuid", "name", "label", "createdAt", "createdBy", "updatedAt", "updatedBy", "deletedAt", "deletedBy", "index", "description", "objects", "immutable", "immutableAfterCreate", "editable"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,9 +84,11 @@ class RelationDTO(BaseModel):
           were set at model initialization. Other fields with value `None`
           are ignored.
         * OpenAPI `readOnly` fields are excluded.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
             "edge_property_definitions",
+            "immutable_after_create_required",
         ])
 
         _dict = self.model_dump(
@@ -134,6 +138,7 @@ class RelationDTO(BaseModel):
             "recordLinkDirections": obj.get("recordLinkDirections"),
             "directionChanges": [DirectionChange.from_dict(_item) for _item in obj["directionChanges"]] if obj.get("directionChanges") is not None else None,
             "edgePropertyDefinitions": [PropertyDTO.from_dict(_item) for _item in obj["edgePropertyDefinitions"]] if obj.get("edgePropertyDefinitions") is not None else None,
+            "immutableAfterCreateRequired": obj.get("immutableAfterCreateRequired"),
             "showInRecordRelations": obj.get("showInRecordRelations"),
             "uuid": obj.get("uuid"),
             "name": obj.get("name"),
@@ -148,6 +153,7 @@ class RelationDTO(BaseModel):
             "description": obj.get("description"),
             "objects": [CaraerObjectDTO.from_dict(_item) for _item in obj["objects"]] if obj.get("objects") is not None else None,
             "immutable": obj.get("immutable"),
+            "immutableAfterCreate": obj.get("immutableAfterCreate"),
             "editable": obj.get("editable")
         })
         return _obj

@@ -53,8 +53,8 @@ class TestFormDTO(unittest.TestCase):
                     updated_by_uuid = '', 
                     deleted_by_uuid = '', 
                     index = 56, 
-                    complete = True, 
                     deleted = True, 
+                    complete = True, 
                     uuid = '0', 
                     properties = [
                         caraer_client.models.filled_property.FilledProperty(
@@ -101,8 +101,8 @@ class TestFormDTO(unittest.TestCase):
                             updated_by_uuid = '', 
                             deleted_by_uuid = '', 
                             index = 56, 
-                            complete = True, 
                             deleted = True, 
+                            complete = True, 
                             uuid = '0', 
                             properties = [
                                 caraer_client.models.filled_property.FilledProperty(
@@ -126,8 +126,8 @@ class TestFormDTO(unittest.TestCase):
                     updated_by_uuid = '', 
                     deleted_by_uuid = '', 
                     index = 56, 
-                    complete = True, 
                     deleted = True, 
+                    complete = True, 
                     uuid = '0', 
                     properties = [
                         caraer_client.models.filled_property.FilledProperty(
@@ -174,8 +174,8 @@ class TestFormDTO(unittest.TestCase):
                             updated_by_uuid = '', 
                             deleted_by_uuid = '', 
                             index = 56, 
-                            complete = True, 
                             deleted = True, 
+                            complete = True, 
                             uuid = '0', 
                             properties = [
                                 caraer_client.models.filled_property.FilledProperty(
@@ -199,8 +199,8 @@ class TestFormDTO(unittest.TestCase):
                     updated_by_uuid = '', 
                     deleted_by_uuid = '', 
                     index = 56, 
-                    complete = True, 
                     deleted = True, 
+                    complete = True, 
                     uuid = '0', 
                     properties = [
                         caraer_client.models.filled_property.FilledProperty(
@@ -247,8 +247,8 @@ class TestFormDTO(unittest.TestCase):
                             updated_by_uuid = '', 
                             deleted_by_uuid = '', 
                             index = 56, 
-                            complete = True, 
                             deleted = True, 
+                            complete = True, 
                             uuid = '0', 
                             properties = [
                                 caraer_client.models.filled_property.FilledProperty(
@@ -591,6 +591,7 @@ class TestFormDTO(unittest.TestCase):
                                     min_and_max_value = null, 
                                     pinned = True, )
                                 ], 
+                            immutable_after_create_required = True, 
                             show_in_record_relations = True, 
                             uuid = '0', 
                             name = '', 
@@ -881,6 +882,7 @@ class TestFormDTO(unittest.TestCase):
                                     number_id_backfill_status = '', )
                                 ], 
                             immutable = True, 
+                            immutable_after_create = True, 
                             editable = True, )
                         ], 
                     suites = [
@@ -1216,6 +1218,7 @@ class TestFormDTO(unittest.TestCase):
                                             min_and_max_value = null, 
                                             pinned = True, )
                                         ], 
+                                    immutable_after_create_required = True, 
                                     show_in_record_relations = True, 
                                     uuid = '0', 
                                     name = '', 
@@ -1232,6 +1235,7 @@ class TestFormDTO(unittest.TestCase):
                                         
                                         ], 
                                     immutable = True, 
+                                    immutable_after_create = True, 
                                     editable = True, )
                                 ], 
                             suites = [
